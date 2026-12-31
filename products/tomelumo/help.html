@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomelumo · Help centre">
+<script>
+  // Open the language the visitor chose last time (kept in this browser only).
+  (function () {
+    try {
+      var pages = {"en": "help.html"}, saved = localStorage.getItem('skm-help-lang');
+      if (saved && saved !== 'en' && pages[saved]) location.replace(pages[saved] + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<title>Tomelumo · Help centre</title>
+<link rel="alternate" hreflang="en" href="help.html">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .hero { padding: 64px 0 28px; position: relative; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 14px 0; }
+  .hero p { max-width: 640px; }
+  .search { margin-top: 28px; position: relative; max-width: 640px; }
+  .search input { width: 100%; padding: 18px 52px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg,#fff,#FBFAF5); font: inherit; font-size: 16px; color: var(--ink); outline: none; box-shadow: var(--shadow-card); }
+  .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .search svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--mute); }
+  .count { color: var(--mute); font-size: 13px; margin-top: 10px; min-height: 20px; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 48px; padding: 28px 0 96px; align-items: start; }
+  aside { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 8px; }
+  .toc-group { margin-bottom: 18px; }
+  .toc-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; }
+  .toc-group ul { list-style: none; margin: 0; padding: 0; }
+  .toc-group li a { display: block; padding: 5px 10px; font-size: 14px; color: var(--ink); border-inline-start: 2px solid transparent; margin-inline-start: -12px; }
+  .toc-group li a:hover { border-inline-start-color: var(--teal); color: var(--navy); }
+  .group h2 { font-size: 2.2rem; margin: 0 0 16px; padding-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .article { padding: 28px 30px; margin-bottom: 18px; display: grid; gap: 28px; }
+  .article.has-shot { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; }
+  .article.has-shot:has(.shot.kind-ipad) { grid-template-columns: 1fr; }
+  .article h3 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; }
+  .article p, .article li { color: var(--body); font-size: 15.5px; }
+  .article p { margin: 0 0 10px; } .article ol, .article ul { margin: 0 0 12px; padding-left: 22px; } .article li { margin: 4px 0; }
+  .article strong { color: var(--ink); font-weight: 600; background: linear-gradient(180deg, transparent 60%, rgba(20,163,154,.18) 60%); padding: 0 2px; border-radius: 3px; }
+  .article em { color: var(--navy); }
+  .article:target { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .article.hidden, .group.hidden { display: none; }
+  .shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot .phone { width: 210px; }
+  .shot .tablet { max-width: 760px; }
+  .shot .phone, .shot .tablet { position: relative; }
+  .shot-img { position: absolute; inset: 8px; }
+  .shot .tablet .shot-img { inset: 14px; }
+  .shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .shot-img img { border-radius: 30px; } .tablet .shot-img img { border-radius: 22px; }
+  .mark, .mark-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #22BFB4, #0E7F78); color: #fff; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 0 0 2px #fff; font-family: 'Onest', sans-serif; font-style: normal; }
+  .mark-box { position: absolute; z-index: 3; border: 2px solid #14A39A; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 0 999px rgba(10,37,64,.0); pointer-events: none; }
+  .mark { position: absolute; left: 0; top: 0; transform: translate(-55%, -55%); }
+  .shot figcaption { font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.45; }
+  .legend { list-style: none; margin: 0; padding: 0; width: 100%; font-size: 12.5px; color: var(--body); }
+  .legend li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; line-height: 1.4; }
+  .legend b { font-weight: 600; color: var(--ink); }
+  .legend small { color: var(--mute); font-size: 12px; }
+  .legend .mark-n { width: 18px; height: 18px; font-size: 10px; flex: none; margin-top: 1px; }
+  .support { padding: 36px; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .support p { margin: 6px 0 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    aside { position: static; max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 24px; }
+    .article { padding: 22px; } .article.has-shot { grid-template-columns: 1fr; }
+    .shot .phone { width: 220px; }
+  }
+  .nav-end { display: flex; align-items: center; gap: 12px; }
+  .lang-pick select { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,.08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23F5F3EC' stroke-width='1.5'/></svg>") no-repeat right 12px center; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 9px 32px 9px 16px; font: inherit; font-size: 13px; cursor: pointer; max-width: 150px; }
+  [dir=rtl] .lang-pick select { background-position: left 12px center; padding: 9px 16px 9px 32px; }
+  .lang-pick select option { color: #0A2540; background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shots-note { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
+  @media (max-width: 520px) { .nav-end .btn { display: none; } }
+  .lang-pick { display: none; }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span class="serif">Tomelumo</span><span class="crumb">/</span><span style="color:rgba(245,243,236,.7)">Help centre</span></a>
+    <div class="links"><a href="index.html">Tomelumo</a><a href="privacy.html">Privacy</a><a href="../../">SKM Studio</a></div>
+    <div class="nav-end"><label class="lang-pick"><span class="sr">Language</span><select id="lang" aria-label="Language"><option value="help.html" data-lang="en" selected>English</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">Email support</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="glow" style="width:520px;height:520px;right:-200px;top:-200px;background:radial-gradient(circle, rgba(20,163,154,.28), transparent 70%);"></div>
+    <div class="eyebrow">— Help centre</div>
+    <h1 class="serif">How can we <em>help?</em></h1>
+    <p class="lead">Short guides for every part of the app, with pictures. Highlighted names are the exact words on the screen, and the numbers show where each one is.</p>
+    
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search help, e.g. exam, recording, credits…" aria-label="Search help, e.g. exam, recording, credits…" autocomplete="off">
+    </div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <div class="layout">
+    <aside id="toc">
+      <div class="toc-group"><div class="toc-title">Getting started</div><ul><li><a href="#start">First steps</a></li><li><a href="#add_book">Add a book or document</a></li><li><a href="#scan">Scan printed pages</a></li><li><a href="#video">Learn from a YouTube video</a></li><li><a href="#purpose">Study, story, research or work</a></li><li><a href="#languages">Languages, voice and level</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Learning</div><ul><li><a href="#lesson">Take a lesson</a></li><li><a href="#read">Read the original book</a></li><li><a href="#review">Quick review of a chapter</a></li><li><a href="#ask">Ask your book</a></li><li><a href="#manual">Follow a manual step by step</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Quizzes and exams</div><ul><li><a href="#quiz">Take a quiz</a></li><li><a href="#exam">Build a practice exam</a></li><li><a href="#result">Look at your result</a></li><li><a href="#progress">Progress and study plan</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Classes and meetings</div><ul><li><a href="#record">Record a class or a meeting</a></li><li><a href="#notes">Notes of a class</a></li><li><a href="#meeting">Summary and tasks of a meeting</a></li><li><a href="#groupchat">Read a recording as a group chat</a></li><li><a href="#speakers">Name the speakers</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Conversation helper</div><ul><li><a href="#talk">Prepare a conversation</a></li><li><a href="#talklive">Get help during a conversation</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Tomelumo AI and payments</div><ul><li><a href="#credits">Tomelumo AI and credits</a></li><li><a href="#plans">Monthly, credit packs and removing ads</a></li><li><a href="#cancel">Cancel or ask for a refund</a></li><li><a href="#invite">Invite friends</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Your phone and data</div><ul><li><a href="#app_settings">Language, dark mode and notifications</a></li><li><a href="#backup">Back up and move to a new phone</a></li><li><a href="#storage">Free space, archive and bin</a></li><li><a href="#delete_account">Delete your account</a></li><li><a href="#problem">Something does not work</a></li></ul></div>
+    </aside>
+    <div id="articles">
+      <section class="group" id="g-getting-started"><h2 class="serif">Getting started</h2>
+<article id="start" class="article card static has-shot"><div class="art-text"><h3>First steps</h3><ol><li>Open the app and tap <strong>Get started</strong>.</li><li>Enter your birth date. Tomelumo is for people who are 18 or older. The date itself is not saved.</li><li>Sign in to Tomelumo AI with Google, or with Apple on an iPhone or iPad. You can also skip this with <strong>Not now</strong> and sign in later.</li><li>Add your first book, or tap <strong>Try a sample book</strong>.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>Reading and searching work without signing in. Lessons, quizzes and answers need Tomelumo AI: <a href="#credits">Tomelumo AI and credits</a>.</li><li>The app language follows your phone. You can change it: <a href="#app_settings">Language, dark mode and notifications</a>.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/welcome.webp" alt="First steps" loading="lazy"><span class="mark-box" style="left:5.2%;top:76.9%;width:89.6%;height:7.2%" title="Get started"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Get started</b><br><small>Open the app and tap Get started.</small></span></li></ol></figure></article>
+<article id="add_book" class="article card static has-shot"><div class="art-text"><h3>Add a book or document</h3><ol><li>Tap <strong>+</strong> at the bottom.</li><li>Choose <strong>File</strong> for a PDF, EPUB, Word or text file.</li><li>Pick the file. The app finds the pages and chapters.</li><li>Choose how you will use it: <a href="#purpose">Study, story, research or work</a>.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>Files with copy protection cannot be opened. Ask the seller for a version without protection, or scan pages of a printed copy that you own.</li><li>You can also share a file to Tomelumo from another app.</li><li>Only add books and files that you have the right to use.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/add.webp" alt="Add a book or document" loading="lazy"><span class="mark-box" style="left:4.2%;top:38.4%;width:91.5%;height:9.2%" title="File"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>File</b><br><small>Choose File for a PDF, EPUB, Word or text file.</small></span></li></ol></figure></article>
+<article id="scan" class="article card static has-shot"><div class="art-text"><h3>Scan printed pages</h3><ol><li>Tap <strong>+</strong>, then <strong>Printed pages</strong>.</li><li>Put the page on a dark table, in good light.</li><li>Tap <strong>Open the camera</strong>, or <strong>Choose from photos</strong> when you already have pictures.</li><li>Check the pages and use them. The app reads the text.</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/scan.webp" alt="Scan printed pages" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="Open the camera"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:6.9%" title="Choose from photos"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Open the camera</b><br><small>Tap Open the camera, or Choose from photos when you already have pictures.</small></span></li><li><span class="mark-n">2</span><span><b>Choose from photos</b><br><small>Tap Open the camera, or Choose from photos when you already have pictures.</small></span></li></ol></figure></article>
+<article id="video" class="article card static has-shot"><div class="art-text"><h3>Learn from a YouTube video</h3><ol><li>Tap <strong>+</strong>, then <strong>YouTube</strong>.</li><li>Paste the link in <strong>Video link</strong>.</li><li>Choose the <strong>Notes language</strong> and tap <strong>Create notes</strong>.</li></ol>
+<p>You get notes with times, and you can start a lesson or a quiz from them.</p>
+<p><strong>Good to know</strong></p>
+<ul><li>The video needs captions that the app can read. Some videos have none.</li><li>The video itself is not downloaded. It plays from YouTube.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/video.webp" alt="Learn from a YouTube video" loading="lazy"><span class="mark-box" style="left:4.2%;top:20.3%;width:91.5%;height:7.3%" title="Video link"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Video link</b><br><small>Paste the link in Video link.</small></span></li></ol></figure></article>
+<article id="purpose" class="article card static has-shot"><div class="art-text"><h3>Study, story, research or work</h3><p>When you add a book, the app asks how you will use it:</p>
+<ul><li><strong>Study</strong>: lessons, quizzes, exams and progress.</li><li><strong>Story</strong>: a storyteller reads it to you, and never gives away what comes later.</li><li><strong>Research</strong>: answers come only from the book, with the page for each one.</li><li><strong>Work</strong>: step-by-step help from a manual.</li></ul>
+<p>You can change this later in the book settings. The book is not prepared again.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/purpose.webp" alt="Study, story, research or work" loading="lazy"><span class="mark-box" style="left:4.2%;top:23.2%;width:91.5%;height:10.1%" title="Study"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:34.0%;width:91.5%;height:10.1%" title="Story"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:44.7%;width:91.5%;height:11.6%" title="Research"><span class="mark">3</span></span><span class="mark-box" style="left:4.2%;top:57.0%;width:91.5%;height:10.1%" title="Work"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Study</b><br><small>Study: lessons, quizzes, exams and progress.</small></span></li><li><span class="mark-n">2</span><span><b>Story</b><br><small>Story: a storyteller reads it to you, and never gives away what comes later.</small></span></li><li><span class="mark-n">3</span><span><b>Research</b><br><small>Research: answers come only from the book, with the page for each one.</small></span></li><li><span class="mark-n">4</span><span><b>Work</b><br><small>Work: step-by-step help from a manual.</small></span></li></ol></figure></article>
+<article id="languages" class="article card static has-shot"><div class="art-text"><h3>Languages, voice and level</h3><p>Open a book and tap the gear at the top.</p>
+<ul><li><strong>Language of the book</strong> is the language the book is written in.</li><li><strong>Teacher speaks</strong> is the language you want to be taught in. It can be another one.</li><li><strong>Voice</strong> picks the voice and its speed. A natural voice can be downloaded once, and then works without internet.</li><li><strong>Your level</strong> makes the explanations simpler or deeper.</li></ul>
+<p>When the two languages differ, you choose between both languages in the lesson, which helps when your exam is in the language of the book, or only the language of the teacher.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/languages.webp" alt="Languages, voice and level" loading="lazy"></div></div></figure></article>
+</section>
+<section class="group" id="g-learning"><h2 class="serif">Learning</h2>
+<article id="lesson" class="article card static has-shot"><div class="art-text"><h3>Take a lesson</h3><ol><li>Open a book and tap a chapter, then <strong>Lesson</strong>. <strong>Continue learning</strong> in the library goes back to where you stopped.</li><li>Press play. The teacher explains the chapter by voice, while the notes and drawings stay on the screen.</li><li>Tap the speech bubble to ask something in the middle of the lesson.</li><li>At the end, test what you remember.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>The first part appears as soon as it is ready. The rest is written while you listen.</li><li>A finished lesson is saved. You can take it again without internet and without credits. The voice of your phone must be able to speak the language.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/lesson.webp" alt="Take a lesson" loading="lazy"></div></div></figure></article>
+<article id="read" class="article card static has-shot"><div class="art-text"><h3>Read the original book</h3><p>Open a book and tap <strong>Original book</strong>.</p>
+<ul><li><strong>Explain this page</strong>: the teacher explains the open page by voice.</li><li><strong>Ask AI</strong>: ask about the page.</li><li>Tap a part of the text to have it explained, to listen to it, to highlight it or to add a note. A page that is shown as printed has a button at the top that shows its text.</li><li>When the book is in another language, switch between <strong>Original</strong>, <strong>Translated</strong> and <strong>Both</strong>.</li><li>The bookmark at the top keeps your place.</li><li>The loupes make the text larger or smaller.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/reader.webp" alt="Read the original book" loading="lazy"><span class="mark-box" style="left:50.7%;top:87.8%;width:45.0%;height:7.8%" title="Explain this page"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:87.8%;width:45.0%;height:7.8%" title="Ask AI"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Explain this page</b><br><small>Explain this page: the teacher explains the open page by voice.</small></span></li><li><span class="mark-n">2</span><span><b>Ask AI</b><br><small>Ask AI: ask about the page.</small></span></li></ol></figure></article>
+<article id="review" class="article card static has-shot"><div class="art-text"><h3>Quick review of a chapter</h3><p>Tap a chapter, then <strong>Quick review</strong>. You see the chapter as one drawing, and below it the points to remember.</p>
+<ul><li><strong>Open large</strong> shows the drawing on the whole screen.</li><li><strong>Test me</strong> starts a short quiz about the chapter.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/review.webp" alt="Quick review of a chapter" loading="lazy"><span class="mark-box" style="left:57.5%;top:66.2%;width:33.8%;height:6.2%" title="Open large"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="Test me"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Open large</b><br><small>Open large shows the drawing on the whole screen.</small></span></li><li><span class="mark-n">2</span><span><b>Test me</b><br><small>Test me starts a short quiz about the chapter.</small></span></li></ol></figure></article>
+<article id="ask" class="article card static has-shot"><div class="art-text"><h3>Ask your book</h3><ol><li>Open a book and tap <strong>Ask</strong>.</li><li>Type your question, or tap the microphone and say it.</li><li>Read the answer. The page it comes from is below it. Tap it to open that page.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>An answer that does not come from your book is marked "General knowledge".</li><li>AI can be wrong. Check important answers on the page itself.</li><li>The bookmark under an answer saves it. The three dots let you share it or report a mistake.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/chat.webp" alt="Ask your book" loading="lazy"><span class="mark-box" style="left:65.9%;top:88.8%;width:13.4%;height:6.2%" title="Ask"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Ask</b><br><small>Open a book and tap Ask.</small></span></li></ol></figure></article>
+<article id="manual" class="article card static has-shot"><div class="art-text"><h3>Follow a manual step by step</h3><ol><li>Add the manual and choose <strong>Work</strong>.</li><li>The app finds the jobs in it. Tap one.</li><li>Read or hear one step at a time, and tap <strong>Step done</strong>.</li></ol>
+<p>Warnings are shown in the exact words of the manual. <strong>Ask about this step</strong> answers only from the manual.</p>
+<p>Follow the safety rules of your company. The app does not replace training.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/manual.webp" alt="Follow a manual step by step" loading="lazy"><span class="mark-box" style="left:22.1%;top:88.2%;width:73.6%;height:7.3%" title="Step done"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="Ask about this step"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Step done</b><br><small>Read or hear one step at a time, and tap Step done.</small></span></li><li><span class="mark-n">2</span><span><b>Ask about this step</b><br><small>Ask about this step answers only from the manual.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-quizzes-and-exams"><h2 class="serif">Quizzes and exams</h2>
+<article id="quiz" class="article card static has-shot"><div class="art-text"><h3>Take a quiz</h3><ol><li>Open a book, tap <strong>Quiz</strong> and choose a chapter or the whole book.</li><li>Tap an answer. The app tells you at once if it is right, and why.</li><li>Tap <strong>Next question</strong>.</li></ol>
+<p>Questions that you got wrong come back later in <strong>Quick review</strong> in the library, until you know them.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/quiz.webp" alt="Take a quiz" loading="lazy"></div></div></figure></article>
+<article id="exam" class="article card static has-shot"><div class="art-text"><h3>Build a practice exam</h3><ol><li>Open <strong>Practice</strong> and choose a book.</li><li>Choose the chapters, how many easy, balanced and hard questions you want, and the time limit.</li><li>Turn on <strong>Written answers</strong> if you want to write answers yourself. The AI marks them and explains the score.</li><li>Tap <strong>Begin exam</strong>. The time starts when you begin.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>The line above the button shows about how many credits new questions take. Saved questions take none.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/exam.webp" alt="Build a practice exam" loading="lazy"><span class="mark-box" style="left:4.2%;top:78.8%;width:91.5%;height:11.6%" title="Written answers"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:96.0%;width:91.5%;height:1.4%" title="Begin exam"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Written answers</b><br><small>Turn on Written answers if you want to write answers yourself.</small></span></li><li><span class="mark-n">2</span><span><b>Begin exam</b><br><small>Tap Begin exam.</small></span></li></ol></figure></article>
+<article id="result" class="article card static has-shot"><div class="art-text"><h3>Look at your result</h3><p>After an exam you see your score and every question.</p>
+<ul><li>Tap a question to see your answer, the right answer and the reason.</li><li><strong>Teach me the missed parts</strong> makes a lesson only from what you got wrong.</li><li><strong>New questions</strong> starts another exam with other questions.</li><li>Old exams stay under <strong>Past exams</strong>.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/result.webp" alt="Look at your result" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="Teach me the missed parts"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="New questions"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Teach me the missed parts</b><br><small>Teach me the missed parts makes a lesson only from what you got wrong.</small></span></li><li><span class="mark-n">2</span><span><b>New questions</b><br><small>New questions starts another exam with other questions.</small></span></li></ol></figure></article>
+<article id="progress" class="article card static has-shot"><div class="art-text"><h3>Progress and study plan</h3><p><strong>Progress</strong> shows the days in a row, the time you learned this week and what to do today.</p>
+<ol><li>Tap <strong>Add exam</strong> and choose a subject.</li><li>Choose the day of the exam.</li><li>The app spreads the chapters over the days before it.</li></ol>
+<p>Tap a subject to see which topics need more practice.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/progress.webp" alt="Progress and study plan" loading="lazy"><span class="mark-box" style="left:22.4%;top:88.4%;width:21.1%;height:8.9%" title="Progress"><span class="mark">1</span></span><span class="mark-box" style="left:63.2%;top:62.7%;width:32.6%;height:6.2%" title="Add exam"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Progress</b><br><small>Progress shows the days in a row, the time you learned this week and what to do today.</small></span></li><li><span class="mark-n">2</span><span><b>Add exam</b><br><small>Tap Add exam and choose a subject.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-classes-and-meetings"><h2 class="serif">Classes and meetings</h2>
+<article id="record" class="article card static has-shot"><div class="art-text"><h3>Record a class or a meeting</h3><ol><li>Tap <strong>+</strong>, then <strong>Class or meeting</strong>.</li><li>Choose <strong>Class</strong> or <strong>Meeting</strong>.</li><li>Tap the red button to start. <strong>Add an audio or video file</strong> uses a recording that you already have.</li><li>When you finish, choose how the text is written: with AI, or on this phone.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>Everyone who is recorded must agree. In many countries this is the law.</li><li>With AI you get the best text, also when people mix languages. It takes 1 credit for each minute of speech. The app shows the credits before it starts.</li><li>On this phone it is free and nothing is sent, but it can take as long as the recording. The speech file is downloaded once.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/record.webp" alt="Record a class or a meeting" loading="lazy"><span class="mark-box" style="left:4.2%;top:19.8%;width:45.0%;height:14.3%" title="Class"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:19.8%;width:45.0%;height:14.3%" title="Meeting"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="Add an audio or video file"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Class</b><br><small>Choose Class or Meeting.</small></span></li><li><span class="mark-n">2</span><span><b>Meeting</b><br><small>Choose Class or Meeting.</small></span></li><li><span class="mark-n">3</span><span><b>Add an audio or video file</b><br><small>Add an audio or video file uses a recording that you already have.</small></span></li></ol></figure></article>
+<article id="notes" class="article card static has-shot"><div class="art-text"><h3>Notes of a class</h3><p>After a class recording you get the key points, the homework and the key words. Tap a time to hear that moment.</p>
+<ul><li><strong>Copy</strong> copies the notes.</li><li><strong>Write again</strong> writes them again, for example after you corrected the text.</li><li><strong>Translate</strong> shows them in another language.</li><li><strong>Practice</strong> makes a lesson and a quiz from the class.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/notes.webp" alt="Notes of a class" loading="lazy"><span class="mark-box" style="left:4.2%;top:35.7%;width:45.0%;height:6.9%" title="Copy"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:35.7%;width:45.0%;height:6.9%" title="Write again"><span class="mark">2</span></span><span class="mark-box" style="left:48.3%;top:16.6%;width:24.4%;height:5.7%" title="Translate"><span class="mark">3</span></span><span class="mark-box" style="left:70.9%;top:16.6%;width:22.6%;height:5.7%" title="Practice"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Copy</b><br><small>Copy copies the notes.</small></span></li><li><span class="mark-n">2</span><span><b>Write again</b><br><small>Write again writes them again, for example after you corrected the text.</small></span></li><li><span class="mark-n">3</span><span><b>Translate</b><br><small>Translate shows them in another language.</small></span></li><li><span class="mark-n">4</span><span><b>Practice</b><br><small>Practice makes a lesson and a quiz from the class.</small></span></li></ol></figure></article>
+<article id="meeting" class="article card static has-shot"><div class="art-text"><h3>Summary and tasks of a meeting</h3><p>After a meeting you get a summary, the <strong>Decisions</strong> and the <strong>Tasks</strong> for each person. Tap the circle when a task is done.</p>
+<p>The share button at the top sends the summary to other people.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/summary.webp" alt="Summary and tasks of a meeting" loading="lazy"></div></div></figure></article>
+<article id="groupchat" class="article card static has-shot"><div class="art-text"><h3>Read a recording as a group chat</h3><p><strong>Group chat</strong> shows who said what, like messages. Tap a message to hear it. To correct a mistake, open <strong>Transcript</strong> and hold the line.</p>
+<ul><li><strong>AI</strong> and <strong>This phone</strong> switch between the two texts of the recording. Changing back takes no credits.</li><li>The round arrow writes the text again. The app asks first.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/group.webp" alt="Read a recording as a group chat" loading="lazy"><span class="mark-box" style="left:28.4%;top:18.8%;width:27.9%;height:5.7%" title="Group chat"><span class="mark">1</span></span><span class="mark-box" style="left:55.0%;top:18.8%;width:25.9%;height:5.7%" title="Transcript"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:26.4%;width:38.1%;height:6.2%" title="This phone"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Group chat</b><br><small>Group chat shows who said what, like messages.</small></span></li><li><span class="mark-n">2</span><span><b>Transcript</b><br><small>To correct a mistake, open Transcript and hold the line.</small></span></li><li><span class="mark-n">3</span><span><b>This phone</b><br><small>AI and This phone switch between the two texts of the recording.</small></span></li></ol></figure></article>
+<article id="speakers" class="article card static has-shot"><div class="art-text"><h3>Name the speakers</h3><ol><li>Open the recording and tap <strong>Who was speaking?</strong>, or <strong>Names</strong> in the transcript.</li><li>Listen to each voice and type a name. The whole recording changes.</li><li>Tap <strong>This is me</strong> for your own voice.</li><li>Tap <strong>Save names</strong>.</li></ol>
+<p>Give two voices the same name to join them. Telling the voices apart happens on your phone and can make mistakes, above all when people speak at the same time.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/names.webp" alt="Name the speakers" loading="lazy"><span class="mark-box" style="left:59.0%;top:44.4%;width:32.3%;height:6.2%" title="This is me"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="Save names"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>This is me</b><br><small>Tap This is me for your own voice.</small></span></li><li><span class="mark-n">2</span><span><b>Save names</b><br><small>Tap Save names.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-conversation-helper"><h2 class="serif">Conversation helper</h2>
+<article id="talk" class="article card static has-shot"><div class="art-text"><h3>Prepare a conversation</h3><ol><li>Tap <strong>+</strong>, then <strong>Conversation helper</strong>.</li><li>Write the situation and what you want, and who you are talking to.</li><li>Add a file or a web page if it helps, such as a price list or your CV.</li><li>Tap <strong>Prepare me</strong>. The app writes what the other side will probably say, and good answers.</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talk.webp" alt="Prepare a conversation" loading="lazy"></div></div></figure></article>
+<article id="talklive" class="article card static has-shot"><div class="art-text"><h3>Get help during a conversation</h3><ol><li>Open your preparation and tap <strong>Start listening</strong>.</li><li>Put the phone near the voices.</li><li>When someone asks something, a short answer appears that you can say in your own words.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>The app cannot hear a call on this same phone.</li><li>No sound is saved. The words and your notes are sent to Tomelumo AI to find an answer.</li><li>Tell the other people that you use the app where the law or good manners ask for it.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talkready.webp" alt="Get help during a conversation" loading="lazy"><span class="mark-box" style="left:4.2%;top:93.9%;width:91.5%;height:3.4%" title="Start listening"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Start listening</b><br><small>Open your preparation and tap Start listening.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-tomelumo-ai-and-payments"><h2 class="serif">Tomelumo AI and payments</h2>
+<article id="credits" class="article card static has-shot"><div class="art-text"><h3>Tomelumo AI and credits</h3><p>All features of the app are free. Only the work of the AI takes credits: writing lessons, questions and answers, and the text of recordings.</p>
+<ol><li>Open <strong>Settings</strong>, then Tomelumo AI.</li><li>Sign in with Google or Apple.</li><li>See your credits, or buy more.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>Bought credits never expire and need no subscription.</li><li>What is already written, such as a finished lesson, takes no more credits.</li><li>New users may get some free credits, once for each phone. The app shows it when they are available.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/cloud.webp" alt="Example prices in US dollars. The app shows yours." loading="lazy"></div></div><figcaption>Example prices in US dollars. The app shows yours.</figcaption></figure></article>
+<article id="plans" class="article card static has-shot"><div class="art-text"><h3>Monthly, credit packs and removing ads</h3><ul><li><strong>Monthly</strong> gives AI credits every month and shows no ads while it runs. The credits of a month end with that month.</li><li><strong>Remove ads</strong> is paid once and stays forever. It has no AI credits.</li><li><strong>Credit packs</strong> add credits at any time. The ads stay.</li></ul>
+<p>The app shows the price in your own currency before you buy. On a new phone, tap <strong>Restore purchases</strong>.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/plans.webp" alt="Example prices in US dollars. The app shows yours." loading="lazy"><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:27.9%" title="Monthly"><span class="mark">1</span></span></div></div><figcaption>Example prices in US dollars. The app shows yours.</figcaption><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Monthly</b><br><small>Monthly gives AI credits every month and shows no ads while it runs.</small></span></li></ol></figure></article>
+<article id="cancel" class="article card static"><div class="art-text"><h3>Cancel or ask for a refund</h3><p><strong>Cancel the subscription</strong></p>
+<ol><li>iPhone and iPad: open Settings, tap your name, then Subscriptions.</li><li>Android: open Google Play, tap your picture, then Payments and subscriptions.</li><li>Choose Tomelumo and cancel, at least 24 hours before the next payment.</li></ol>
+<p>It works until the end of the time that you paid for. After that the ads come back. Your books, your notes and your bought credits stay.</p>
+<p><strong>Refunds</strong> are decided by Apple or Google. Ask them at reportaproblem.apple.com or in Google Play. The credits of a refunded purchase are removed.</p></div></article>
+<article id="invite" class="article card static has-shot"><div class="art-text"><h3>Invite friends</h3><ol><li>Open <strong>Settings</strong>, Tomelumo AI, then <strong>Invite friends</strong>.</li><li>Tap <strong>Share</strong> to send your code.</li><li>When your friend uses it and pays for the first time, you both get credits.</li></ol>
+<p>The rules, and how many credits you get, are on the same page.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/invite.webp" alt="Invite friends" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="Share"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Share</b><br><small>Tap Share to send your code.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-your-phone-and-data"><h2 class="serif">Your phone and data</h2>
+<article id="app_settings" class="article card static has-shot"><div class="art-text"><h3>Language, dark mode and notifications</h3><p>Open <strong>Settings</strong>.</p>
+<ul><li><strong>App language</strong>: 16 languages.</li><li><strong>Appearance</strong>: light, dark, or the same as the phone.</li><li><strong>Notifications</strong>: tells you when a book or notes are ready.</li><li><strong>Use mobile data</strong>: allows large downloads and recordings without Wi-Fi.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/settings.webp" alt="Language, dark mode and notifications" loading="lazy"><span class="mark-box" style="left:76.4%;top:88.4%;width:21.1%;height:8.9%" title="Settings"><span class="mark">1</span></span><span class="mark-box" style="left:8.2%;top:64.0%;width:83.6%;height:8.5%" title="App language"><span class="mark">2</span></span><span class="mark-box" style="left:8.2%;top:56.1%;width:83.6%;height:8.5%" title="Appearance"><span class="mark">3</span></span><span class="mark-box" style="left:8.2%;top:71.9%;width:83.6%;height:10.0%" title="Notifications"><span class="mark">4</span></span><span class="mark-box" style="left:8.2%;top:81.2%;width:83.6%;height:12.1%" title="Use mobile data"><span class="mark">5</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Settings</b><br><small>Open Settings.</small></span></li><li><span class="mark-n">2</span><span><b>App language</b><br><small>App language: 16 languages.</small></span></li><li><span class="mark-n">3</span><span><b>Appearance</b><br><small>Appearance: light, dark, or the same as the phone.</small></span></li><li><span class="mark-n">4</span><span><b>Notifications</b><br><small>Notifications: tells you when a book or notes are ready.</small></span></li><li><span class="mark-n">5</span><span><b>Use mobile data</b><br><small>Use mobile data: allows large downloads and recordings without Wi-Fi.</small></span></li></ol></figure></article>
+<article id="backup" class="article card static"><div class="art-text"><h3>Back up and move to a new phone</h3><p>Your library is only on your phone. We have no copy, so make backups.</p>
+<ol><li>Open <strong>Settings</strong>, then <strong>Backup</strong>.</li><li>Tap <strong>Make a backup</strong> and keep the file somewhere safe, for example in your cloud storage.</li><li>On the new phone, tap <strong>Restore a backup</strong> on the first page, or in the settings.</li></ol>
+<p><strong>Good to know</strong></p>
+<ul><li>Restoring replaces everything that is in the app.</li><li>The file is not encrypted. Do not share it.</li></ul></div></article>
+<article id="storage" class="article card static has-shot"><div class="art-text"><h3>Free space, archive and bin</h3><ul><li><strong>Storage</strong> in the settings shows what takes space, and lets you clean up.</li><li><strong>Archive</strong> hides a finished subject from the library. Nothing is deleted.</li><li>What you delete goes to the <strong>Bin</strong> for 30 days. You can bring it back until then.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/storage.webp" alt="Free space, archive and bin" loading="lazy"><span class="mark-box" style="left:8.2%;top:54.3%;width:83.6%;height:8.5%" title="Bin"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Bin</b><br><small>What you delete goes to the Bin for 30 days.</small></span></li></ol></figure></article>
+<article id="delete_account" class="article card static"><div class="art-text"><h3>Delete your account</h3><ol><li>Cancel your subscription first, if you have one: <a href="#cancel">Cancel or ask for a refund</a>. Deleting the account does not stop it.</li><li>Open <strong>Settings</strong>, then Tomelumo AI.</li><li>At the bottom, tap <strong>Delete account</strong> and confirm.</li></ol>
+<p>Your email, your credits and the history are deleted at once. Your books stay on your phone. Without the app, follow the page <a href="delete-account.html">Delete your account</a>.</p></div></article>
+<article id="problem" class="article card static"><div class="art-text"><h3>Something does not work</h3><ul><li><strong>The AI does not answer</strong>: check the internet, and your credits under Tomelumo AI.</li><li><strong>No sound</strong>: check the volume of the phone. Choose another voice in the book settings.</li><li><strong>A book cannot be read</strong>: it can be locked by the publisher, or have pictures instead of text. Then scan the pages.</li><li><strong>The store cannot be reached</strong>: check that you are signed in to the App Store or Google Play.</li></ul>
+<p>For anything else, open <strong>Settings</strong> and tap <strong>Report a problem</strong>. You see everything before you send it.</p></div></article>
+</section>
+      <div class="card-dark support">
+        <div>
+          <div class="serif" style="font-size:1.9rem">Still stuck?</div>
+          <p class="mute">Write to us with your phone model and what you tapped. We reply within two working days.</p>
+        </div>
+        <a class="btn btn-light" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">Email support</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap bottom">
+    <div>© <span id="year">2026</span> SKM Studio. Tomelumo is a product of SKM Studio.</div>
+    <div><a href="index.html">Tomelumo</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="../../">SKM Studio</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const MATCH = "{n} results for “{q}”";
+  document.getElementById('lang').addEventListener('change', function () {
+    var code = this.options[this.selectedIndex].getAttribute('data-lang');
+    try { localStorage.setItem('skm-help-lang', code); } catch (e) {}
+    location.href = this.value + location.hash;
+  });
+  const q = document.getElementById('q'), count = document.getElementById('count');
+  const articles = Array.from(document.querySelectorAll('.article'));
+  const groups = Array.from(document.querySelectorAll('.group'));
+  function filter() {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    articles.forEach(a => { const hit = !t || a.querySelector('.art-text').textContent.toLowerCase().includes(t); a.classList.toggle('hidden', !hit); if (hit) shown++; });
+    groups.forEach(g => g.classList.toggle('hidden', !g.querySelector('.article:not(.hidden)')));
+    document.getElementById('toc').style.display = t ? 'none' : '';
+    count.textContent = t ? MATCH.replace('{n}', shown).replace('{q}', q.value.trim()) : '';
+  }
+  q.addEventListener('input', filter);
+</script>
+</body>
+</html>

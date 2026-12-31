@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomelumo turns your own books, class recordings, meetings and videos into lessons, quizzes and answers, by voice and in the language you choose. For iPhone, iPad and Android.">
+<meta property="og:title" content="Tomelumo — Your books can teach you">
+<meta property="og:description" content="Add a book, a class recording or a video. Learn it by voice, in the language you choose.">
+<meta property="og:image" content="https://seekm79.github.io/products/tomelumo/img/icon.png">
+<title>Tomelumo — Your books can teach you</title>
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 960px) { .hero { grid-template-columns: minmax(0,7fr) minmax(0,5fr); } }
+  .hero > div { min-width: 0; }
+  .hero-id { display: flex; align-items: center; gap: 16px; }
+  .hero-id img { width: 78px; height: 78px; border-radius: 20px; box-shadow: 0 18px 36px -14px rgba(10,37,64,.55), 0 0 0 1px rgba(10,37,64,.06); }
+  .hero h1 { font-size: clamp(2.5rem, 6.4vw, 5.4rem); margin-top: 26px; }
+  .hero .lead { margin-top: 24px; max-width: 560px; }
+  .hero .actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+  .hero-phones .phone-sm { transform: translateY(26px) rotate(-5deg); }
+  .who { display: grid; gap: 22px; } @media (min-width: 800px) { .who { grid-template-columns: 1fr 1fr; } }
+  .who .card { padding: 34px; }
+  .who h2 { font-size: 2rem; margin: 10px 0 12px; }
+  .feature { padding: 28px; }
+  .feature h3 { font-size: 1.1rem; font-weight: 600; margin: 18px 0 8px; }
+  .feature p { color: var(--mute); font-size: 14.5px; margin: 0; }
+  .screens { display: flex; gap: 30px; overflow-x: auto; padding: 24px 8px 40px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .screens figure { margin: 0; flex: none; scroll-snap-align: center; text-align: center; }
+  .screens .phone { width: 250px; }
+  .screens figcaption { color: rgba(245,243,236,.72); font-size: 13.5px; margin-top: 16px; max-width: 250px; line-height: 1.45; }
+  .ipad-grid { display: grid; gap: 28px; align-items: center; } @media (min-width: 960px) { .ipad-grid { grid-template-columns: 1.6fr 1fr; } }
+  .ipad-thumbs { display: grid; gap: 14px; }
+  .ipad-thumbs .tablet { padding: 8px; border-radius: 18px; } .ipad-thumbs .tablet img { border-radius: 11px; }
+  .wa-grid { display: grid; gap: 40px; align-items: center; } @media (min-width: 960px) { .wa-grid { grid-template-columns: 1fr 1fr; } }
+  .wa-pair { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .plan { padding: 36px; }
+  .plan ul { list-style: none; margin: 18px 0 0; padding: 0; } .plan li { display: flex; gap: 10px; padding: 7px 0; font-size: 15px; }
+  .plan-pro { background: linear-gradient(160deg, #11365F 0%, #0A2540 55%, #061629 100%); color: #fff; border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: 0 40px 80px -34px rgba(6,22,41,.85), inset 0 1px 0 rgba(255,255,255,.08); position: relative; overflow: hidden; }
+  .plan-pro::after { content: ''; position: absolute; width: 360px; height: 360px; right: -160px; top: -160px; border-radius: 999px; background: radial-gradient(circle, rgba(212,179,106,.35), transparent 70%); filter: blur(30px); }
+  .plan-pro .tick { color: #4FD9CF; } .plan-pro .mute { color: rgba(245,243,236,.7); }
+  .pro-tag { font-size: 10px; letter-spacing: .2em; padding: 5px 10px; border-radius: 999px; background: linear-gradient(135deg, #EAD39A, #B8933F); color: var(--ink); font-weight: 800; }
+  .priv { display: grid; gap: 40px; } @media (min-width: 900px) { .priv { grid-template-columns: 5fr 7fr; } }
+  .priv-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .priv-cards .card { padding: 22px; font-size: 14.5px; } .priv-cards h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; } .priv-cards p { color: var(--mute); margin: 0; }
+  .support { padding: 40px; display: grid; gap: 28px; align-items: center; } @media (min-width: 800px) { .support { grid-template-columns: 2fr 1fr; } }
+  .support .btns { display: flex; flex-direction: column; gap: 12px; }
+  .wrap.hero, .wrap.section { padding-left: var(--gutter); padding-right: var(--gutter); }
+  @media (min-width: 960px) { #features .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../skmstudio.png" width="30" height="30" alt=""><span class="serif">SKM <em>Studio</em></span><span class="crumb">/</span><span style="color:rgba(245,243,236,.85);font-weight:600">Tomelumo</span></a>
+    <div class="links"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#ipad">iPad</a><a href="#pricing">Prices</a><a href="#privacy">Privacy</a></div>
+    <a class="btn btn-teal btn-sm" href="help.html">User guide</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="wrap hero">
+  <div class="glow" style="width:620px;height:620px;right:-220px;top:-200px;background:radial-gradient(circle, rgba(226,88,84,.26), transparent 70%);"></div>
+  <div class="glow" style="width:420px;height:420px;left:-200px;bottom:-100px;background:radial-gradient(circle, rgba(212,179,106,.3), transparent 70%);"></div>
+  <div style="position:relative">
+    <div class="hero-id fade">
+      <img src="img/icon.png" alt="Tomelumo app icon">
+      <div>
+        <div class="eyebrow">Tomelumo</div>
+        <div style="color:var(--mute);font-size:14px;margin-top:2px">For iPhone, iPad and Android</div>
+      </div>
+    </div>
+    <h1 class="serif fade d1">Your books<br><em style="color:var(--navy)">can teach you.</em></h1>
+    <p class="lead fade d2">Add a book, a class recording or a video. Tomelumo explains it by voice in the language you choose, answers your questions with the page number, and checks what you remember.</p>
+    <!-- When the app is in the stores, put the store buttons of ../dialbook/index.html here. -->
+    <p class="fade d2" style="margin-top:26px;font-weight:600;color:var(--ink)">Coming soon to the App Store and Google Play.</p>
+    <div class="actions fade d3">
+      <a class="btn btn-primary" href="#features">See what it does <span>→</span></a>
+      <a class="btn btn-ghost" href="help.html">User guide</a>
+      <a class="btn btn-ghost" href="privacy.html">Privacy policy</a>
+    </div>
+    <div class="chips fade d3">
+      <span class="chip"><span class="tick">✓</span> All features free</span>
+      <span class="chip"><span class="tick">✓</span> 16 app languages</span>
+      <span class="chip"><span class="tick">✓</span> Your library stays on your phone</span>
+      <span class="chip">18+</span>
+    </div>
+  </div>
+  <div class="phones fade d2">
+    <div class="phone phone-sm"><img src="img/phone/lesson.webp" alt="A lesson with notes and a table"></div>
+    <div class="phone"><img src="img/phone/home.webp" alt="The library of Tomelumo"></div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="wrap" style="padding-bottom: clamp(48px, 6vw, 80px)">
+  <div class="who">
+    <div class="card">
+      <div class="eyebrow">Study</div>
+      <h2 class="serif">From the first chapter <em>to the exam.</em></h2>
+      <p style="color:var(--mute);margin:0">Each chapter becomes a lesson, a one-page review and a quiz. Set the day of your exam, and the app spreads the chapters over the days before it. What you got wrong comes back until you know it.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Work</div>
+      <h2 class="serif">Meetings, manuals and <em>hard conversations.</em></h2>
+      <p style="color:var(--mute);margin:0">Record a meeting and get the decisions, with the tasks of each person. Follow a manual one step at a time. Prepare a talk with a customer, an employer or your landlord.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="wrap section" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow mute">— Features</div><h2 class="serif h2" style="margin-top:14px">One teacher for<br><em>everything you add.</em></h2></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card feature"><div class="icon-tile">▤</div><h3>Books, scans and documents</h3><p>PDF, EPUB, Word and text files, or printed pages through the camera. The app finds the chapters and page numbers.</p></article>
+    <article class="card feature"><div class="icon-tile">◉</div><h3>Lessons by voice</h3><p>The teacher speaks while the notes, tables and drawings stay on the screen. Stop at any time to ask.</p></article>
+    <article class="card feature"><div class="icon-tile">文</div><h3>Learn in another language</h3><p>Read a book in one language and have it explained in another, with or without the words of the book.</p></article>
+    <article class="card feature"><div class="icon-tile">?</div><h3>Answers with the page</h3><p>Ask by typing or by voice. Every answer from your book shows its page. General knowledge is marked.</p></article>
+    <article class="card feature"><div class="icon-tile">✓</div><h3>Quizzes and exams</h3><p>Choose the chapters, the difficulty and the time. See why each answer is right or wrong.</p></article>
+    <article class="card feature"><div class="icon-tile">◔</div><h3>Study plan and progress</h3><p>Enter the exam day and see what to do today, which topics are weak, and how long you learned.</p></article>
+    <article class="card feature"><div class="icon-tile">●</div><h3>Classes and meetings</h3><p>Record or add a file. Get notes, homework, decisions and tasks, and read it all as a group chat with names.</p></article>
+    <article class="card feature"><div class="icon-tile">▶</div><h3>Learn from videos</h3><p>Paste a YouTube link with captions. Get notes with times, a lesson and a quiz.</p></article>
+    <article class="card feature"><div class="icon-tile">✦</div><h3>Conversation helper</h3><p>Prepare what you want to say, and see a short answer on the screen when someone asks a hard question.</p></article>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section id="screens" class="band">
+  <div class="wrap section">
+    <div style="text-align:center;max-width:680px;margin:0 auto 10px">
+      <div class="eyebrow">— A look inside</div>
+      <h2 class="serif h2" style="margin-top:14px">Clear pages,<br><em>one thing at a time.</em></h2>
+      <p class="mute" style="margin-top:18px">The books, people and recordings in these pictures are made up.</p>
+    </div>
+    <div class="screens">
+      <figure><div class="phone"><img src="img/phone/home.webp" alt="Library" loading="lazy"></div><figcaption>Library: go on where you stopped, and see what comes back today.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/book.webp" alt="A book" loading="lazy"></div><figcaption>A book: its chapters, what you learned, and a question at any time.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/lesson.webp" alt="Lesson" loading="lazy"></div><figcaption>Lesson: the notes stay on the screen while the teacher speaks.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/review.webp" alt="Quick review" loading="lazy"></div><figcaption>Quick review: a chapter as one drawing, with the points to remember.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/chat.webp" alt="Ask" loading="lazy"></div><figcaption>Ask: an answer from your book, with the page below it.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/quiz.webp" alt="Quiz" loading="lazy"></div><figcaption>Quiz: ten questions about a chapter.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/exam.webp" alt="Exam" loading="lazy"></div><figcaption>Exam: choose chapters, difficulty and time.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/result.webp" alt="Result" loading="lazy"></div><figcaption>Result: every question with the right answer and the reason.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/progress.webp" alt="Progress" loading="lazy"></div><figcaption>Progress: this week, today, and each subject.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/summary.webp" alt="Meeting" loading="lazy"></div><figcaption>Meeting: decisions, and the tasks of each person.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/group.webp" alt="Group chat" loading="lazy"></div><figcaption>Group chat: who said what, with the time.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/manual.webp" alt="Manual" loading="lazy"></div><figcaption>Manual: one step at a time, with the warnings in its own words.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone/talkready.webp" alt="Conversation helper" loading="lazy"></div><figcaption>Conversation helper: what they will probably say, and good answers.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- IPAD -->
+<section id="ipad" class="wrap section">
+  <div class="section-head">
+    <div><div class="eyebrow mute">— iPad and tablets</div><h2 class="serif h2" style="margin-top:14px">The lesson here,<br><em>the book beside it.</em></h2></div>
+    <p class="lead">On a large screen, the original page stays open next to the lesson, and lists open their items beside them.</p>
+  </div>
+  <div class="ipad-grid">
+    <div class="tablet"><img src="img/ipad/lesson.webp" alt="A lesson with the original page of the book beside it"></div>
+    <div class="ipad-thumbs">
+      <div class="tablet"><img src="img/ipad/book.webp" alt="The library with a book open beside it" loading="lazy"></div>
+      <div class="tablet"><img src="img/ipad/chat.webp" alt="A book with a question beside it" loading="lazy"></div>
+      <div class="tablet"><img src="img/ipad/progress.webp" alt="Progress on an iPad" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule wrap"></div>
+
+<!-- PRICING -->
+<section id="pricing" class="wrap section">
+  <div class="section-head">
+    <div><div class="eyebrow mute">— Prices</div><h2 class="serif h2" style="margin-top:14px">Every feature is free.<br><em>Pay only for AI.</em></h2></div>
+    <p class="lead">Writing lessons, questions, answers and the text of recordings takes AI credits. What is already written takes no more. The app shows every price in your own currency before you buy.</p>
+  </div>
+  <div class="grid grid-2">
+    <div class="card static plan">
+      <div class="eyebrow mute">Free</div>
+      <h3 class="serif" style="font-size:2.2rem;margin-top:8px">Tomelumo</h3>
+      <ul style="color:var(--mute)">
+        <li><span class="tick">✓</span> All features, with ads</li>
+        <li><span class="tick">✓</span> Read, search, highlight and make backups without signing in</li>
+        <li><span class="tick">✓</span> Write the text of recordings on your phone, free</li>
+        <li><span class="tick">✓</span> Add credit packs at any time. They never expire</li>
+        <li><span class="tick">✓</span> Remove the ads forever with one payment</li>
+      </ul>
+    </div>
+    <div class="plan plan-pro">
+      <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><div class="eyebrow" style="color:#4FD9CF">Subscription</div></div>
+      <h3 class="serif" style="font-size:2.2rem;margin-top:8px;position:relative">Tomelumo Monthly</h3>
+      <ul style="position:relative">
+        <li><span class="tick">✓</span> 300 AI credits every month</li>
+        <li><span class="tick">✓</span> No ads while it runs</li>
+        <li><span class="tick">✓</span> Cancel at any time in your store account</li>
+        <li><span class="tick">✓</span> Your books, notes and bought credits stay when it ends</li>
+      </ul>
+      <p class="mute" style="font-size:12.5px;margin:22px 0 0;position:relative">Renews every month until you cancel. The credits of a month end with that month. Payments and refunds are handled by Apple or Google.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule wrap"></div>
+
+<!-- PRIVACY -->
+<section id="privacy" class="wrap section">
+  <div class="priv">
+    <div>
+      <div class="eyebrow mute">— Privacy</div>
+      <h2 class="serif h2" style="margin-top:14px">Your library stays<br><em>with you.</em></h2>
+      <a class="btn btn-primary" style="margin-top:28px" href="privacy.html">Read the privacy policy <span>→</span></a>
+    </div>
+    <div class="priv-cards">
+      <div class="card"><h3>Stored on your device</h3><p>Books, notes, recordings and progress stay on your phone. We do not store them.</p></div>
+      <div class="card"><h3>What the AI gets</h3><p>Only the parts that a task needs pass through our server to OpenAI. We do not store or log them.</p></div>
+      <div class="card"><h3>Ads without following you</h3><p>The free app shows ads from Google that are not based on your interests. The app does not follow you in other apps.</p></div>
+      <div class="card"><h3>Delete your account yourself</h3><p>In the app, or by email. <a href="delete-account.html">See how</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="wrap" style="padding-bottom: clamp(64px, 9vw, 120px)">
+  <div class="card-dark support">
+    <div>
+      <div class="eyebrow" style="color:#4FD9CF">Support</div>
+      <h2 class="serif" style="font-size:2.2rem;margin-top:10px">Stuck on something?</h2>
+      <p class="mute" style="margin-top:10px">The user guide covers every part of the app with pictures. For anything else, write to us.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-light" href="help.html">Open the user guide</a>
+      <a class="btn btn-outline-light" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">Email support</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap bottom">
+    <div>© <span id="year">2026</span> SKM Studio. Tomelumo is a product of SKM Studio.</div>
+    <div><a href="../../">SKM Studio</a> &nbsp;·&nbsp; <a href="../">All products</a> &nbsp;·&nbsp; <a href="help.html">User guide</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of use</a> &nbsp;·&nbsp; <a href="delete-account.html">Delete account</a></div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

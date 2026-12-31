@@ -42,6 +42,27 @@ the English label and the legend shows the translated one. The header has a
 language selector that links between the pages. To add a language, add its
 entry to `help_ui.json` and make sure the app has its articles and `.arb`.
 
+## Tomelumo
+
+The app has no help articles inside, so they are in `tools/articles/tomelumo/en/`,
+and `product.json` lists them (`help_areas`), with `languages` and `intro`.
+
+```
+cd ../tomelumo
+flutter test --dart-define=STORE_LOOK=true --dart-define=SITE_SHOTS=build/site_shots test_e2e/site_shots_test.dart
+cd ../seekm79.github.io
+python3 tools/build_product.py products/tomelumo --app ../tomelumo \
+  --phone ../tomelumo/build/site_shots/phone --ipad ../tomelumo/build/site_shots/ipad
+```
+
+`privacy.html`, `terms.html` and `delete-account.html` are written by the app, so
+that they say the same as its pages. Do not edit them here:
+
+```
+cd ../tomelumo
+flutter test test/legal_pages_test.dart --dart-define=WRITE=true
+```
+
 ## Adding a product
 
 Copy `products/dialbook/` to `products/<slug>/`, edit `product.json`

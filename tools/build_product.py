@@ -13,6 +13,10 @@ app's app_<lang>.arb, and each label that appears on the article's
 screenshot (found through its English text, the pictures are English) gets
 a numbered marker on the picture. The articles are grouped by the app's own
 help areas (lib/domain/help.dart). Interface texts: tools/help_ui.json.
+
+An app without help articles of its own keeps them in tools/articles/<slug>/.
+Its product.json then has "help_areas" ([[area name, [article, ...]], ...]),
+"languages", and its own "intro" and "search" texts.
 """
 import argparse, json, re, html, pathlib, sys
 
@@ -66,10 +70,12 @@ for key, m in meta.items():
 
 # ---------- articles ----------
 UI = json.loads(pathlib.Path(__file__).with_name('help_ui.json').read_text())
-LANGS = list(UI)  # en first
-helpsrc = (APP / 'lib/domain/help.dart').read_text()
-AREAS = re.findall(r"^\s+'([a-z]+)',\s*$", helpsrc.split('const helpAreas = [')[1].split('];')[0], re.M)
-TOPICS = re.findall(r"HelpTopic\('(\w+)', '(\w+)'\)", helpsrc)
+LANGS = cfg.get('languages') or list(UI)  # en first
+OWN = cfg.get('help_areas')
+HELP = pathlib.Path(__file__).parent / 'articles' / cfg['slug'] if OWN else APP / 'assets/help'
+helpsrc = '' if OWN else (APP / 'lib/domain/help.dart').read_text()
+AREAS = [n for n, _ in OWN] if OWN else re.findall(r"^\s+'([a-z]+)',\s*$", helpsrc.split('const helpAreas = [')[1].split('];')[0], re.M)
+TOPICS = [(k, n) for n, keys in OWN for k in keys] if OWN else re.findall(r"HelpTopic\('(\w+)', '(\w+)'\)", helpsrc)
 AREA_KEY = {a: 'helpArea' + a.capitalize() for a in AREAS}
 
 REPORT_KEYS = {'salesperf': 'repSalesPerf', 'paymentsperf': 'repPaymentsPerf', 'touches': 'repTouches',
@@ -98,6 +104,7 @@ def inline(t):
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'\[\[help:(\w+)\]\]', lambda m: f'<a href="#{m.group(1)}">{titles.get(m.group(1), m.group(1))}</a>', t)
     t = re.sub(r'\[\[report:(\w+)\]\]', lambda m: f'<em>{report_name(m.group(1))}</em>', t)
+    t = re.sub(r'(?<!\[)\[([^\[\]]+)\]\(([\w./#-]+)\)', r'<a href="\2">\1</a>', t)
     return re.sub(r'\s*\[\[open:\w+\]\]', '', t)
 
 def md_to_html(text):
@@ -152,6 +159,7 @@ def find_box(text, m):
         if not (exact or loose): continue
         if b['h'] > 260 or area > m['size']['w'] * m['size']['h'] * 0.35: continue
         if b['y'] < 44: continue  # the page title in the top bar
+        if OWN and not b['tap']: continue  # a title further down
         score = (0 if exact else 1, 0 if b['tap'] else 1, area)
         if best is None or score < best[0]: best = (score, b)
     return best[1] if best else None
@@ -218,8 +226,8 @@ def load_lang(lang):
     f = APP / f'lib/l10n/app_{lang}.arb'
     labels = {**labels_en, **json.loads(f.read_text())} if lang != 'en' and f.exists() else labels_en
     titles, docs = {}, {}
-    for p in sorted((APP / 'assets/help/en').glob('*.md')):
-        lp = APP / 'assets/help' / lang / p.name
+    for p in sorted((HELP / 'en').glob('*.md')):
+        lp = HELP / lang / p.name
         t = (lp if lp.exists() else p).read_text()
         titles[p.stem] = re.sub(r'\{label:(\w+)\}', label, t.splitlines()[0].lstrip('# ').strip())
         docs[p.stem] = t
@@ -228,7 +236,7 @@ def page_name(lang): return 'help.html' if lang == 'en' else f'help-{lang}.html'
 
 def build(lang):
     load_lang(lang)
-    ui = UI[lang]
+    ui = {**UI[lang], **({k: cfg[k] for k in ('intro', 'search') if k in cfg} if lang == 'en' else {})}
     toc, body = [], []
     for area in AREAS:
         keys = [k for k, a in TOPICS if a == area and k in docs]
@@ -236,7 +244,8 @@ def build(lang):
         aname = labels.get(AREA_KEY[area], area)
         toc.append(f'<div class="toc-group"><div class="toc-title">{html.escape(aname)}</div><ul>' +
                    ''.join(f'<li><a href="#{k}">{html.escape(titles[k])}</a></li>' for k in keys) + '</ul></div>')
-        body.append(f'<section class="group" id="g-{area}"><h2 class="serif">{html.escape(aname)}</h2>')
+        area_id = re.sub('[^a-z]+', '-', area.lower())
+        body.append(f'<section class="group" id="g-{area_id}"><h2 class="serif">{html.escape(aname)}</h2>')
         for k in keys:
             fig, legend = figure(k)
             body.append(f'<article id="{k}" class="article card static{" has-shot" if fig else ""}">'
@@ -258,6 +267,8 @@ def build(lang):
     out = TEMPLATE
     for k, v in rep.items():
         out = out.replace('{{' + k + '}}', v)
+    if len(LANGS) == 1:  # nothing to choose
+        out = out.replace('</style>', '  .lang-pick { display: none; }\n</style>', 1)
     (P / page_name(lang)).write_text(out)
     return len(docs)
 

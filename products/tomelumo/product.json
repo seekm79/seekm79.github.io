@@ -1,0 +1,114 @@
+{
+  "slug": "tomelumo",
+  "name": "Tomelumo",
+  "tagline": "Your own books, recordings and videos become lessons",
+  "support_email": "kuanmeng.see@gmail.com",
+  "play_url": "",
+  "appstore_url": "",
+  "languages": [
+    "en"
+  ],
+  "intro": "Short guides for every part of the app, with pictures. Highlighted names are the exact words on the screen, and the numbers show where each one is.",
+  "search": "Search help, e.g. exam, recording, credits…",
+  "help_areas": [
+    [
+      "Getting started",
+      [
+        "start",
+        "add_book",
+        "scan",
+        "video",
+        "purpose",
+        "languages"
+      ]
+    ],
+    [
+      "Learning",
+      [
+        "lesson",
+        "read",
+        "review",
+        "ask",
+        "manual"
+      ]
+    ],
+    [
+      "Quizzes and exams",
+      [
+        "quiz",
+        "exam",
+        "result",
+        "progress"
+      ]
+    ],
+    [
+      "Classes and meetings",
+      [
+        "record",
+        "notes",
+        "meeting",
+        "groupchat",
+        "speakers"
+      ]
+    ],
+    [
+      "Conversation helper",
+      [
+        "talk",
+        "talklive"
+      ]
+    ],
+    [
+      "Tomelumo AI and payments",
+      [
+        "credits",
+        "plans",
+        "cancel",
+        "invite"
+      ]
+    ],
+    [
+      "Your phone and data",
+      [
+        "app_settings",
+        "backup",
+        "storage",
+        "delete_account",
+        "problem"
+      ]
+    ]
+  ],
+  "article_screens": {
+    "start": "welcome",
+    "add_book": "add",
+    "scan": "scan",
+    "video": "video",
+    "purpose": "purpose",
+    "languages": "languages",
+    "lesson": "lesson",
+    "read": "reader",
+    "review": "review",
+    "ask": "chat",
+    "manual": "manual",
+    "quiz": "quiz",
+    "exam": "exam",
+    "result": "result",
+    "progress": "progress",
+    "record": "record",
+    "notes": "notes",
+    "meeting": "summary",
+    "groupchat": "group",
+    "speakers": "names",
+    "talk": "talk",
+    "talklive": "talkready",
+    "credits": "cloud",
+    "plans": "plans",
+    "invite": "invite",
+    "app_settings": "settings",
+    "storage": "storage"
+  },
+  "screen_captions": {
+    "cloud": "Example prices in US dollars. The app shows yours.",
+    "plans": "Example prices in US dollars. The app shows yours."
+  }
+}
