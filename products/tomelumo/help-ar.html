@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomelumo · مركز المساعدة">
+<script>
+  // Open the language the visitor chose last time (kept in this browser only).
+  (function () {
+    try {
+      var pages = {"en": "help.html", "ms": "help-ms.html", "id": "help-id.html", "zh": "help-zh.html", "zh-Hant": "help-zh-Hant.html", "ja": "help-ja.html", "ko": "help-ko.html", "ta": "help-ta.html", "hi": "help-hi.html", "th": "help-th.html", "vi": "help-vi.html", "ar": "help-ar.html", "de": "help-de.html", "fr": "help-fr.html", "es": "help-es.html", "pt": "help-pt.html"}, saved = localStorage.getItem('skm-help-lang');
+      if (saved && saved !== 'ar' && pages[saved]) location.replace(pages[saved] + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<title>Tomelumo · مركز المساعدة</title>
+<link rel="alternate" hreflang="en" href="help.html"><link rel="alternate" hreflang="ms" href="help-ms.html"><link rel="alternate" hreflang="id" href="help-id.html"><link rel="alternate" hreflang="zh" href="help-zh.html"><link rel="alternate" hreflang="zh-Hant" href="help-zh-Hant.html"><link rel="alternate" hreflang="ja" href="help-ja.html"><link rel="alternate" hreflang="ko" href="help-ko.html"><link rel="alternate" hreflang="ta" href="help-ta.html"><link rel="alternate" hreflang="hi" href="help-hi.html"><link rel="alternate" hreflang="th" href="help-th.html"><link rel="alternate" hreflang="vi" href="help-vi.html"><link rel="alternate" hreflang="ar" href="help-ar.html"><link rel="alternate" hreflang="de" href="help-de.html"><link rel="alternate" hreflang="fr" href="help-fr.html"><link rel="alternate" hreflang="es" href="help-es.html"><link rel="alternate" hreflang="pt" href="help-pt.html">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .hero { padding: 64px 0 28px; position: relative; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 14px 0; }
+  .hero p { max-width: 640px; }
+  .search { margin-top: 28px; position: relative; max-width: 640px; }
+  .search input { width: 100%; padding: 18px 52px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg,#fff,#FBFAF5); font: inherit; font-size: 16px; color: var(--ink); outline: none; box-shadow: var(--shadow-card); }
+  .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .search svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--mute); }
+  .count { color: var(--mute); font-size: 13px; margin-top: 10px; min-height: 20px; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 48px; padding: 28px 0 96px; align-items: start; }
+  aside { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 8px; }
+  .toc-group { margin-bottom: 18px; }
+  .toc-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; }
+  .toc-group ul { list-style: none; margin: 0; padding: 0; }
+  .toc-group li a { display: block; padding: 5px 10px; font-size: 14px; color: var(--ink); border-inline-start: 2px solid transparent; margin-inline-start: -12px; }
+  .toc-group li a:hover { border-inline-start-color: var(--teal); color: var(--navy); }
+  .group h2 { font-size: 2.2rem; margin: 0 0 16px; padding-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .article { padding: 28px 30px; margin-bottom: 18px; display: grid; gap: 28px; }
+  .article.has-shot { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; }
+  .article.has-shot:has(.shot.kind-ipad) { grid-template-columns: 1fr; }
+  .article h3 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; }
+  .article p, .article li { color: var(--body); font-size: 15.5px; }
+  .article p { margin: 0 0 10px; } .article ol, .article ul { margin: 0 0 12px; padding-left: 22px; } .article li { margin: 4px 0; }
+  .article strong { color: var(--ink); font-weight: 600; background: linear-gradient(180deg, transparent 60%, rgba(20,163,154,.18) 60%); padding: 0 2px; border-radius: 3px; }
+  .article em { color: var(--navy); }
+  .article:target { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .article.hidden, .group.hidden { display: none; }
+  .shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot .phone { width: 210px; }
+  .shot .tablet { max-width: 760px; }
+  .shot .phone, .shot .tablet { position: relative; }
+  .shot-img { position: absolute; inset: 8px; }
+  .shot .tablet .shot-img { inset: 14px; }
+  .shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .shot-img img { border-radius: 30px; } .tablet .shot-img img { border-radius: 22px; }
+  .mark, .mark-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #22BFB4, #0E7F78); color: #fff; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 0 0 2px #fff; font-family: 'Onest', sans-serif; font-style: normal; }
+  .mark-box { position: absolute; z-index: 3; border: 2px solid #14A39A; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 0 999px rgba(10,37,64,.0); pointer-events: none; }
+  .mark { position: absolute; left: 0; top: 0; transform: translate(-55%, -55%); }
+  .shot figcaption { font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.45; }
+  .legend { list-style: none; margin: 0; padding: 0; width: 100%; font-size: 12.5px; color: var(--body); }
+  .legend li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; line-height: 1.4; }
+  .legend b { font-weight: 600; color: var(--ink); }
+  .legend small { color: var(--mute); font-size: 12px; }
+  .legend .mark-n { width: 18px; height: 18px; font-size: 10px; flex: none; margin-top: 1px; }
+  .support { padding: 36px; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .support p { margin: 6px 0 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    aside { position: static; max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 24px; }
+    .article { padding: 22px; } .article.has-shot { grid-template-columns: 1fr; }
+    .shot .phone { width: 220px; }
+  }
+  .nav-end { display: flex; align-items: center; gap: 12px; }
+  .lang-pick select { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,.08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23F5F3EC' stroke-width='1.5'/></svg>") no-repeat right 12px center; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 9px 32px 9px 16px; font: inherit; font-size: 13px; cursor: pointer; max-width: 150px; }
+  [dir=rtl] .lang-pick select { background-position: left 12px center; padding: 9px 16px 9px 32px; }
+  .lang-pick select option { color: #0A2540; background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shots-note { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
+  @media (max-width: 520px) { .nav-end .btn { display: none; } }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span class="serif">Tomelumo</span><span class="crumb">/</span><span style="color:rgba(245,243,236,.7)">مركز المساعدة</span></a>
+    <div class="links"><a href="index.html">Tomelumo</a><a href="privacy.html">الخصوصية</a><a href="../../">SKM Studio</a></div>
+    <div class="nav-end"><label class="lang-pick"><span class="sr">اللغة</span><select id="lang" aria-label="اللغة"><option value="help.html" data-lang="en">English</option><option value="help-ms.html" data-lang="ms">Bahasa Melayu</option><option value="help-id.html" data-lang="id">Bahasa Indonesia</option><option value="help-zh.html" data-lang="zh">中文（简体）</option><option value="help-zh-Hant.html" data-lang="zh-Hant">中文（繁體）</option><option value="help-ja.html" data-lang="ja">日本語</option><option value="help-ko.html" data-lang="ko">한국어</option><option value="help-ta.html" data-lang="ta">தமிழ்</option><option value="help-hi.html" data-lang="hi">हिन्दी</option><option value="help-th.html" data-lang="th">ไทย</option><option value="help-vi.html" data-lang="vi">Tiếng Việt</option><option value="help-ar.html" data-lang="ar" selected>العربية</option><option value="help-de.html" data-lang="de">Deutsch</option><option value="help-fr.html" data-lang="fr">Français</option><option value="help-es.html" data-lang="es">Español</option><option value="help-pt.html" data-lang="pt">Português</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">راسل الدعم</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="glow" style="width:520px;height:520px;right:-200px;top:-200px;background:radial-gradient(circle, rgba(20,163,154,.28), transparent 70%);"></div>
+    <div class="eyebrow">— مركز المساعدة</div>
+    <h1 class="serif">كيف يمكننا <em>مساعدتك؟</em></h1>
+    <p class="lead">أدلة قصيرة مصوّرة لكل جزء من التطبيق. الأسماء المميّزة هي الكلمات نفسها على الشاشة، والأرقام تبيّن مكانها.</p>
+    <p class="shots-note">لقطات الشاشة معروضة بالإنجليزية.</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث في المساعدة، مثل: امتحان، تسجيل، رصيد…" aria-label="ابحث في المساعدة، مثل: امتحان، تسجيل، رصيد…" autocomplete="off">
+    </div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <div class="layout">
+    <aside id="toc">
+      <div class="toc-group"><div class="toc-title">البداية</div><ul><li><a href="#start">الخطوات الأولى</a></li><li><a href="#add_book">إضافة كتاب أو مستند</a></li><li><a href="#scan">مسح الصفحات المطبوعة</a></li><li><a href="#video">التعلّم من فيديو على YouTube</a></li><li><a href="#purpose">دراسة أو قصة أو بحث أو عمل</a></li><li><a href="#languages">اللغات والصوت والمستوى</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">التعلّم</div><ul><li><a href="#lesson">أخذ درس</a></li><li><a href="#read">قراءة الكتاب الأصلي</a></li><li><a href="#review">مراجعة سريعة لفصل</a></li><li><a href="#ask">اسأل كتابك</a></li><li><a href="#manual">اتباع دليل الاستخدام خطوة بخطوة</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">الاختبارات والامتحانات</div><ul><li><a href="#quiz">إجراء اختبار قصير</a></li><li><a href="#exam">إنشاء امتحان تدريبي</a></li><li><a href="#result">عرض نتيجتك</a></li><li><a href="#progress">التقدّم وخطة الدراسة</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">الدروس والاجتماعات</div><ul><li><a href="#record">تسجيل درس أو اجتماع</a></li><li><a href="#notes">ملاحظات الدرس</a></li><li><a href="#meeting">ملخص الاجتماع ومهامه</a></li><li><a href="#groupchat">قراءة التسجيل كمحادثة جماعية</a></li><li><a href="#speakers">تسمية المتحدثين</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">مساعد المحادثة</div><ul><li><a href="#talk">التحضير لمحادثة</a></li><li><a href="#talklive">الحصول على مساعدة أثناء المحادثة</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Tomelumo AI والدفع</div><ul><li><a href="#credits">Tomelumo AI والرصيد</a></li><li><a href="#plans">الاشتراك الشهري وحزم الرصيد وإزالة الإعلانات</a></li><li><a href="#cancel">الإلغاء أو طلب استرداد المال</a></li><li><a href="#invite">دعوة الأصدقاء</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">هاتفك وبياناتك</div><ul><li><a href="#app_settings">اللغة والوضع الداكن والإشعارات</a></li><li><a href="#backup">النسخ الاحتياطي والانتقال إلى هاتف جديد</a></li><li><a href="#storage">المساحة والأرشيف وسلة المحذوفات</a></li><li><a href="#delete_account">حذف حسابك</a></li><li><a href="#problem">شيء ما لا يعمل</a></li></ul></div>
+    </aside>
+    <div id="articles">
+      <section class="group" id="g-getting-started"><h2 class="serif">البداية</h2>
+<article id="start" class="article card static has-shot"><div class="art-text"><h3>الخطوات الأولى</h3><ol><li>افتح التطبيق واضغط على <strong>ابدأ</strong>.</li><li>أدخل تاريخ ميلادك. Tomelumo مخصّص لمن بلغوا 18 عامًا أو أكثر. لا يُحفظ التاريخ نفسه.</li><li>سجّل الدخول إلى Tomelumo AI باستخدام Google، أو باستخدام Apple على iPhone أو iPad. يمكنك أيضًا تخطّي ذلك بالضغط على <strong>ليس الآن</strong> وتسجيل الدخول لاحقًا.</li><li>أضف كتابك الأول، أو اضغط على <strong>تجربة كتاب نموذجي</strong>.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>القراءة والبحث يعملان دون تسجيل الدخول. الدروس والاختبارات والإجابات تحتاج إلى Tomelumo AI: <a href="#credits">Tomelumo AI والرصيد</a>.</li><li>لغة التطبيق تتبع هاتفك. يمكنك تغييرها: <a href="#app_settings">اللغة والوضع الداكن والإشعارات</a>.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/welcome.webp" alt="الخطوات الأولى" loading="lazy"><span class="mark-box" style="left:5.2%;top:76.9%;width:89.6%;height:7.2%" title="ابدأ"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ابدأ</b><br><small>افتح التطبيق واضغط على ابدأ.</small></span></li></ol></figure></article>
+<article id="add_book" class="article card static has-shot"><div class="art-text"><h3>إضافة كتاب أو مستند</h3><ol><li>اضغط على <strong>+</strong> في الأسفل.</li><li>اختر <strong>ملف</strong> لملف PDF أو EPUB أو Word أو ملف نصي.</li><li>حدّد الملف. يجد التطبيق الصفحات والفصول.</li><li>اختر كيف ستستخدمه: <a href="#purpose">دراسة أو قصة أو بحث أو عمل</a>.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>لا يمكن فتح الملفات المحمية من النسخ. اطلب من البائع نسخة دون حماية، أو امسح صفحات كتاب مطبوع تملكه.</li><li>يمكنك أيضًا مشاركة ملف إلى Tomelumo من تطبيق آخر.</li><li>أضف فقط الكتب والملفات التي يحق لك استخدامها.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/add.webp" alt="إضافة كتاب أو مستند" loading="lazy"><span class="mark-box" style="left:4.2%;top:38.4%;width:91.5%;height:9.2%" title="ملف"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ملف</b><br><small>اختر ملف لملف PDF أو EPUB أو Word أو ملف نصي.</small></span></li></ol></figure></article>
+<article id="scan" class="article card static has-shot"><div class="art-text"><h3>مسح الصفحات المطبوعة</h3><ol><li>اضغط على <strong>+</strong>، ثم <strong>صفحات مطبوعة</strong>.</li><li>ضع الصفحة على طاولة داكنة في ضوء جيد.</li><li>اضغط على <strong>فتح الكاميرا</strong>، أو <strong>اختيار من الصور</strong> إذا كانت لديك صور بالفعل.</li><li>راجع الصفحات واستخدمها. يقرأ التطبيق النص.</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/scan.webp" alt="مسح الصفحات المطبوعة" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="فتح الكاميرا"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:6.9%" title="اختيار من الصور"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>فتح الكاميرا</b><br><small>اضغط على فتح الكاميرا، أو اختيار من الصور إذا كانت لديك صور بالفعل.</small></span></li><li><span class="mark-n">2</span><span><b>اختيار من الصور</b><br><small>اضغط على فتح الكاميرا، أو اختيار من الصور إذا كانت لديك صور بالفعل.</small></span></li></ol></figure></article>
+<article id="video" class="article card static has-shot"><div class="art-text"><h3>التعلّم من فيديو على YouTube</h3><ol><li>اضغط على <strong>+</strong>، ثم <strong>YouTube</strong>.</li><li>الصق الرابط في <strong>رابط الفيديو</strong>.</li><li>اختر <strong>لغة الملاحظات</strong> واضغط على <strong>إنشاء ملاحظات</strong>.</li></ol>
+<p>تحصل على ملاحظات مع الأوقات، ويمكنك بدء درس أو اختبار منها.</p>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>يجب أن يحتوي الفيديو على ترجمة نصية يستطيع التطبيق قراءتها. بعض الفيديوهات لا تحتوي عليها.</li><li>لا يُنزَّل الفيديو نفسه، بل يعمل من YouTube.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/video.webp" alt="التعلّم من فيديو على YouTube" loading="lazy"><span class="mark-box" style="left:4.2%;top:20.3%;width:91.5%;height:7.3%" title="رابط الفيديو"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>رابط الفيديو</b><br><small>الصق الرابط في رابط الفيديو.</small></span></li></ol></figure></article>
+<article id="purpose" class="article card static has-shot"><div class="art-text"><h3>دراسة أو قصة أو بحث أو عمل</h3><p>عند إضافة كتاب، يسألك التطبيق كيف ستستخدمه:</p>
+<ul><li><strong>دراسة</strong>: دروس واختبارات وامتحانات وتقدّم.</li><li><strong>قصة</strong>: يقرؤه لك راوٍ، ولا يكشف أبدًا ما سيحدث لاحقًا.</li><li><strong>بحث</strong>: الإجابات من الكتاب فقط، ومع كل إجابة صفحتها.</li><li><strong>عمل</strong>: مساعدة خطوة بخطوة من دليل الاستخدام.</li></ul>
+<p>يمكنك تغيير ذلك لاحقًا في إعدادات الكتاب. لا يُعاد تجهيز الكتاب.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/purpose.webp" alt="دراسة أو قصة أو بحث أو عمل" loading="lazy"><span class="mark-box" style="left:4.2%;top:23.2%;width:91.5%;height:10.1%" title="دراسة"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:34.0%;width:91.5%;height:10.1%" title="قصة"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:44.7%;width:91.5%;height:11.6%" title="بحث"><span class="mark">3</span></span><span class="mark-box" style="left:4.2%;top:57.0%;width:91.5%;height:10.1%" title="عمل"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>دراسة</b><br><small>دراسة: دروس واختبارات وامتحانات وتقدّم.</small></span></li><li><span class="mark-n">2</span><span><b>قصة</b><br><small>قصة: يقرؤه لك راوٍ، ولا يكشف أبدًا ما سيحدث لاحقًا.</small></span></li><li><span class="mark-n">3</span><span><b>بحث</b><br><small>بحث: الإجابات من الكتاب فقط، ومع كل إجابة صفحتها.</small></span></li><li><span class="mark-n">4</span><span><b>عمل</b><br><small>عمل: مساعدة خطوة بخطوة من دليل الاستخدام.</small></span></li></ol></figure></article>
+<article id="languages" class="article card static has-shot"><div class="art-text"><h3>اللغات والصوت والمستوى</h3><p>افتح كتابًا واضغط على رمز الترس في الأعلى.</p>
+<ul><li><strong>لغة الكتاب</strong> هي اللغة التي كُتب بها الكتاب.</li><li><strong>لغة المعلم</strong> هي اللغة التي تريد أن تتعلّم بها. يمكن أن تكون مختلفة.</li><li><strong>الصوت</strong> لاختيار الصوت وسرعته. يُنزَّل الصوت الطبيعي مرة واحدة، ثم يعمل دون إنترنت.</li><li><strong>مستواك</strong> يجعل الشرح أبسط أو أعمق.</li></ul>
+<p>عندما تختلف اللغتان، يمكنك اختيار اللغتين معًا في الدرس، وهذا يفيد إذا كان امتحانك بلغة الكتاب، أو لغة المعلّم فقط.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/languages.webp" alt="اللغات والصوت والمستوى" loading="lazy"></div></div></figure></article>
+</section>
+<section class="group" id="g-learning"><h2 class="serif">التعلّم</h2>
+<article id="lesson" class="article card static has-shot"><div class="art-text"><h3>أخذ درس</h3><ol><li>افتح كتابًا، واضغط على فصل، ثم <strong>درس</strong>. يعيدك <strong>متابعة التعلم</strong> في المكتبة إلى حيث توقفت.</li><li>اضغط على زر التشغيل. يشرح المعلّم الفصل بصوته، وتبقى الملاحظات والرسوم على الشاشة.</li><li>اضغط على فقاعة الكلام لتسأل في منتصف الدرس.</li><li>في النهاية، اختبر ما تتذكّره.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>يظهر الجزء الأول فور جاهزيته. ويُكتب الباقي أثناء استماعك.</li><li>يُحفظ الدرس المكتمل. يمكنك أخذه مرة أخرى دون إنترنت ودون رصيد. يجب أن يكون في هاتفك صوت لتلك اللغة.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/lesson.webp" alt="أخذ درس" loading="lazy"></div></div></figure></article>
+<article id="read" class="article card static has-shot"><div class="art-text"><h3>قراءة الكتاب الأصلي</h3><p>افتح كتابًا واضغط على <strong>الكتاب الأصلي</strong>.</p>
+<ul><li><strong>اشرح هذه الصفحة</strong>: يشرح المعلّم الصفحة المفتوحة بصوته.</li><li><strong>اسأل الذكاء الاصطناعي</strong>: اسأل عن الصفحة.</li><li>اضغط على جزء من النص لشرحه أو سماعه أو تمييزه أو إضافة ملاحظة. الصفحة المعروضة كما طُبعت لها زر في الأعلى يعرض نصّها.</li><li>إذا كان الكتاب بلغة أخرى، بدّل بين <strong>الأصل</strong> و<strong>الترجمة</strong> و<strong>كلاهما</strong>.</li><li>الإشارة المرجعية في الأعلى تحفظ مكانك.</li><li>العدسة المكبّرة تجعل النص أكبر أو أصغر.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/reader.webp" alt="قراءة الكتاب الأصلي" loading="lazy"><span class="mark-box" style="left:50.7%;top:87.8%;width:45.0%;height:7.8%" title="اشرح هذه الصفحة"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:87.8%;width:45.0%;height:7.8%" title="اسأل الذكاء الاصطناعي"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>اشرح هذه الصفحة</b><br><small>اشرح هذه الصفحة: يشرح المعلّم الصفحة المفتوحة بصوته.</small></span></li><li><span class="mark-n">2</span><span><b>اسأل الذكاء الاصطناعي</b><br><small>اسأل الذكاء الاصطناعي: اسأل عن الصفحة.</small></span></li></ol></figure></article>
+<article id="review" class="article card static has-shot"><div class="art-text"><h3>مراجعة سريعة لفصل</h3><p>اضغط على فصل، ثم <strong>مراجعة سريعة</strong>. ترى الفصل في رسم واحد، وتحته النقاط التي عليك تذكّرها.</p>
+<ul><li><strong>فتح بحجم كبير</strong> يعرض الرسم على الشاشة كاملة.</li><li><strong>اختبرني</strong> يبدأ اختبارًا قصيرًا عن الفصل.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/review.webp" alt="مراجعة سريعة لفصل" loading="lazy"><span class="mark-box" style="left:57.5%;top:66.2%;width:33.8%;height:6.2%" title="فتح بحجم كبير"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="اختبرني"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>فتح بحجم كبير</b><br><small>فتح بحجم كبير يعرض الرسم على الشاشة كاملة.</small></span></li><li><span class="mark-n">2</span><span><b>اختبرني</b><br><small>اختبرني يبدأ اختبارًا قصيرًا عن الفصل.</small></span></li></ol></figure></article>
+<article id="ask" class="article card static has-shot"><div class="art-text"><h3>اسأل كتابك</h3><ol><li>افتح كتابًا واضغط على <strong>سؤال</strong>.</li><li>اكتب سؤالك، أو اضغط على الميكروفون وقله.</li><li>اقرأ الإجابة. الصفحة التي جاءت منها موجودة تحتها. اضغط عليها لفتحها.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>الإجابة التي لا تأتي من كتابك تُعلَّم بأنها معرفة عامة.</li><li>قد يخطئ الذكاء الاصطناعي. تحقّق من الإجابات المهمة في الصفحة نفسها.</li><li>الإشارة المرجعية تحت الإجابة تحفظها. والنقاط الثلاث تتيح لك مشاركتها أو الإبلاغ عن خطأ.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/chat.webp" alt="اسأل كتابك" loading="lazy"><span class="mark-box" style="left:65.9%;top:88.8%;width:13.4%;height:6.2%" title="سؤال"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>سؤال</b><br><small>افتح كتابًا واضغط على سؤال.</small></span></li></ol></figure></article>
+<article id="manual" class="article card static has-shot"><div class="art-text"><h3>اتباع دليل الاستخدام خطوة بخطوة</h3><ol><li>أضف الدليل واختر <strong>عمل</strong>.</li><li>يجد التطبيق المهام الموجودة فيه. اضغط على واحدة.</li><li>اقرأ خطوة واحدة في كل مرة أو استمع إليها، ثم اضغط على <strong>تمت الخطوة</strong>.</li></ol>
+<p>تظهر التحذيرات بكلمات الدليل نفسها. ويجيب <strong>اسأل عن هذه الخطوة</strong> من الدليل فقط.</p>
+<p>اتبع قواعد السلامة في شركتك. التطبيق لا يحل محل التدريب.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/manual.webp" alt="اتباع دليل الاستخدام خطوة بخطوة" loading="lazy"><span class="mark-box" style="left:22.1%;top:88.2%;width:73.6%;height:7.3%" title="تمت الخطوة"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="اسأل عن هذه الخطوة"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>تمت الخطوة</b><br><small>اقرأ خطوة واحدة في كل مرة أو استمع إليها، ثم اضغط على تمت الخطوة.</small></span></li><li><span class="mark-n">2</span><span><b>اسأل عن هذه الخطوة</b><br><small>ويجيب اسأل عن هذه الخطوة من الدليل فقط.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-quizzes-and-exams"><h2 class="serif">الاختبارات والامتحانات</h2>
+<article id="quiz" class="article card static has-shot"><div class="art-text"><h3>إجراء اختبار قصير</h3><ol><li>افتح كتابًا، واضغط على <strong>اختبار</strong>، واختر فصلًا أو الكتاب كله.</li><li>اضغط على إجابة. يخبرك التطبيق فورًا هل هي صحيحة، ولماذا.</li><li>اضغط على <strong>السؤال التالي</strong>.</li></ol>
+<p>الأسئلة التي أخطأت فيها تعود لاحقًا في <strong>مراجعة سريعة</strong> في المكتبة، حتى تتقنها.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/quiz.webp" alt="إجراء اختبار قصير" loading="lazy"></div></div></figure></article>
+<article id="exam" class="article card static has-shot"><div class="art-text"><h3>إنشاء امتحان تدريبي</h3><ol><li>افتح <strong>التدريب</strong> واختر كتابًا.</li><li>اختر الفصول، وعدد الأسئلة السهلة والمتوازنة والصعبة، والوقت المحدد.</li><li>فعّل <strong>إجابات كتابية</strong> إذا أردت كتابة إجاباتك بنفسك. يصحّحها الذكاء الاصطناعي ويشرح الدرجة.</li><li>اضغط على <strong>بدء الامتحان</strong>. يبدأ الوقت عندما تبدأ.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>السطر فوق الزر يبيّن كم رصيدًا تقريبًا تحتاجه الأسئلة الجديدة. الأسئلة المحفوظة لا تستخدم أي رصيد.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/exam.webp" alt="إنشاء امتحان تدريبي" loading="lazy"><span class="mark-box" style="left:4.2%;top:78.8%;width:91.5%;height:11.6%" title="إجابات كتابية"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:96.0%;width:91.5%;height:1.4%" title="بدء الامتحان"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>إجابات كتابية</b><br><small>فعّل إجابات كتابية إذا أردت كتابة إجاباتك بنفسك.</small></span></li><li><span class="mark-n">2</span><span><b>بدء الامتحان</b><br><small>اضغط على بدء الامتحان.</small></span></li></ol></figure></article>
+<article id="result" class="article card static has-shot"><div class="art-text"><h3>عرض نتيجتك</h3><p>بعد الامتحان ترى درجتك وكل سؤال.</p>
+<ul><li>اضغط على سؤال لترى إجابتك والإجابة الصحيحة والسبب.</li><li><strong>علّمني ما أخطأت فيه</strong> ينشئ درسًا مما أخطأت فيه فقط.</li><li><strong>أسئلة جديدة</strong> يبدأ امتحانًا آخر بأسئلة مختلفة.</li><li>الامتحانات السابقة موجودة في <strong>الاختبارات السابقة</strong>.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/result.webp" alt="عرض نتيجتك" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="علّمني ما أخطأت فيه"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="أسئلة جديدة"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>علّمني ما أخطأت فيه</b><br><small>علّمني ما أخطأت فيه ينشئ درسًا مما أخطأت فيه فقط.</small></span></li><li><span class="mark-n">2</span><span><b>أسئلة جديدة</b><br><small>أسئلة جديدة يبدأ امتحانًا آخر بأسئلة مختلفة.</small></span></li></ol></figure></article>
+<article id="progress" class="article card static has-shot"><div class="art-text"><h3>التقدّم وخطة الدراسة</h3><p>يعرض <strong>التقدم</strong> الأيام المتتالية، ووقت تعلّمك هذا الأسبوع، وما عليك فعله اليوم.</p>
+<ol><li>اضغط على <strong>إضافة اختبار</strong> واختر مادة.</li><li>اختر يوم الامتحان.</li><li>يوزّع التطبيق الفصول على الأيام التي تسبقه.</li></ol>
+<p>اضغط على مادة لترى المواضيع التي تحتاج إلى تدريب أكثر.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/progress.webp" alt="التقدّم وخطة الدراسة" loading="lazy"><span class="mark-box" style="left:22.4%;top:88.4%;width:21.1%;height:8.9%" title="التقدم"><span class="mark">1</span></span><span class="mark-box" style="left:63.2%;top:62.7%;width:32.6%;height:6.2%" title="إضافة اختبار"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>التقدم</b><br><small>يعرض التقدم الأيام المتتالية، ووقت تعلّمك هذا الأسبوع، وما عليك فعله اليوم.</small></span></li><li><span class="mark-n">2</span><span><b>إضافة اختبار</b><br><small>اضغط على إضافة اختبار واختر مادة.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-classes-and-meetings"><h2 class="serif">الدروس والاجتماعات</h2>
+<article id="record" class="article card static has-shot"><div class="art-text"><h3>تسجيل درس أو اجتماع</h3><ol><li>اضغط على <strong>+</strong>، ثم <strong>حصة أو اجتماع</strong>.</li><li>اختر <strong>حصة</strong> أو <strong>اجتماع</strong>.</li><li>اضغط على الزر الأحمر للبدء. يستخدم <strong>إضافة ملف صوت أو فيديو</strong> تسجيلًا موجودًا لديك.</li><li>عند الانتهاء، اختر كيف يُكتب النص: بالذكاء الاصطناعي، أو على هذا الهاتف.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>يجب أن يوافق كل من يُسجَّل صوته. هذا قانون في كثير من البلدان.</li><li>مع الذكاء الاصطناعي تحصل على أفضل نص، حتى عندما يمزج الناس بين اللغات. يستخدم رصيدًا واحدًا لكل دقيقة كلام. يعرض التطبيق الرصيد المطلوب قبل البدء.</li><li>على هذا الهاتف يكون مجانيًا ولا يُرسل شيء، لكنه قد يستغرق وقتًا بطول التسجيل. يُنزَّل ملف الصوت مرة واحدة.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/record.webp" alt="تسجيل درس أو اجتماع" loading="lazy"><span class="mark-box" style="left:4.2%;top:19.8%;width:45.0%;height:14.3%" title="حصة"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:19.8%;width:45.0%;height:14.3%" title="اجتماع"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="إضافة ملف صوت أو فيديو"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>حصة</b><br><small>اختر حصة أو اجتماع.</small></span></li><li><span class="mark-n">2</span><span><b>اجتماع</b><br><small>اختر حصة أو اجتماع.</small></span></li><li><span class="mark-n">3</span><span><b>إضافة ملف صوت أو فيديو</b><br><small>يستخدم إضافة ملف صوت أو فيديو تسجيلًا موجودًا لديك.</small></span></li></ol></figure></article>
+<article id="notes" class="article card static has-shot"><div class="art-text"><h3>ملاحظات الدرس</h3><p>بعد تسجيل درس، تحصل على النقاط الرئيسية والواجب المنزلي والكلمات المهمة. اضغط على وقت لسماع تلك اللحظة.</p>
+<ul><li><strong>نسخ</strong> ينسخ الملاحظات.</li><li><strong>إعادة الكتابة</strong> يكتبها من جديد، مثلًا بعد أن تصحّح النص.</li><li><strong>ترجمة</strong> يعرضها بلغة أخرى.</li><li><strong>التدريب</strong> ينشئ درسًا واختبارًا من التسجيل.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/notes.webp" alt="ملاحظات الدرس" loading="lazy"><span class="mark-box" style="left:4.2%;top:35.7%;width:45.0%;height:6.9%" title="نسخ"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:35.7%;width:45.0%;height:6.9%" title="إعادة الكتابة"><span class="mark">2</span></span><span class="mark-box" style="left:48.3%;top:16.6%;width:24.4%;height:5.7%" title="ترجمة"><span class="mark">3</span></span><span class="mark-box" style="left:70.9%;top:16.6%;width:22.6%;height:5.7%" title="التدريب"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>نسخ</b><br><small>نسخ ينسخ الملاحظات.</small></span></li><li><span class="mark-n">2</span><span><b>إعادة الكتابة</b><br><small>إعادة الكتابة يكتبها من جديد، مثلًا بعد أن تصحّح النص.</small></span></li><li><span class="mark-n">3</span><span><b>ترجمة</b><br><small>ترجمة يعرضها بلغة أخرى.</small></span></li><li><span class="mark-n">4</span><span><b>التدريب</b><br><small>التدريب ينشئ درسًا واختبارًا من التسجيل.</small></span></li></ol></figure></article>
+<article id="meeting" class="article card static has-shot"><div class="art-text"><h3>ملخص الاجتماع ومهامه</h3><p>بعد الاجتماع تحصل على ملخص و<strong>القرارات</strong> و<strong>المهام</strong> لكل شخص. اضغط على الدائرة عند إنجاز مهمة.</p>
+<p>زر المشاركة في الأعلى يرسل الملخص إلى أشخاص آخرين.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/summary.webp" alt="ملخص الاجتماع ومهامه" loading="lazy"></div></div></figure></article>
+<article id="groupchat" class="article card static has-shot"><div class="art-text"><h3>قراءة التسجيل كمحادثة جماعية</h3><p>يعرض <strong>دردشة جماعية</strong> من قال ماذا، مثل الرسائل. اضغط على رسالة لسماعها. لتصحيح خطأ، افتح <strong>النص المكتوب</strong> واضغط مطوّلًا على السطر.</p>
+<ul><li>يبدّل <strong>AI</strong> و<strong>هذا الهاتف</strong> بين نصّي التسجيل. الرجوع لا يستخدم أي رصيد.</li><li>السهم الدائري يكتب النص من جديد. يسألك التطبيق أولًا.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/group.webp" alt="قراءة التسجيل كمحادثة جماعية" loading="lazy"><span class="mark-box" style="left:28.4%;top:18.8%;width:27.9%;height:5.7%" title="دردشة جماعية"><span class="mark">1</span></span><span class="mark-box" style="left:55.0%;top:18.8%;width:25.9%;height:5.7%" title="النص المكتوب"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:26.4%;width:38.1%;height:6.2%" title="هذا الهاتف"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>دردشة جماعية</b><br><small>يعرض دردشة جماعية من قال ماذا، مثل الرسائل.</small></span></li><li><span class="mark-n">2</span><span><b>النص المكتوب</b><br><small>لتصحيح خطأ، افتح النص المكتوب واضغط مطوّلًا على السطر.</small></span></li><li><span class="mark-n">3</span><span><b>هذا الهاتف</b><br><small>يبدّل AI وهذا الهاتف بين نصّي التسجيل.</small></span></li></ol></figure></article>
+<article id="speakers" class="article card static has-shot"><div class="art-text"><h3>تسمية المتحدثين</h3><ol><li>افتح التسجيل واضغط على <strong>من كان يتحدث؟</strong>، أو <strong>الأسماء</strong> في النص.</li><li>استمع إلى كل صوت واكتب اسمًا. يتغيّر التسجيل كله.</li><li>اضغط على <strong>هذا أنا</strong> لصوتك أنت.</li><li>اضغط على <strong>حفظ الأسماء</strong>.</li></ol>
+<p>أعطِ صوتين الاسم نفسه لدمجهما. يجري التمييز بين الأصوات على هاتفك وقد يخطئ، خاصة عندما يتكلم عدة أشخاص معًا.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/names.webp" alt="تسمية المتحدثين" loading="lazy"><span class="mark-box" style="left:59.0%;top:44.4%;width:32.3%;height:6.2%" title="هذا أنا"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="حفظ الأسماء"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>هذا أنا</b><br><small>اضغط على هذا أنا لصوتك أنت.</small></span></li><li><span class="mark-n">2</span><span><b>حفظ الأسماء</b><br><small>اضغط على حفظ الأسماء.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-conversation-helper"><h2 class="serif">مساعد المحادثة</h2>
+<article id="talk" class="article card static has-shot"><div class="art-text"><h3>التحضير لمحادثة</h3><ol><li>اضغط على <strong>+</strong>، ثم <strong>مساعد المحادثة</strong>.</li><li>اكتب الموقف وما تريده ومع من ستتحدث.</li><li>أضف ملفًا أو صفحة ويب إذا كان ذلك يفيد، مثل قائمة أسعار أو سيرتك الذاتية.</li><li>اضغط على <strong>حضّرني</strong>. يكتب التطبيق ما قد يقوله الطرف الآخر، وإجابات جيدة.</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talk.webp" alt="التحضير لمحادثة" loading="lazy"></div></div></figure></article>
+<article id="talklive" class="article card static has-shot"><div class="art-text"><h3>الحصول على مساعدة أثناء المحادثة</h3><ol><li>افتح تحضيرك واضغط على <strong>بدء الاستماع</strong>.</li><li>ضع الهاتف قرب الأصوات.</li><li>عندما يسأل أحد شيئًا، تظهر إجابة قصيرة يمكنك قولها بكلماتك.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>لا يستطيع التطبيق سماع مكالمة على الهاتف نفسه.</li><li>لا يُحفظ أي صوت. تُرسل الكلمات وملاحظاتك إلى Tomelumo AI للعثور على إجابة.</li><li>أخبر الآخرين بأنك تستخدم التطبيق عندما يتطلب القانون أو الأدب ذلك.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talkready.webp" alt="الحصول على مساعدة أثناء المحادثة" loading="lazy"><span class="mark-box" style="left:4.2%;top:93.9%;width:91.5%;height:3.4%" title="بدء الاستماع"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>بدء الاستماع</b><br><small>افتح تحضيرك واضغط على بدء الاستماع.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-tomelumo-ai-and-payments"><h2 class="serif">Tomelumo AI والدفع</h2>
+<article id="credits" class="article card static has-shot"><div class="art-text"><h3>Tomelumo AI والرصيد</h3><p>جميع ميزات التطبيق مجانية. عمل الذكاء الاصطناعي وحده يستخدم الرصيد: كتابة الدروس والأسئلة والإجابات، ونص التسجيلات.</p>
+<ol><li>افتح <strong>الإعدادات</strong>، ثم Tomelumo AI.</li><li>سجّل الدخول باستخدام Google أو Apple.</li><li>اطّلع على رصيدك، أو اشترِ المزيد.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>الرصيد الذي تشتريه لا تنتهي صلاحيته ولا يحتاج إلى اشتراك.</li><li>ما كُتب بالفعل، مثل درس مكتمل، لا يستخدم رصيدًا إضافيًا.</li><li>قد يحصل المستخدمون الجدد على رصيد مجاني، مرة واحدة لكل هاتف. يعرض التطبيق ذلك عند توفّره.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/cloud.webp" alt="Tomelumo AI والرصيد" loading="lazy"></div></div></figure></article>
+<article id="plans" class="article card static has-shot"><div class="art-text"><h3>الاشتراك الشهري وحزم الرصيد وإزالة الإعلانات</h3><ul><li><strong>شهري</strong> يمنحك رصيدًا للذكاء الاصطناعي كل شهر ولا يعرض إعلانات ما دام ساريًا. ينتهي رصيد الشهر بنهاية ذلك الشهر.</li><li><strong>إزالة الإعلانات</strong> يُدفع مرة واحدة ويبقى دائمًا. لا يتضمن رصيدًا للذكاء الاصطناعي.</li><li><strong>حزم الرصيد</strong> تضيف رصيدًا في أي وقت. وتبقى الإعلانات.</li></ul>
+<p>يعرض التطبيق السعر بعملتك قبل الشراء. على هاتف جديد، اضغط على <strong>استعادة المشتريات</strong>.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/plans.webp" alt="الاشتراك الشهري وحزم الرصيد وإزالة الإعلانات" loading="lazy"><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:27.9%" title="شهري"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>شهري</b><br><small>شهري يمنحك رصيدًا للذكاء الاصطناعي كل شهر ولا يعرض إعلانات ما دام ساريًا.</small></span></li></ol></figure></article>
+<article id="cancel" class="article card static"><div class="art-text"><h3>الإلغاء أو طلب استرداد المال</h3><p><strong>إلغاء الاشتراك</strong></p>
+<ol><li>iPhone وiPad: افتح الإعدادات، واضغط على اسمك، ثم الاشتراكات.</li><li>Android: افتح Google Play، واضغط على صورتك، ثم الدفعات والاشتراكات.</li><li>اختر Tomelumo وألغِ الاشتراك قبل الدفعة التالية بـ 24 ساعة على الأقل.</li></ol>
+<p>يبقى الاشتراك ساريًا حتى نهاية المدة التي دفعت ثمنها. بعد ذلك تعود الإعلانات. تبقى كتبك وملاحظاتك والرصيد الذي اشتريته.</p>
+<p><strong>استرداد المال</strong> تقرّره Apple أو Google. اطلبه على reportaproblem.apple.com أو في Google Play. يُزال رصيد أي عملية شراء استُرد ثمنها.</p></div></article>
+<article id="invite" class="article card static has-shot"><div class="art-text"><h3>دعوة الأصدقاء</h3><ol><li>افتح <strong>الإعدادات</strong>، ثم Tomelumo AI، ثم <strong>دعوة الأصدقاء</strong>.</li><li>اضغط على <strong>مشاركة</strong> لإرسال رمزك.</li><li>عندما يستخدمه صديقك ويدفع لأول مرة، يحصل كلاكما على رصيد.</li></ol>
+<p>القواعد ومقدار الرصيد موجودان في الصفحة نفسها.</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/invite.webp" alt="دعوة الأصدقاء" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="مشاركة"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>مشاركة</b><br><small>اضغط على مشاركة لإرسال رمزك.</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-your-phone-and-data"><h2 class="serif">هاتفك وبياناتك</h2>
+<article id="app_settings" class="article card static has-shot"><div class="art-text"><h3>اللغة والوضع الداكن والإشعارات</h3><p>افتح <strong>الإعدادات</strong>.</p>
+<ul><li><strong>لغة التطبيق</strong>: 16 لغة.</li><li><strong>المظهر</strong>: فاتح أو داكن أو مثل الهاتف.</li><li><strong>الإشعارات</strong>: تخبرك عندما يكون كتاب أو ملاحظات جاهزة.</li><li><strong>استخدام بيانات الهاتف</strong>: يسمح بالتنزيلات الكبيرة وإرسال التسجيلات دون Wi-Fi.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/settings.webp" alt="اللغة والوضع الداكن والإشعارات" loading="lazy"><span class="mark-box" style="left:76.4%;top:88.4%;width:21.1%;height:8.9%" title="الإعدادات"><span class="mark">1</span></span><span class="mark-box" style="left:8.2%;top:64.0%;width:83.6%;height:8.5%" title="لغة التطبيق"><span class="mark">2</span></span><span class="mark-box" style="left:8.2%;top:56.1%;width:83.6%;height:8.5%" title="المظهر"><span class="mark">3</span></span><span class="mark-box" style="left:8.2%;top:71.9%;width:83.6%;height:10.0%" title="الإشعارات"><span class="mark">4</span></span><span class="mark-box" style="left:8.2%;top:81.2%;width:83.6%;height:12.1%" title="استخدام بيانات الهاتف"><span class="mark">5</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>الإعدادات</b><br><small>افتح الإعدادات.</small></span></li><li><span class="mark-n">2</span><span><b>لغة التطبيق</b><br><small>لغة التطبيق: 16 لغة.</small></span></li><li><span class="mark-n">3</span><span><b>المظهر</b><br><small>المظهر: فاتح أو داكن أو مثل الهاتف.</small></span></li><li><span class="mark-n">4</span><span><b>الإشعارات</b><br><small>الإشعارات: تخبرك عندما يكون كتاب أو ملاحظات جاهزة.</small></span></li><li><span class="mark-n">5</span><span><b>استخدام بيانات الهاتف</b><br><small>استخدام بيانات الهاتف: يسمح بالتنزيلات الكبيرة وإرسال التسجيلات دون Wi-Fi.</small></span></li></ol></figure></article>
+<article id="backup" class="article card static"><div class="art-text"><h3>النسخ الاحتياطي والانتقال إلى هاتف جديد</h3><p>مكتبتك موجودة على هاتفك فقط. ليست لدينا نسخة منها، لذلك أنشئ نسخًا احتياطية.</p>
+<ol><li>افتح <strong>الإعدادات</strong>، ثم <strong>النسخ الاحتياطي</strong>.</li><li>اضغط على <strong>إنشاء نسخة احتياطية</strong> واحفظ الملف في مكان آمن، مثل التخزين السحابي الخاص بك.</li><li>على الهاتف الجديد، اضغط على <strong>استعادة نسخة احتياطية</strong> في الصفحة الأولى أو في الإعدادات.</li></ol>
+<p><strong>من المفيد أن تعرف</strong></p>
+<ul><li>الاستعادة تستبدل كل ما هو موجود في التطبيق.</li><li>الملف غير مشفّر. لا تشاركه.</li><li>عندما تصبح آخر نسخة احتياطية قديمة، تذكّرك المكتبة بذلك.</li></ul></div></article>
+<article id="storage" class="article card static has-shot"><div class="art-text"><h3>المساحة والأرشيف وسلة المحذوفات</h3><ul><li>يبيّن <strong>التخزين</strong> في الإعدادات ما يستخدم المساحة، ويتيح لك التنظيف.</li><li>يخفي <strong>الأرشيف</strong> مادة مكتملة من المكتبة. لا يُحذف شيء.</li><li>ما تحذفه يذهب إلى <strong>سلة المحذوفات</strong> لمدة 30 يومًا. يمكنك استعادته حتى ذلك الحين.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/storage.webp" alt="المساحة والأرشيف وسلة المحذوفات" loading="lazy"><span class="mark-box" style="left:8.2%;top:54.3%;width:83.6%;height:8.5%" title="سلة المحذوفات"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>سلة المحذوفات</b><br><small>ما تحذفه يذهب إلى سلة المحذوفات لمدة 30 يومًا.</small></span></li></ol></figure></article>
+<article id="delete_account" class="article card static"><div class="art-text"><h3>حذف حسابك</h3><ol><li>ألغِ اشتراكك أولًا إن كان لديك: <a href="#cancel">الإلغاء أو طلب استرداد المال</a>. حذف الحساب لا يوقفه.</li><li>افتح <strong>الإعدادات</strong>، ثم Tomelumo AI.</li><li>في الأسفل، اضغط على <strong>حذف الحساب</strong> وأكّد.</li></ol>
+<p>يُحذف بريدك الإلكتروني ورصيدك وسجلّك فورًا. تبقى كتبك على الهاتف. دون التطبيق، اتبع صفحة <a href="delete-account.html">حذف حسابك</a> (بالإنجليزية).</p></div></article>
+<article id="problem" class="article card static"><div class="art-text"><h3>شيء ما لا يعمل</h3><ul><li><strong>الذكاء الاصطناعي لا يجيب</strong>: تحقّق من الإنترنت ومن رصيدك في Tomelumo AI.</li><li><strong>لا يوجد صوت</strong>: تحقّق من مستوى صوت الهاتف. اختر صوتًا آخر في إعدادات الكتاب.</li><li><strong>لا يمكن قراءة كتاب</strong>: قد يكون الناشر قد قفله، أو يحتوي على صور بدلًا من النص. امسح الصفحات في هذه الحالة.</li><li><strong>تعذّر الوصول إلى المتجر</strong>: تأكد من أنك سجّلت الدخول إلى App Store أو Google Play.</li></ul>
+<p>لأي شيء آخر، افتح <strong>الإعدادات</strong> واضغط على <strong>الإبلاغ عن مشكلة</strong>. ترى كل شيء قبل إرساله.</p></div></article>
+</section>
+      <div class="card-dark support">
+        <div>
+          <div class="serif" style="font-size:1.9rem">ما زلت عالقًا؟</div>
+          <p class="mute">راسلنا مع طراز هاتفك وما نقرت عليه. نردّ خلال يومي عمل.</p>
+        </div>
+        <a class="btn btn-light" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">راسل الدعم</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap bottom">
+    <div>© <span id="year">2026</span> SKM Studio. Tomelumo منتج من SKM Studio.</div>
+    <div><a href="index.html">Tomelumo</a> &nbsp;·&nbsp; <a href="privacy.html">الخصوصية</a> &nbsp;·&nbsp; <a href="../../">SKM Studio</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const MATCH = "{n} نتيجة لـ «{q}»";
+  document.getElementById('lang').addEventListener('change', function () {
+    var code = this.options[this.selectedIndex].getAttribute('data-lang');
+    try { localStorage.setItem('skm-help-lang', code); } catch (e) {}
+    location.href = this.value + location.hash;
+  });
+  const q = document.getElementById('q'), count = document.getElementById('count');
+  const articles = Array.from(document.querySelectorAll('.article'));
+  const groups = Array.from(document.querySelectorAll('.group'));
+  function filter() {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    articles.forEach(a => { const hit = !t || a.querySelector('.art-text').textContent.toLowerCase().includes(t); a.classList.toggle('hidden', !hit); if (hit) shown++; });
+    groups.forEach(g => g.classList.toggle('hidden', !g.querySelector('.article:not(.hidden)')));
+    document.getElementById('toc').style.display = t ? 'none' : '';
+    count.textContent = t ? MATCH.replace('{n}', shown).replace('{q}', q.value.trim()) : '';
+  }
+  q.addEventListener('input', filter);
+</script>
+</body>
+</html>

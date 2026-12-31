@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomelumo · 說明中心">
+<script>
+  // Open the language the visitor chose last time (kept in this browser only).
+  (function () {
+    try {
+      var pages = {"en": "help.html", "ms": "help-ms.html", "id": "help-id.html", "zh": "help-zh.html", "zh-Hant": "help-zh-Hant.html", "ja": "help-ja.html", "ko": "help-ko.html", "ta": "help-ta.html", "hi": "help-hi.html", "th": "help-th.html", "vi": "help-vi.html", "ar": "help-ar.html", "de": "help-de.html", "fr": "help-fr.html", "es": "help-es.html", "pt": "help-pt.html"}, saved = localStorage.getItem('skm-help-lang');
+      if (saved && saved !== 'zh-Hant' && pages[saved]) location.replace(pages[saved] + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<title>Tomelumo · 說明中心</title>
+<link rel="alternate" hreflang="en" href="help.html"><link rel="alternate" hreflang="ms" href="help-ms.html"><link rel="alternate" hreflang="id" href="help-id.html"><link rel="alternate" hreflang="zh" href="help-zh.html"><link rel="alternate" hreflang="zh-Hant" href="help-zh-Hant.html"><link rel="alternate" hreflang="ja" href="help-ja.html"><link rel="alternate" hreflang="ko" href="help-ko.html"><link rel="alternate" hreflang="ta" href="help-ta.html"><link rel="alternate" hreflang="hi" href="help-hi.html"><link rel="alternate" hreflang="th" href="help-th.html"><link rel="alternate" hreflang="vi" href="help-vi.html"><link rel="alternate" hreflang="ar" href="help-ar.html"><link rel="alternate" hreflang="de" href="help-de.html"><link rel="alternate" hreflang="fr" href="help-fr.html"><link rel="alternate" hreflang="es" href="help-es.html"><link rel="alternate" hreflang="pt" href="help-pt.html">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .hero { padding: 64px 0 28px; position: relative; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 14px 0; }
+  .hero p { max-width: 640px; }
+  .search { margin-top: 28px; position: relative; max-width: 640px; }
+  .search input { width: 100%; padding: 18px 52px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg,#fff,#FBFAF5); font: inherit; font-size: 16px; color: var(--ink); outline: none; box-shadow: var(--shadow-card); }
+  .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .search svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--mute); }
+  .count { color: var(--mute); font-size: 13px; margin-top: 10px; min-height: 20px; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 48px; padding: 28px 0 96px; align-items: start; }
+  aside { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 8px; }
+  .toc-group { margin-bottom: 18px; }
+  .toc-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; }
+  .toc-group ul { list-style: none; margin: 0; padding: 0; }
+  .toc-group li a { display: block; padding: 5px 10px; font-size: 14px; color: var(--ink); border-inline-start: 2px solid transparent; margin-inline-start: -12px; }
+  .toc-group li a:hover { border-inline-start-color: var(--teal); color: var(--navy); }
+  .group h2 { font-size: 2.2rem; margin: 0 0 16px; padding-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .article { padding: 28px 30px; margin-bottom: 18px; display: grid; gap: 28px; }
+  .article.has-shot { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; }
+  .article.has-shot:has(.shot.kind-ipad) { grid-template-columns: 1fr; }
+  .article h3 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; }
+  .article p, .article li { color: var(--body); font-size: 15.5px; }
+  .article p { margin: 0 0 10px; } .article ol, .article ul { margin: 0 0 12px; padding-left: 22px; } .article li { margin: 4px 0; }
+  .article strong { color: var(--ink); font-weight: 600; background: linear-gradient(180deg, transparent 60%, rgba(20,163,154,.18) 60%); padding: 0 2px; border-radius: 3px; }
+  .article em { color: var(--navy); }
+  .article:target { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .article.hidden, .group.hidden { display: none; }
+  .shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot .phone { width: 210px; }
+  .shot .tablet { max-width: 760px; }
+  .shot .phone, .shot .tablet { position: relative; }
+  .shot-img { position: absolute; inset: 8px; }
+  .shot .tablet .shot-img { inset: 14px; }
+  .shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .shot-img img { border-radius: 30px; } .tablet .shot-img img { border-radius: 22px; }
+  .mark, .mark-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #22BFB4, #0E7F78); color: #fff; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 0 0 2px #fff; font-family: 'Onest', sans-serif; font-style: normal; }
+  .mark-box { position: absolute; z-index: 3; border: 2px solid #14A39A; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 0 999px rgba(10,37,64,.0); pointer-events: none; }
+  .mark { position: absolute; left: 0; top: 0; transform: translate(-55%, -55%); }
+  .shot figcaption { font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.45; }
+  .legend { list-style: none; margin: 0; padding: 0; width: 100%; font-size: 12.5px; color: var(--body); }
+  .legend li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; line-height: 1.4; }
+  .legend b { font-weight: 600; color: var(--ink); }
+  .legend small { color: var(--mute); font-size: 12px; }
+  .legend .mark-n { width: 18px; height: 18px; font-size: 10px; flex: none; margin-top: 1px; }
+  .support { padding: 36px; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .support p { margin: 6px 0 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    aside { position: static; max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 24px; }
+    .article { padding: 22px; } .article.has-shot { grid-template-columns: 1fr; }
+    .shot .phone { width: 220px; }
+  }
+  .nav-end { display: flex; align-items: center; gap: 12px; }
+  .lang-pick select { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,.08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23F5F3EC' stroke-width='1.5'/></svg>") no-repeat right 12px center; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 9px 32px 9px 16px; font: inherit; font-size: 13px; cursor: pointer; max-width: 150px; }
+  [dir=rtl] .lang-pick select { background-position: left 12px center; padding: 9px 16px 9px 32px; }
+  .lang-pick select option { color: #0A2540; background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shots-note { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
+  @media (max-width: 520px) { .nav-end .btn { display: none; } }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span class="serif">Tomelumo</span><span class="crumb">/</span><span style="color:rgba(245,243,236,.7)">說明中心</span></a>
+    <div class="links"><a href="index.html">Tomelumo</a><a href="privacy.html">隱私權</a><a href="../../">SKM Studio</a></div>
+    <div class="nav-end"><label class="lang-pick"><span class="sr">語言</span><select id="lang" aria-label="語言"><option value="help.html" data-lang="en">English</option><option value="help-ms.html" data-lang="ms">Bahasa Melayu</option><option value="help-id.html" data-lang="id">Bahasa Indonesia</option><option value="help-zh.html" data-lang="zh">中文（简体）</option><option value="help-zh-Hant.html" data-lang="zh-Hant" selected>中文（繁體）</option><option value="help-ja.html" data-lang="ja">日本語</option><option value="help-ko.html" data-lang="ko">한국어</option><option value="help-ta.html" data-lang="ta">தமிழ்</option><option value="help-hi.html" data-lang="hi">हिन्दी</option><option value="help-th.html" data-lang="th">ไทย</option><option value="help-vi.html" data-lang="vi">Tiếng Việt</option><option value="help-ar.html" data-lang="ar">العربية</option><option value="help-de.html" data-lang="de">Deutsch</option><option value="help-fr.html" data-lang="fr">Français</option><option value="help-es.html" data-lang="es">Español</option><option value="help-pt.html" data-lang="pt">Português</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">寄電子郵件給支援</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="glow" style="width:520px;height:520px;right:-200px;top:-200px;background:radial-gradient(circle, rgba(20,163,154,.28), transparent 70%);"></div>
+    <div class="eyebrow">— 說明中心</div>
+    <h1 class="serif">有什麼可以 <em>幫您？</em></h1>
+    <p class="lead">應用程式每個部分的簡短指南，附有圖片。醒目標示的名稱就是螢幕上的文字，編號顯示它們的位置。</p>
+    <p class="shots-note">螢幕截圖以英文顯示。</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜尋說明，例如：考試、錄音、點數…" aria-label="搜尋說明，例如：考試、錄音、點數…" autocomplete="off">
+    </div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <div class="layout">
+    <aside id="toc">
+      <div class="toc-group"><div class="toc-title">開始使用</div><ul><li><a href="#start">第一步</a></li><li><a href="#add_book">加入書籍或文件</a></li><li><a href="#scan">掃描紙本頁面</a></li><li><a href="#video">用 YouTube 影片學習</a></li><li><a href="#purpose">學習、故事、研究或工作</a></li><li><a href="#languages">語言、聲音和程度</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">學習</div><ul><li><a href="#lesson">上一堂課</a></li><li><a href="#read">閱讀原書</a></li><li><a href="#review">快速複習一章</a></li><li><a href="#ask">向書提問</a></li><li><a href="#manual">按手冊一步一步操作</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">測驗與考試</div><ul><li><a href="#quiz">做測驗</a></li><li><a href="#exam">建立模擬考試</a></li><li><a href="#result">查看成績</a></li><li><a href="#progress">進度和學習計畫</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">課堂與會議</div><ul><li><a href="#record">錄製課堂或會議</a></li><li><a href="#notes">課堂筆記</a></li><li><a href="#meeting">會議的摘要和工作</a></li><li><a href="#groupchat">以群組聊天形式閱讀錄音</a></li><li><a href="#speakers">為說話人命名</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">對話助手</div><ul><li><a href="#talk">準備一次對話</a></li><li><a href="#talklive">在對話中獲得協助</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Tomelumo AI 與付款</div><ul><li><a href="#credits">Tomelumo AI 與點數</a></li><li><a href="#plans">每月訂閱、點數包和移除廣告</a></li><li><a href="#cancel">取消訂閱或申請退款</a></li><li><a href="#invite">邀請朋友</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">您的手機與資料</div><ul><li><a href="#app_settings">語言、深色模式和通知</a></li><li><a href="#backup">備份和換新手機</a></li><li><a href="#storage">空間、封存和垃圾桶</a></li><li><a href="#delete_account">刪除您的帳號</a></li><li><a href="#problem">遇到問題</a></li></ul></div>
+    </aside>
+    <div id="articles">
+      <section class="group" id="g-getting-started"><h2 class="serif">開始使用</h2>
+<article id="start" class="article card static has-shot"><div class="art-text"><h3>第一步</h3><ol><li>開啟應用程式，點按 <strong>開始使用</strong>。</li><li>輸入您的出生日期。Tomelumo 僅供年滿 18 歲的人使用。日期本身不會儲存。</li><li>使用 Google 登入 Tomelumo AI，在 iPhone 或 iPad 上也可以使用 Apple 登入。您也可以點按 <strong>以後再說</strong> 略過，以後再登入。</li><li>加入您的第一本書，或點按 <strong>試試範例書</strong>。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>不登入也可以閱讀和搜尋。課程、測驗和回答需要 Tomelumo AI：<a href="#credits">Tomelumo AI 與點數</a>。</li><li>應用程式語言跟隨您的手機。您可以更改：<a href="#app_settings">語言、深色模式和通知</a>。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/welcome.webp" alt="第一步" loading="lazy"><span class="mark-box" style="left:5.2%;top:76.9%;width:89.6%;height:7.2%" title="開始使用"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>開始使用</b><br><small>開啟應用程式，點按 開始使用。</small></span></li></ol></figure></article>
+<article id="add_book" class="article card static has-shot"><div class="art-text"><h3>加入書籍或文件</h3><ol><li>點按底部的 <strong>+</strong>。</li><li>選擇 <strong>檔案</strong>，可加入 PDF、EPUB、Word 或文字檔。</li><li>選取檔案。應用程式會找出頁碼和章節。</li><li>選擇您的使用方式：<a href="#purpose">學習、故事、研究或工作</a>。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>有防複製保護的檔案無法開啟。請向賣家索取沒有保護的版本，或掃描您自己擁有的紙本書。</li><li>您也可以從其他應用程式把檔案分享到 Tomelumo。</li><li>請只加入您有權使用的書籍和檔案。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/add.webp" alt="加入書籍或文件" loading="lazy"><span class="mark-box" style="left:4.2%;top:38.4%;width:91.5%;height:9.2%" title="檔案"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>檔案</b><br><small>選擇 檔案，可加入 PDF、EPUB、Word 或文字檔。</small></span></li></ol></figure></article>
+<article id="scan" class="article card static has-shot"><div class="art-text"><h3>掃描紙本頁面</h3><ol><li>點按 <strong>+</strong>，然後點按 <strong>紙本書頁</strong>。</li><li>把頁面放在深色桌面上，光線要好。</li><li>點按 <strong>開啟相機</strong>；如果已經有照片，請點按 <strong>從照片中選擇</strong>。</li><li>檢查頁面並使用。應用程式會讀取文字。</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/scan.webp" alt="掃描紙本頁面" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="開啟相機"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:6.9%" title="從照片中選擇"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>開啟相機</b><br><small>點按 開啟相機；如果已經有照片，請點按 從照片中選擇。</small></span></li><li><span class="mark-n">2</span><span><b>從照片中選擇</b><br><small>點按 開啟相機；如果已經有照片，請點按 從照片中選擇。</small></span></li></ol></figure></article>
+<article id="video" class="article card static has-shot"><div class="art-text"><h3>用 YouTube 影片學習</h3><ol><li>點按 <strong>+</strong>，然後點按 <strong>YouTube</strong>。</li><li>把連結貼到 <strong>影片連結</strong>。</li><li>選擇 <strong>筆記語言</strong>，然後點按 <strong>產生筆記</strong>。</li></ol>
+<p>您會得到帶時間的筆記，並可以由此開始課程或測驗。</p>
+<p><strong>小提示</strong></p>
+<ul><li>影片需要有應用程式能讀取的字幕。有些影片沒有字幕。</li><li>影片本身不會下載，而是從 YouTube 播放。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/video.webp" alt="用 YouTube 影片學習" loading="lazy"><span class="mark-box" style="left:4.2%;top:20.3%;width:91.5%;height:7.3%" title="影片連結"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>影片連結</b><br><small>把連結貼到 影片連結。</small></span></li></ol></figure></article>
+<article id="purpose" class="article card static has-shot"><div class="art-text"><h3>學習、故事、研究或工作</h3><p>加入書籍時，應用程式會詢問您的使用方式：</p>
+<ul><li><strong>學習</strong>：課程、測驗、考試和進度。</li><li><strong>故事</strong>：由說故事的人讀給您聽，絕不透露後面的情節。</li><li><strong>研究</strong>：回答只來自書中，並附上頁碼。</li><li><strong>工作</strong>：根據手冊一步一步提供協助。</li></ul>
+<p>以後可以在書籍設定中更改，不需要重新準備書籍。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/purpose.webp" alt="學習、故事、研究或工作" loading="lazy"><span class="mark-box" style="left:4.2%;top:23.2%;width:91.5%;height:10.1%" title="學習"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:34.0%;width:91.5%;height:10.1%" title="故事"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:44.7%;width:91.5%;height:11.6%" title="研究"><span class="mark">3</span></span><span class="mark-box" style="left:4.2%;top:57.0%;width:91.5%;height:10.1%" title="工作"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>學習</b><br><small>學習：課程、測驗、考試和進度。</small></span></li><li><span class="mark-n">2</span><span><b>故事</b><br><small>故事：由說故事的人讀給您聽，絕不透露後面的情節。</small></span></li><li><span class="mark-n">3</span><span><b>研究</b><br><small>研究：回答只來自書中，並附上頁碼。</small></span></li><li><span class="mark-n">4</span><span><b>工作</b><br><small>工作：根據手冊一步一步提供協助。</small></span></li></ol></figure></article>
+<article id="languages" class="article card static has-shot"><div class="art-text"><h3>語言、聲音和程度</h3><p>開啟書籍，點按頂部的齒輪。</p>
+<ul><li><strong>書的語言</strong> 是書中所用的語言。</li><li><strong>老師使用的語言</strong> 是您希望老師使用的語言，可以與書的語言不同。</li><li><strong>語音</strong> 用來選擇聲音和語速。自然聲音只需下載一次，之後沒有網路也能使用。</li><li><strong>你的程度</strong> 讓講解更簡單或更深入。</li></ul>
+<p>兩種語言不同時，您可以選擇在課程中同時使用兩種語言（如果考試使用書的語言，這會很有幫助），或只使用老師的語言。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/languages.webp" alt="語言、聲音和程度" loading="lazy"></div></div></figure></article>
+</section>
+<section class="group" id="g-learning"><h2 class="serif">學習</h2>
+<article id="lesson" class="article card static has-shot"><div class="art-text"><h3>上一堂課</h3><ol><li>開啟書籍，點按一章，然後點按 <strong>課程</strong>。書庫中的 <strong>繼續學習</strong> 會回到您上次停下的地方。</li><li>按播放。老師用語音講解這一章，筆記和圖示會留在螢幕上。</li><li>點按對話氣泡，可以在課程中間提問。</li><li>最後，測試您記住了什麼。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>第一部分準備好後會立即出現，其餘部分在您聽課時繼續編寫。</li><li>完成的課程會儲存下來。您可以在沒有網路、不用點數的情況下再聽一次。您的手機必須有能說該語言的聲音。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/lesson.webp" alt="上一堂課" loading="lazy"></div></div></figure></article>
+<article id="read" class="article card static has-shot"><div class="art-text"><h3>閱讀原書</h3><p>開啟書籍，點按 <strong>原書</strong>。</p>
+<ul><li><strong>講解這一頁</strong>：老師用語音講解開啟的頁面。</li><li><strong>問 AI</strong>：詢問有關該頁的問題。</li><li>點按一段文字，可以聽講解、朗讀、醒目標示或加入筆記。按原樣顯示的頁面，頂部有一個按鈕可以顯示文字。</li><li>如果書是另一種語言，可以在 <strong>原文</strong>、<strong>譯文</strong> 和 <strong>兩者</strong> 之間切換。</li><li>頂部的書籤會記住您的位置。</li><li>放大鏡可以放大或縮小文字。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/reader.webp" alt="閱讀原書" loading="lazy"><span class="mark-box" style="left:50.7%;top:87.8%;width:45.0%;height:7.8%" title="講解這一頁"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:87.8%;width:45.0%;height:7.8%" title="問 AI"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>講解這一頁</b><br><small>講解這一頁：老師用語音講解開啟的頁面。</small></span></li><li><span class="mark-n">2</span><span><b>問 AI</b><br><small>問 AI：詢問有關該頁的問題。</small></span></li></ol></figure></article>
+<article id="review" class="article card static has-shot"><div class="art-text"><h3>快速複習一章</h3><p>點按一章，然後點按 <strong>快速複習</strong>。您會看到整章的一張圖，下面是要記住的重點。</p>
+<ul><li><strong>放大查看</strong> 全螢幕顯示這張圖。</li><li><strong>考考我</strong> 開始關於這一章的小測驗。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/review.webp" alt="快速複習一章" loading="lazy"><span class="mark-box" style="left:57.5%;top:66.2%;width:33.8%;height:6.2%" title="放大查看"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="考考我"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>放大查看</b><br><small>放大查看 全螢幕顯示這張圖。</small></span></li><li><span class="mark-n">2</span><span><b>考考我</b><br><small>考考我 開始關於這一章的小測驗。</small></span></li></ol></figure></article>
+<article id="ask" class="article card static has-shot"><div class="art-text"><h3>向書提問</h3><ol><li>開啟書籍，點按 <strong>提問</strong>。</li><li>輸入問題，或點按麥克風說出來。</li><li>閱讀回答。下面是回答來自的頁面，點按即可開啟。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>不是來自您書中的回答會標明為一般知識。</li><li>AI 可能出錯。重要的回答請在原頁上核對。</li><li>回答下面的書籤可以儲存回答。三個點可以分享回答或回報錯誤。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/chat.webp" alt="向書提問" loading="lazy"><span class="mark-box" style="left:65.9%;top:88.8%;width:13.4%;height:6.2%" title="提問"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>提問</b><br><small>開啟書籍，點按 提問。</small></span></li></ol></figure></article>
+<article id="manual" class="article card static has-shot"><div class="art-text"><h3>按手冊一步一步操作</h3><ol><li>加入手冊，選擇 <strong>工作</strong>。</li><li>應用程式會找出其中的工作。點按一個。</li><li>每次閱讀或聽一個步驟，然後點按 <strong>這步已完成</strong>。</li></ol>
+<p>警告會以手冊的原文顯示。<strong>詢問這一步</strong> 只根據手冊回答。</p>
+<p>請遵守您公司的安全規定。本應用程式不能取代訓練。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/manual.webp" alt="按手冊一步一步操作" loading="lazy"><span class="mark-box" style="left:22.1%;top:88.2%;width:73.6%;height:7.3%" title="這步已完成"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="詢問這一步"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>這步已完成</b><br><small>每次閱讀或聽一個步驟，然後點按 這步已完成。</small></span></li><li><span class="mark-n">2</span><span><b>詢問這一步</b><br><small>警告會以手冊的原文顯示。詢問這一步 只根據手冊回答。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-quizzes-and-exams"><h2 class="serif">測驗與考試</h2>
+<article id="quiz" class="article card static has-shot"><div class="art-text"><h3>做測驗</h3><ol><li>開啟書籍，點按 <strong>測驗</strong>，選擇一章或整本書。</li><li>點按一個答案。應用程式會立即告訴您是否正確，以及原因。</li><li>點按 <strong>下一題</strong>。</li></ol>
+<p>答錯的題目以後會出現在書庫的 <strong>快速複習</strong> 中，直到您學會為止。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/quiz.webp" alt="做測驗" loading="lazy"></div></div></figure></article>
+<article id="exam" class="article card static has-shot"><div class="art-text"><h3>建立模擬考試</h3><ol><li>開啟 <strong>練習</strong>，選擇一本書。</li><li>選擇章節、簡單、適中和困難題目的數量，以及時間限制。</li><li>如果您想自己寫答案，請開啟 <strong>書面回答</strong>。AI 會評分並解釋分數。</li><li>點按 <strong>開始考試</strong>。開始後才計時。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>按鈕上方的一行顯示新題目大約需要多少點數。已儲存的題目不需要點數。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/exam.webp" alt="建立模擬考試" loading="lazy"><span class="mark-box" style="left:4.2%;top:78.8%;width:91.5%;height:11.6%" title="書面回答"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:96.0%;width:91.5%;height:1.4%" title="開始考試"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>書面回答</b><br><small>如果您想自己寫答案，請開啟 書面回答。AI 會評分並解釋分數。</small></span></li><li><span class="mark-n">2</span><span><b>開始考試</b><br><small>點按 開始考試。開始後才計時。</small></span></li></ol></figure></article>
+<article id="result" class="article card static has-shot"><div class="art-text"><h3>查看成績</h3><p>考試後，您會看到分數和每一道題。</p>
+<ul><li>點按題目，可以看到您的答案、正確答案和原因。</li><li><strong>教我答錯的部分</strong> 只針對您答錯的內容製作課程。</li><li><strong>新題目</strong> 用其他題目開始另一次考試。</li><li>以前的考試在 <strong>以往的考試</strong> 中。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/result.webp" alt="查看成績" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="教我答錯的部分"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="新題目"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>教我答錯的部分</b><br><small>教我答錯的部分 只針對您答錯的內容製作課程。</small></span></li><li><span class="mark-n">2</span><span><b>新題目</b><br><small>新題目 用其他題目開始另一次考試。</small></span></li></ol></figure></article>
+<article id="progress" class="article card static has-shot"><div class="art-text"><h3>進度和學習計畫</h3><p><strong>進度</strong> 顯示連續學習的天數、本週的學習時間，以及今天要做的事。</p>
+<ol><li>點按 <strong>新增考試</strong>，選擇科目。</li><li>選擇考試日期。</li><li>應用程式會把章節分配到考試前的日子裡。</li></ol>
+<p>點按科目，可以看到哪些主題需要更多練習。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/progress.webp" alt="進度和學習計畫" loading="lazy"><span class="mark-box" style="left:22.4%;top:88.4%;width:21.1%;height:8.9%" title="進度"><span class="mark">1</span></span><span class="mark-box" style="left:63.2%;top:62.7%;width:32.6%;height:6.2%" title="新增考試"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>進度</b><br><small>進度 顯示連續學習的天數、本週的學習時間，以及今天要做的事。</small></span></li><li><span class="mark-n">2</span><span><b>新增考試</b><br><small>點按 新增考試，選擇科目。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-classes-and-meetings"><h2 class="serif">課堂與會議</h2>
+<article id="record" class="article card static has-shot"><div class="art-text"><h3>錄製課堂或會議</h3><ol><li>點按 <strong>+</strong>，然後點按 <strong>課堂或會議</strong>。</li><li>選擇 <strong>課堂</strong> 或 <strong>會議</strong>。</li><li>點按紅色按鈕開始。<strong>新增音訊或影片檔案</strong> 可以使用您已有的錄音。</li><li>結束後，選擇文字的產生方式：使用 AI，或在這部手機上產生。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>所有被錄音的人都必須同意。在許多國家，這是法律規定。</li><li>使用 AI 可以得到最好的文字，混用多種語言時也一樣。每分鐘講話需要 1 個點數。開始前應用程式會顯示點數。</li><li>在這部手機上產生是免費的，也不會傳送任何內容，但可能需要與錄音一樣長的時間。語音檔案只需下載一次。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/record.webp" alt="錄製課堂或會議" loading="lazy"><span class="mark-box" style="left:4.2%;top:19.8%;width:45.0%;height:14.3%" title="課堂"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:19.8%;width:45.0%;height:14.3%" title="會議"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="新增音訊或影片檔案"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>課堂</b><br><small>選擇 課堂 或 會議。</small></span></li><li><span class="mark-n">2</span><span><b>會議</b><br><small>選擇 課堂 或 會議。</small></span></li><li><span class="mark-n">3</span><span><b>新增音訊或影片檔案</b><br><small>點按紅色按鈕開始。新增音訊或影片檔案 可以使用您已有的錄音。</small></span></li></ol></figure></article>
+<article id="notes" class="article card static has-shot"><div class="art-text"><h3>課堂筆記</h3><p>錄製課堂後，您會得到重點、作業和關鍵詞。點按時間可以聽那一刻的錄音。</p>
+<ul><li><strong>複製</strong> 複製筆記。</li><li><strong>重寫</strong> 重新編寫筆記，例如在您改正文字之後。</li><li><strong>翻譯</strong> 用另一種語言顯示筆記。</li><li><strong>練習</strong> 用這堂課製作課程和測驗。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/notes.webp" alt="課堂筆記" loading="lazy"><span class="mark-box" style="left:4.2%;top:35.7%;width:45.0%;height:6.9%" title="複製"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:35.7%;width:45.0%;height:6.9%" title="重寫"><span class="mark">2</span></span><span class="mark-box" style="left:48.3%;top:16.6%;width:24.4%;height:5.7%" title="翻譯"><span class="mark">3</span></span><span class="mark-box" style="left:70.9%;top:16.6%;width:22.6%;height:5.7%" title="練習"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>複製</b><br><small>複製 複製筆記。</small></span></li><li><span class="mark-n">2</span><span><b>重寫</b><br><small>重寫 重新編寫筆記，例如在您改正文字之後。</small></span></li><li><span class="mark-n">3</span><span><b>翻譯</b><br><small>翻譯 用另一種語言顯示筆記。</small></span></li><li><span class="mark-n">4</span><span><b>練習</b><br><small>練習 用這堂課製作課程和測驗。</small></span></li></ol></figure></article>
+<article id="meeting" class="article card static has-shot"><div class="art-text"><h3>會議的摘要和工作</h3><p>會議後，您會得到摘要、<strong>決定</strong> 以及每個人的 <strong>任務</strong>。工作完成後，點按圓圈。</p>
+<p>頂部的分享按鈕可以把摘要傳給其他人。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/summary.webp" alt="會議的摘要和工作" loading="lazy"></div></div></figure></article>
+<article id="groupchat" class="article card static has-shot"><div class="art-text"><h3>以群組聊天形式閱讀錄音</h3><p><strong>群組聊天</strong> 像訊息一樣顯示誰說了什麼。點按訊息可以聽錄音。要改正錯誤，請開啟 <strong>文字稿</strong>，然後按住那一行。</p>
+<ul><li><strong>AI</strong> 和 <strong>這部手機</strong> 可在錄音的兩份文字之間切換。切換回來不需要點數。</li><li>圓形箭頭會重新產生文字。應用程式會先詢問您。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/group.webp" alt="以群組聊天形式閱讀錄音" loading="lazy"><span class="mark-box" style="left:28.4%;top:18.8%;width:27.9%;height:5.7%" title="群組聊天"><span class="mark">1</span></span><span class="mark-box" style="left:55.0%;top:18.8%;width:25.9%;height:5.7%" title="文字稿"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:26.4%;width:38.1%;height:6.2%" title="這部手機"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>群組聊天</b><br><small>群組聊天 像訊息一樣顯示誰說了什麼。點按訊息可以聽錄音。要改正錯誤，請開啟 文字稿，然後按住那一行。</small></span></li><li><span class="mark-n">2</span><span><b>文字稿</b><br><small>群組聊天 像訊息一樣顯示誰說了什麼。點按訊息可以聽錄音。要改正錯誤，請開啟 文字稿，然後按住那一行。</small></span></li><li><span class="mark-n">3</span><span><b>這部手機</b><br><small>AI 和 這部手機 可在錄音的兩份文字之間切換。切換回來不需要點數。</small></span></li></ol></figure></article>
+<article id="speakers" class="article card static has-shot"><div class="art-text"><h3>為說話人命名</h3><ol><li>開啟錄音，點按 <strong>是誰在說話？</strong>，或在文字記錄中點按 <strong>姓名</strong>。</li><li>聽每個聲音，然後輸入名字。整個錄音都會更新。</li><li>您自己的聲音請點按 <strong>這是我</strong>。</li><li>點按 <strong>儲存姓名</strong>。</li></ol>
+<p>給兩個聲音取相同的名字，就會把它們合併。聲音的區分在您的手機上進行，可能會出錯，尤其是幾個人同時說話時。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/names.webp" alt="為說話人命名" loading="lazy"><span class="mark-box" style="left:59.0%;top:44.4%;width:32.3%;height:6.2%" title="這是我"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="儲存姓名"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>這是我</b><br><small>您自己的聲音請點按 這是我。</small></span></li><li><span class="mark-n">2</span><span><b>儲存姓名</b><br><small>點按 儲存姓名。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-conversation-helper"><h2 class="serif">對話助手</h2>
+<article id="talk" class="article card static has-shot"><div class="art-text"><h3>準備一次對話</h3><ol><li>點按 <strong>+</strong>，然後點按 <strong>對話助手</strong>。</li><li>寫下情況、您想要什麼，以及您要和誰談。</li><li>如果有幫助，可以加入檔案或網頁，例如價目表或您的履歷。</li><li>點按 <strong>幫我準備</strong>。應用程式會寫出對方可能說的話，以及好的回答。</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talk.webp" alt="準備一次對話" loading="lazy"></div></div></figure></article>
+<article id="talklive" class="article card static has-shot"><div class="art-text"><h3>在對話中獲得協助</h3><ol><li>開啟您的準備，點按 <strong>開始聽</strong>。</li><li>把手機放在說話的人附近。</li><li>有人提問時，螢幕上會出現簡短的回答，您可以用自己的話說出來。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>應用程式聽不到同一部手機上的通話。</li><li>不會儲存聲音。說的話和您的筆記會傳送到 Tomelumo AI 以尋找回答。</li><li>如果法律或禮貌有要求，請告訴其他人您在使用本應用程式。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talkready.webp" alt="在對話中獲得協助" loading="lazy"><span class="mark-box" style="left:4.2%;top:93.9%;width:91.5%;height:3.4%" title="開始聽"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>開始聽</b><br><small>開啟您的準備，點按 開始聽。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-tomelumo-ai-and-payments"><h2 class="serif">Tomelumo AI 與付款</h2>
+<article id="credits" class="article card static has-shot"><div class="art-text"><h3>Tomelumo AI 與點數</h3><p>應用程式的所有功能都是免費的。只有 AI 的工作需要點數：編寫課程、題目和回答，以及錄音的文字。</p>
+<ol><li>開啟 <strong>設定</strong>，然後點按 Tomelumo AI。</li><li>使用 Google 或 Apple 登入。</li><li>查看您的點數，或購買更多。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>購買的點數永不過期，也不需要訂閱。</li><li>已經寫好的內容，例如完成的課程，不再需要點數。</li><li>新使用者可能會得到一些免費點數，每部手機一次。有的話，應用程式會顯示。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/cloud.webp" alt="Tomelumo AI 與點數" loading="lazy"></div></div></figure></article>
+<article id="plans" class="article card static has-shot"><div class="art-text"><h3>每月訂閱、點數包和移除廣告</h3><ul><li><strong>每月</strong> 每月提供 AI 點數，訂閱期間沒有廣告。當月的點數在當月結束時失效。</li><li><strong>移除廣告</strong> 只需付款一次，永久有效，但不含 AI 點數。</li><li><strong>點數包</strong> 可以隨時增加點數。廣告仍會顯示。</li></ul>
+<p>購買前，應用程式會以您當地的貨幣顯示價格。換新手機後，請點按 <strong>恢復購買項目</strong>。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/plans.webp" alt="每月訂閱、點數包和移除廣告" loading="lazy"><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:27.9%" title="每月"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>每月</b><br><small>每月 每月提供 AI 點數，訂閱期間沒有廣告。當月的點數在當月結束時失效。</small></span></li></ol></figure></article>
+<article id="cancel" class="article card static"><div class="art-text"><h3>取消訂閱或申請退款</h3><p><strong>取消訂閱</strong></p>
+<ol><li>iPhone 和 iPad：開啟「設定」，點按您的名字，然後點按「訂閱」。</li><li>Android：開啟 Google Play，點按您的大頭貼，然後點按「付款和訂閱」。</li><li>選擇 Tomelumo 並取消，至少要在下次付款前 24 小時。</li></ol>
+<p>您可以使用到已付款的時間結束。之後廣告會恢復。您的書、筆記和購買的點數都會保留。</p>
+<p><strong>退款</strong> 由 Apple 或 Google 決定。請在 reportaproblem.apple.com 或 Google Play 中申請。已退款的購買，其點數會被移除。</p></div></article>
+<article id="invite" class="article card static has-shot"><div class="art-text"><h3>邀請朋友</h3><ol><li>開啟 <strong>設定</strong>，點按 Tomelumo AI，然後點按 <strong>邀請朋友</strong>。</li><li>點按 <strong>分享</strong> 傳送您的邀請碼。</li><li>朋友使用邀請碼並首次付款後，你們雙方都會得到點數。</li></ol>
+<p>規則和可得到的點數都在同一頁上。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/invite.webp" alt="邀請朋友" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="分享"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>分享</b><br><small>點按 分享 傳送您的邀請碼。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-your-phone-and-data"><h2 class="serif">您的手機與資料</h2>
+<article id="app_settings" class="article card static has-shot"><div class="art-text"><h3>語言、深色模式和通知</h3><p>開啟 <strong>設定</strong>。</p>
+<ul><li><strong>App 語言</strong>：16 種語言。</li><li><strong>外觀</strong>：淺色、深色，或與手機相同。</li><li><strong>通知</strong>：書籍或筆記準備好時通知您。</li><li><strong>使用行動數據</strong>：允許在沒有 Wi-Fi 時進行大型下載和傳送錄音。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/settings.webp" alt="語言、深色模式和通知" loading="lazy"><span class="mark-box" style="left:76.4%;top:88.4%;width:21.1%;height:8.9%" title="設定"><span class="mark">1</span></span><span class="mark-box" style="left:8.2%;top:64.0%;width:83.6%;height:8.5%" title="App 語言"><span class="mark">2</span></span><span class="mark-box" style="left:8.2%;top:56.1%;width:83.6%;height:8.5%" title="外觀"><span class="mark">3</span></span><span class="mark-box" style="left:8.2%;top:71.9%;width:83.6%;height:10.0%" title="通知"><span class="mark">4</span></span><span class="mark-box" style="left:8.2%;top:81.2%;width:83.6%;height:12.1%" title="使用行動數據"><span class="mark">5</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>設定</b><br><small>開啟 設定。</small></span></li><li><span class="mark-n">2</span><span><b>App 語言</b><br><small>App 語言：16 種語言。</small></span></li><li><span class="mark-n">3</span><span><b>外觀</b><br><small>外觀：淺色、深色，或與手機相同。</small></span></li><li><span class="mark-n">4</span><span><b>通知</b><br><small>通知：書籍或筆記準備好時通知您。</small></span></li><li><span class="mark-n">5</span><span><b>使用行動數據</b><br><small>使用行動數據：允許在沒有 Wi-Fi 時進行大型下載和傳送錄音。</small></span></li></ol></figure></article>
+<article id="backup" class="article card static"><div class="art-text"><h3>備份和換新手機</h3><p>您的書庫只在您的手機上。我們沒有副本，所以請做好備份。</p>
+<ol><li>開啟 <strong>設定</strong>，然後點按 <strong>備份</strong>。</li><li>點按 <strong>建立備份</strong>，把檔案儲存在安全的地方，例如您的雲端儲存空間。</li><li>在新手機上，在第一頁或設定中點按 <strong>還原備份</strong>。</li></ol>
+<p><strong>小提示</strong></p>
+<ul><li>還原備份會取代應用程式中的所有內容。</li><li>檔案沒有加密，請不要分享。</li><li>如果上次備份已經很久，書庫會提醒您。</li></ul></div></article>
+<article id="storage" class="article card static has-shot"><div class="art-text"><h3>空間、封存和垃圾桶</h3><ul><li>設定中的 <strong>儲存空間</strong> 顯示什麼佔用了空間，並可以清理。</li><li><strong>封存</strong> 把學完的科目從書庫中隱藏，不會刪除任何內容。</li><li>您刪除的內容會在 <strong>垃圾桶</strong> 中保留 30 天，在此之前都可以復原。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/storage.webp" alt="空間、封存和垃圾桶" loading="lazy"><span class="mark-box" style="left:8.2%;top:54.3%;width:83.6%;height:8.5%" title="垃圾桶"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>垃圾桶</b><br><small>您刪除的內容會在 垃圾桶 中保留 30 天，在此之前都可以復原。</small></span></li></ol></figure></article>
+<article id="delete_account" class="article card static"><div class="art-text"><h3>刪除您的帳號</h3><ol><li>如果您有訂閱，請先取消：<a href="#cancel">取消訂閱或申請退款</a>。刪除帳號不會停止訂閱。</li><li>開啟 <strong>設定</strong>，然後點按 Tomelumo AI。</li><li>在底部點按 <strong>刪除帳號</strong> 並確認。</li></ol>
+<p>您的電子郵件、點數和記錄會立即刪除。您的書會留在手機上。如果沒有應用程式，請按照 <a href="delete-account.html">刪除您的帳號</a> 頁面操作（英文）。</p></div></article>
+<article id="problem" class="article card static"><div class="art-text"><h3>遇到問題</h3><ul><li><strong>AI 沒有回答</strong>：檢查網路，並在 Tomelumo AI 中查看您的點數。</li><li><strong>沒有聲音</strong>：檢查手機音量。在書籍設定中選擇另一個聲音。</li><li><strong>無法讀取書籍</strong>：可能被出版社鎖定，或內容是圖片而不是文字。這時請掃描頁面。</li><li><strong>無法連接商店</strong>：確認您已登入 App Store 或 Google Play。</li></ul>
+<p>其他問題，請開啟 <strong>設定</strong>，點按 <strong>回報問題</strong>。傳送前您可以看到全部內容。</p></div></article>
+</section>
+      <div class="card-dark support">
+        <div>
+          <div class="serif" style="font-size:1.9rem">還是沒解決？</div>
+          <p class="mute">請把您的手機型號和操作步驟寄給我們。我們會在兩個工作天內回覆。</p>
+        </div>
+        <a class="btn btn-light" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">寄電子郵件給支援</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap bottom">
+    <div>© <span id="year">2026</span> SKM Studio. Tomelumo 是 SKM Studio 的產品。</div>
+    <div><a href="index.html">Tomelumo</a> &nbsp;·&nbsp; <a href="privacy.html">隱私權</a> &nbsp;·&nbsp; <a href="../../">SKM Studio</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const MATCH = "「{q}」共 {n} 筆結果";
+  document.getElementById('lang').addEventListener('change', function () {
+    var code = this.options[this.selectedIndex].getAttribute('data-lang');
+    try { localStorage.setItem('skm-help-lang', code); } catch (e) {}
+    location.href = this.value + location.hash;
+  });
+  const q = document.getElementById('q'), count = document.getElementById('count');
+  const articles = Array.from(document.querySelectorAll('.article'));
+  const groups = Array.from(document.querySelectorAll('.group'));
+  function filter() {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    articles.forEach(a => { const hit = !t || a.querySelector('.art-text').textContent.toLowerCase().includes(t); a.classList.toggle('hidden', !hit); if (hit) shown++; });
+    groups.forEach(g => g.classList.toggle('hidden', !g.querySelector('.article:not(.hidden)')));
+    document.getElementById('toc').style.display = t ? 'none' : '';
+    count.textContent = t ? MATCH.replace('{n}', shown).replace('{q}', q.value.trim()) : '';
+  }
+  q.addEventListener('input', filter);
+</script>
+</body>
+</html>

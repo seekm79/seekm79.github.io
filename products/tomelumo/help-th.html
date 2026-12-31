@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomelumo · ศูนย์ช่วยเหลือ">
+<script>
+  // Open the language the visitor chose last time (kept in this browser only).
+  (function () {
+    try {
+      var pages = {"en": "help.html", "ms": "help-ms.html", "id": "help-id.html", "zh": "help-zh.html", "zh-Hant": "help-zh-Hant.html", "ja": "help-ja.html", "ko": "help-ko.html", "ta": "help-ta.html", "hi": "help-hi.html", "th": "help-th.html", "vi": "help-vi.html", "ar": "help-ar.html", "de": "help-de.html", "fr": "help-fr.html", "es": "help-es.html", "pt": "help-pt.html"}, saved = localStorage.getItem('skm-help-lang');
+      if (saved && saved !== 'th' && pages[saved]) location.replace(pages[saved] + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<title>Tomelumo · ศูนย์ช่วยเหลือ</title>
+<link rel="alternate" hreflang="en" href="help.html"><link rel="alternate" hreflang="ms" href="help-ms.html"><link rel="alternate" hreflang="id" href="help-id.html"><link rel="alternate" hreflang="zh" href="help-zh.html"><link rel="alternate" hreflang="zh-Hant" href="help-zh-Hant.html"><link rel="alternate" hreflang="ja" href="help-ja.html"><link rel="alternate" hreflang="ko" href="help-ko.html"><link rel="alternate" hreflang="ta" href="help-ta.html"><link rel="alternate" hreflang="hi" href="help-hi.html"><link rel="alternate" hreflang="th" href="help-th.html"><link rel="alternate" hreflang="vi" href="help-vi.html"><link rel="alternate" hreflang="ar" href="help-ar.html"><link rel="alternate" hreflang="de" href="help-de.html"><link rel="alternate" hreflang="fr" href="help-fr.html"><link rel="alternate" hreflang="es" href="help-es.html"><link rel="alternate" hreflang="pt" href="help-pt.html">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .hero { padding: 64px 0 28px; position: relative; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 14px 0; }
+  .hero p { max-width: 640px; }
+  .search { margin-top: 28px; position: relative; max-width: 640px; }
+  .search input { width: 100%; padding: 18px 52px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg,#fff,#FBFAF5); font: inherit; font-size: 16px; color: var(--ink); outline: none; box-shadow: var(--shadow-card); }
+  .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .search svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--mute); }
+  .count { color: var(--mute); font-size: 13px; margin-top: 10px; min-height: 20px; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 48px; padding: 28px 0 96px; align-items: start; }
+  aside { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 8px; }
+  .toc-group { margin-bottom: 18px; }
+  .toc-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; }
+  .toc-group ul { list-style: none; margin: 0; padding: 0; }
+  .toc-group li a { display: block; padding: 5px 10px; font-size: 14px; color: var(--ink); border-inline-start: 2px solid transparent; margin-inline-start: -12px; }
+  .toc-group li a:hover { border-inline-start-color: var(--teal); color: var(--navy); }
+  .group h2 { font-size: 2.2rem; margin: 0 0 16px; padding-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .article { padding: 28px 30px; margin-bottom: 18px; display: grid; gap: 28px; }
+  .article.has-shot { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; }
+  .article.has-shot:has(.shot.kind-ipad) { grid-template-columns: 1fr; }
+  .article h3 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; }
+  .article p, .article li { color: var(--body); font-size: 15.5px; }
+  .article p { margin: 0 0 10px; } .article ol, .article ul { margin: 0 0 12px; padding-left: 22px; } .article li { margin: 4px 0; }
+  .article strong { color: var(--ink); font-weight: 600; background: linear-gradient(180deg, transparent 60%, rgba(20,163,154,.18) 60%); padding: 0 2px; border-radius: 3px; }
+  .article em { color: var(--navy); }
+  .article:target { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .article.hidden, .group.hidden { display: none; }
+  .shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot .phone { width: 210px; }
+  .shot .tablet { max-width: 760px; }
+  .shot .phone, .shot .tablet { position: relative; }
+  .shot-img { position: absolute; inset: 8px; }
+  .shot .tablet .shot-img { inset: 14px; }
+  .shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .shot-img img { border-radius: 30px; } .tablet .shot-img img { border-radius: 22px; }
+  .mark, .mark-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #22BFB4, #0E7F78); color: #fff; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 0 0 2px #fff; font-family: 'Onest', sans-serif; font-style: normal; }
+  .mark-box { position: absolute; z-index: 3; border: 2px solid #14A39A; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 0 999px rgba(10,37,64,.0); pointer-events: none; }
+  .mark { position: absolute; left: 0; top: 0; transform: translate(-55%, -55%); }
+  .shot figcaption { font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.45; }
+  .legend { list-style: none; margin: 0; padding: 0; width: 100%; font-size: 12.5px; color: var(--body); }
+  .legend li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; line-height: 1.4; }
+  .legend b { font-weight: 600; color: var(--ink); }
+  .legend small { color: var(--mute); font-size: 12px; }
+  .legend .mark-n { width: 18px; height: 18px; font-size: 10px; flex: none; margin-top: 1px; }
+  .support { padding: 36px; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .support p { margin: 6px 0 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    aside { position: static; max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 24px; }
+    .article { padding: 22px; } .article.has-shot { grid-template-columns: 1fr; }
+    .shot .phone { width: 220px; }
+  }
+  .nav-end { display: flex; align-items: center; gap: 12px; }
+  .lang-pick select { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,.08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23F5F3EC' stroke-width='1.5'/></svg>") no-repeat right 12px center; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 9px 32px 9px 16px; font: inherit; font-size: 13px; cursor: pointer; max-width: 150px; }
+  [dir=rtl] .lang-pick select { background-position: left 12px center; padding: 9px 16px 9px 32px; }
+  .lang-pick select option { color: #0A2540; background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shots-note { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
+  @media (max-width: 520px) { .nav-end .btn { display: none; } }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span class="serif">Tomelumo</span><span class="crumb">/</span><span style="color:rgba(245,243,236,.7)">ศูนย์ช่วยเหลือ</span></a>
+    <div class="links"><a href="index.html">Tomelumo</a><a href="privacy.html">ความเป็นส่วนตัว</a><a href="../../">SKM Studio</a></div>
+    <div class="nav-end"><label class="lang-pick"><span class="sr">ภาษา</span><select id="lang" aria-label="ภาษา"><option value="help.html" data-lang="en">English</option><option value="help-ms.html" data-lang="ms">Bahasa Melayu</option><option value="help-id.html" data-lang="id">Bahasa Indonesia</option><option value="help-zh.html" data-lang="zh">中文（简体）</option><option value="help-zh-Hant.html" data-lang="zh-Hant">中文（繁體）</option><option value="help-ja.html" data-lang="ja">日本語</option><option value="help-ko.html" data-lang="ko">한국어</option><option value="help-ta.html" data-lang="ta">தமிழ்</option><option value="help-hi.html" data-lang="hi">हिन्दी</option><option value="help-th.html" data-lang="th" selected>ไทย</option><option value="help-vi.html" data-lang="vi">Tiếng Việt</option><option value="help-ar.html" data-lang="ar">العربية</option><option value="help-de.html" data-lang="de">Deutsch</option><option value="help-fr.html" data-lang="fr">Français</option><option value="help-es.html" data-lang="es">Español</option><option value="help-pt.html" data-lang="pt">Português</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">อีเมลถึงฝ่ายช่วยเหลือ</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="glow" style="width:520px;height:520px;right:-200px;top:-200px;background:radial-gradient(circle, rgba(20,163,154,.28), transparent 70%);"></div>
+    <div class="eyebrow">— ศูนย์ช่วยเหลือ</div>
+    <h1 class="serif">ให้เราช่วยอะไร <em>ได้บ้าง</em></h1>
+    <p class="lead">คู่มือสั้น ๆ พร้อมภาพสำหรับทุกส่วนของแอป ชื่อที่เน้นไว้คือคำเดียวกับบนหน้าจอ และตัวเลขแสดงว่าอยู่ตรงไหน</p>
+    <p class="shots-note">ภาพหน้าจอแสดงเป็นภาษาอังกฤษ</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ค้นหาความช่วยเหลือ เช่น ข้อสอบ การบันทึก เครดิต…" aria-label="ค้นหาความช่วยเหลือ เช่น ข้อสอบ การบันทึก เครดิต…" autocomplete="off">
+    </div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <div class="layout">
+    <aside id="toc">
+      <div class="toc-group"><div class="toc-title">เริ่มต้นใช้งาน</div><ul><li><a href="#start">ขั้นตอนแรก</a></li><li><a href="#add_book">เพิ่มหนังสือหรือเอกสาร</a></li><li><a href="#scan">สแกนหน้าหนังสือ</a></li><li><a href="#video">เรียนจากวิดีโอ YouTube</a></li><li><a href="#purpose">เรียน เรื่องเล่า ค้นคว้า หรือทำงาน</a></li><li><a href="#languages">ภาษา เสียง และระดับ</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">การเรียนรู้</div><ul><li><a href="#lesson">เรียนบทเรียน</a></li><li><a href="#read">อ่านหนังสือต้นฉบับ</a></li><li><a href="#review">ทบทวนบทอย่างรวดเร็ว</a></li><li><a href="#ask">ถามหนังสือของคุณ</a></li><li><a href="#manual">ทำตามคู่มือทีละขั้นตอน</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">ควิซและข้อสอบ</div><ul><li><a href="#quiz">ทำควิซ</a></li><li><a href="#exam">สร้างข้อสอบฝึกหัด</a></li><li><a href="#result">ดูผลของคุณ</a></li><li><a href="#progress">ความคืบหน้าและแผนการเรียน</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">ชั้นเรียนและการประชุม</div><ul><li><a href="#record">บันทึกเสียงชั้นเรียนหรือการประชุม</a></li><li><a href="#notes">โน้ตจากชั้นเรียน</a></li><li><a href="#meeting">สรุปและงานจากการประชุม</a></li><li><a href="#groupchat">อ่านการบันทึกแบบแชตกลุ่ม</a></li><li><a href="#speakers">ตั้งชื่อผู้พูด</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">ตัวช่วยสนทนา</div><ul><li><a href="#talk">เตรียมการสนทนา</a></li><li><a href="#talklive">รับความช่วยเหลือระหว่างสนทนา</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Tomelumo AI และการชำระเงิน</div><ul><li><a href="#credits">Tomelumo AI และเครดิต</a></li><li><a href="#plans">รายเดือน แพ็กเครดิต และการลบโฆษณา</a></li><li><a href="#cancel">ยกเลิกหรือขอเงินคืน</a></li><li><a href="#invite">ชวนเพื่อน</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">โทรศัพท์และข้อมูลของคุณ</div><ul><li><a href="#app_settings">ภาษา โหมดมืด และการแจ้งเตือน</a></li><li><a href="#backup">สำรองข้อมูลและย้ายไปโทรศัพท์เครื่องใหม่</a></li><li><a href="#storage">พื้นที่ว่าง คลังเก็บ และถังขยะ</a></li><li><a href="#delete_account">ลบบัญชีของคุณ</a></li><li><a href="#problem">มีบางอย่างใช้งานไม่ได้</a></li></ul></div>
+    </aside>
+    <div id="articles">
+      <section class="group" id="g-getting-started"><h2 class="serif">เริ่มต้นใช้งาน</h2>
+<article id="start" class="article card static has-shot"><div class="art-text"><h3>ขั้นตอนแรก</h3><ol><li>เปิดแอปแล้วแตะ <strong>เริ่มต้น</strong></li><li>ใส่วันเกิดของคุณ Tomelumo สำหรับผู้ที่มีอายุ 18 ปีขึ้นไป วันเกิดจะไม่ถูกบันทึก</li><li>ลงชื่อเข้าใช้ Tomelumo AI ด้วย Google หรือด้วย Apple บน iPhone หรือ iPad คุณข้ามได้ด้วย <strong>ไว้ทีหลัง</strong> แล้วลงชื่อเข้าใช้ภายหลัง</li><li>เพิ่มหนังสือเล่มแรก หรือแตะ <strong>ลองหนังสือตัวอย่าง</strong></li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>อ่านและค้นหาได้โดยไม่ต้องลงชื่อเข้าใช้ บทเรียน ควิซ และคำตอบต้องใช้ Tomelumo AI: <a href="#credits">Tomelumo AI และเครดิต</a></li><li>ภาษาของแอปเป็นไปตามโทรศัพท์ คุณเปลี่ยนได้: <a href="#app_settings">ภาษา โหมดมืด และการแจ้งเตือน</a></li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/welcome.webp" alt="ขั้นตอนแรก" loading="lazy"><span class="mark-box" style="left:5.2%;top:76.9%;width:89.6%;height:7.2%" title="เริ่มต้น"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>เริ่มต้น</b><br><small>เปิดแอปแล้วแตะ เริ่มต้น</small></span></li></ol></figure></article>
+<article id="add_book" class="article card static has-shot"><div class="art-text"><h3>เพิ่มหนังสือหรือเอกสาร</h3><ol><li>แตะ <strong>+</strong> ด้านล่าง</li><li>เลือก <strong>ไฟล์</strong> สำหรับไฟล์ PDF, EPUB, Word หรือไฟล์ข้อความ</li><li>เลือกไฟล์ แอปจะหาหน้าและบทให้</li><li>เลือกว่าคุณจะใช้อย่างไร: <a href="#purpose">เรียน เรื่องเล่า ค้นคว้า หรือทำงาน</a></li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>ไฟล์ที่ป้องกันการคัดลอกเปิดไม่ได้ ขอฉบับที่ไม่มีการป้องกันจากผู้ขาย หรือสแกนหน้าจากหนังสือเล่มจริงที่คุณเป็นเจ้าของ</li><li>คุณแชร์ไฟล์จากแอปอื่นมาที่ Tomelumo ได้ด้วย</li><li>เพิ่มเฉพาะหนังสือและไฟล์ที่คุณมีสิทธิ์ใช้</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/add.webp" alt="เพิ่มหนังสือหรือเอกสาร" loading="lazy"><span class="mark-box" style="left:4.2%;top:38.4%;width:91.5%;height:9.2%" title="ไฟล์"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ไฟล์</b><br><small>เลือก ไฟล์ สำหรับไฟล์ PDF, EPUB, Word หรือไฟล์ข้อความ</small></span></li></ol></figure></article>
+<article id="scan" class="article card static has-shot"><div class="art-text"><h3>สแกนหน้าหนังสือ</h3><ol><li>แตะ <strong>+</strong> แล้วแตะ <strong>หน้ากระดาษที่พิมพ์</strong></li><li>วางหน้าหนังสือบนโต๊ะสีเข้มในที่ที่มีแสงดี</li><li>แตะ <strong>เปิดกล้อง</strong> หรือ <strong>เลือกจากรูปภาพ</strong> หากมีภาพอยู่แล้ว</li><li>ตรวจดูหน้าแล้วใช้งาน แอปจะอ่านข้อความให้</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/scan.webp" alt="สแกนหน้าหนังสือ" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="เปิดกล้อง"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:6.9%" title="เลือกจากรูปภาพ"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>เปิดกล้อง</b><br><small>แตะ เปิดกล้อง หรือ เลือกจากรูปภาพ หากมีภาพอยู่แล้ว</small></span></li><li><span class="mark-n">2</span><span><b>เลือกจากรูปภาพ</b><br><small>แตะ เปิดกล้อง หรือ เลือกจากรูปภาพ หากมีภาพอยู่แล้ว</small></span></li></ol></figure></article>
+<article id="video" class="article card static has-shot"><div class="art-text"><h3>เรียนจากวิดีโอ YouTube</h3><ol><li>แตะ <strong>+</strong> แล้วแตะ <strong>YouTube</strong></li><li>วางลิงก์ใน <strong>ลิงก์วิดีโอ</strong></li><li>เลือก <strong>ภาษาของโน้ต</strong> แล้วแตะ <strong>สร้างโน้ต</strong></li></ol>
+<p>คุณจะได้โน้ตพร้อมเวลา และเริ่มบทเรียนหรือควิซจากโน้ตนั้นได้</p>
+<p><strong>ควรรู้</strong></p>
+<ul><li>วิดีโอต้องมีคำบรรยายที่แอปอ่านได้ บางวิดีโอไม่มี</li><li>ตัววิดีโอไม่ถูกดาวน์โหลด แต่เล่นจาก YouTube</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/video.webp" alt="เรียนจากวิดีโอ YouTube" loading="lazy"><span class="mark-box" style="left:4.2%;top:20.3%;width:91.5%;height:7.3%" title="ลิงก์วิดีโอ"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ลิงก์วิดีโอ</b><br><small>วางลิงก์ใน ลิงก์วิดีโอ</small></span></li></ol></figure></article>
+<article id="purpose" class="article card static has-shot"><div class="art-text"><h3>เรียน เรื่องเล่า ค้นคว้า หรือทำงาน</h3><p>เมื่อคุณเพิ่มหนังสือ แอปจะถามว่าจะใช้อย่างไร:</p>
+<ul><li><strong>เรียน</strong>: บทเรียน ควิซ ข้อสอบ และความคืบหน้า</li><li><strong>นิทาน</strong>: ผู้เล่าเรื่องอ่านให้ฟัง และไม่บอกสิ่งที่จะเกิดขึ้นทีหลัง</li><li><strong>ค้นคว้า</strong>: คำตอบมาจากหนังสือเท่านั้น พร้อมเลขหน้า</li><li><strong>งาน</strong>: ช่วยทีละขั้นตอนจากคู่มือ</li></ul>
+<p>คุณเปลี่ยนได้ภายหลังในการตั้งค่าหนังสือ โดยไม่ต้องเตรียมหนังสือใหม่</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/purpose.webp" alt="เรียน เรื่องเล่า ค้นคว้า หรือทำงาน" loading="lazy"><span class="mark-box" style="left:4.2%;top:23.2%;width:91.5%;height:10.1%" title="เรียน"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:34.0%;width:91.5%;height:10.1%" title="นิทาน"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:44.7%;width:91.5%;height:11.6%" title="ค้นคว้า"><span class="mark">3</span></span><span class="mark-box" style="left:4.2%;top:57.0%;width:91.5%;height:10.1%" title="งาน"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>เรียน</b><br><small>เรียน: บทเรียน ควิซ ข้อสอบ และความคืบหน้า</small></span></li><li><span class="mark-n">2</span><span><b>นิทาน</b><br><small>นิทาน: ผู้เล่าเรื่องอ่านให้ฟัง และไม่บอกสิ่งที่จะเกิดขึ้นทีหลัง</small></span></li><li><span class="mark-n">3</span><span><b>ค้นคว้า</b><br><small>ค้นคว้า: คำตอบมาจากหนังสือเท่านั้น พร้อมเลขหน้า</small></span></li><li><span class="mark-n">4</span><span><b>งาน</b><br><small>งาน: ช่วยทีละขั้นตอนจากคู่มือ</small></span></li></ol></figure></article>
+<article id="languages" class="article card static has-shot"><div class="art-text"><h3>ภาษา เสียง และระดับ</h3><p>เปิดหนังสือแล้วแตะรูปเฟืองด้านบน</p>
+<ul><li><strong>ภาษาของหนังสือ</strong> คือภาษาที่ใช้เขียนหนังสือ</li><li><strong>ภาษาที่ครูพูด</strong> คือภาษาที่คุณอยากให้สอน ต่างจากภาษาหนังสือได้</li><li><strong>เสียง</strong> ใช้เลือกเสียงและความเร็ว เสียงธรรมชาติดาวน์โหลดครั้งเดียว แล้วใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต</li><li><strong>ระดับของคุณ</strong> ทำให้คำอธิบายง่ายขึ้นหรือลึกขึ้น</li></ul>
+<p>เมื่อสองภาษาต่างกัน คุณเลือกใช้ทั้งสองภาษาในบทเรียนได้ ซึ่งช่วยได้มากหากข้อสอบใช้ภาษาของหนังสือ หรือจะใช้เฉพาะภาษาของครูก็ได้</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/languages.webp" alt="ภาษา เสียง และระดับ" loading="lazy"></div></div></figure></article>
+</section>
+<section class="group" id="g-learning"><h2 class="serif">การเรียนรู้</h2>
+<article id="lesson" class="article card static has-shot"><div class="art-text"><h3>เรียนบทเรียน</h3><ol><li>เปิดหนังสือ แตะบท แล้วแตะ <strong>บทเรียน</strong> ส่วน <strong>เรียนต่อ</strong> ในคลังจะพาคุณกลับไปที่ที่ค้างไว้</li><li>กดเล่น ครูจะอธิบายบทด้วยเสียง ส่วนโน้ตและภาพวาดจะอยู่บนหน้าจอ</li><li>แตะบอลลูนคำพูดเพื่อถามกลางบทเรียน</li><li>ตอนท้าย ทดสอบสิ่งที่คุณจำได้</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>ส่วนแรกจะขึ้นทันทีที่พร้อม ส่วนที่เหลือจะเขียนระหว่างที่คุณฟัง</li><li>บทเรียนที่เรียนจบแล้วจะถูกบันทึกไว้ เรียนซ้ำได้โดยไม่ต้องมีอินเทอร์เน็ตและไม่ใช้เครดิต โทรศัพท์ของคุณต้องมีเสียงของภาษานั้น</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/lesson.webp" alt="เรียนบทเรียน" loading="lazy"></div></div></figure></article>
+<article id="read" class="article card static has-shot"><div class="art-text"><h3>อ่านหนังสือต้นฉบับ</h3><p>เปิดหนังสือแล้วแตะ <strong>หนังสือต้นฉบับ</strong></p>
+<ul><li><strong>อธิบายหน้านี้</strong>: ครูอธิบายหน้าที่เปิดอยู่ด้วยเสียง</li><li><strong>ถาม AI</strong>: ถามเกี่ยวกับหน้านั้น</li><li>แตะข้อความบางส่วนเพื่อฟังคำอธิบาย ฟังเสียงอ่าน ไฮไลต์ หรือเพิ่มโน้ต หน้าที่แสดงเหมือนฉบับพิมพ์จะมีปุ่มด้านบนสำหรับแสดงข้อความ</li><li>เมื่อหนังสือเป็นภาษาอื่น สลับระหว่าง <strong>ต้นฉบับ</strong>, <strong>คำแปล</strong> และ <strong>ทั้งสอง</strong></li><li>ที่คั่นหนังสือด้านบนจะจำตำแหน่งของคุณ</li><li>แว่นขยายทำให้ตัวหนังสือใหญ่ขึ้นหรือเล็กลง</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/reader.webp" alt="อ่านหนังสือต้นฉบับ" loading="lazy"><span class="mark-box" style="left:50.7%;top:87.8%;width:45.0%;height:7.8%" title="อธิบายหน้านี้"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:87.8%;width:45.0%;height:7.8%" title="ถาม AI"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>อธิบายหน้านี้</b><br><small>อธิบายหน้านี้: ครูอธิบายหน้าที่เปิดอยู่ด้วยเสียง</small></span></li><li><span class="mark-n">2</span><span><b>ถาม AI</b><br><small>ถาม AI: ถามเกี่ยวกับหน้านั้น</small></span></li></ol></figure></article>
+<article id="review" class="article card static has-shot"><div class="art-text"><h3>ทบทวนบทอย่างรวดเร็ว</h3><p>แตะบท แล้วแตะ <strong>ทบทวนด่วน</strong> คุณจะเห็นทั้งบทเป็นภาพเดียว และด้านล่างคือสิ่งที่ควรจำ</p>
+<ul><li><strong>เปิดขนาดใหญ่</strong> แสดงภาพเต็มหน้าจอ</li><li><strong>ทดสอบฉัน</strong> เริ่มควิซสั้น ๆ เกี่ยวกับบทนั้น</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/review.webp" alt="ทบทวนบทอย่างรวดเร็ว" loading="lazy"><span class="mark-box" style="left:57.5%;top:66.2%;width:33.8%;height:6.2%" title="เปิดขนาดใหญ่"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="ทดสอบฉัน"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>เปิดขนาดใหญ่</b><br><small>เปิดขนาดใหญ่ แสดงภาพเต็มหน้าจอ</small></span></li><li><span class="mark-n">2</span><span><b>ทดสอบฉัน</b><br><small>ทดสอบฉัน เริ่มควิซสั้น ๆ เกี่ยวกับบทนั้น</small></span></li></ol></figure></article>
+<article id="ask" class="article card static has-shot"><div class="art-text"><h3>ถามหนังสือของคุณ</h3><ol><li>เปิดหนังสือแล้วแตะ <strong>ถาม</strong></li><li>พิมพ์คำถาม หรือแตะไมโครโฟนแล้วพูด</li><li>อ่านคำตอบ หน้าที่มาของคำตอบอยู่ด้านล่าง แตะเพื่อเปิดหน้านั้น</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>คำตอบที่ไม่ได้มาจากหนังสือจะมีป้ายว่าเป็นความรู้ทั่วไป</li><li>AI อาจผิดได้ ตรวจคำตอบที่สำคัญกับหน้าหนังสือเอง</li><li>ที่คั่นใต้คำตอบใช้บันทึกคำตอบ จุดสามจุดใช้แชร์หรือแจ้งข้อผิดพลาด</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/chat.webp" alt="ถามหนังสือของคุณ" loading="lazy"><span class="mark-box" style="left:65.9%;top:88.8%;width:13.4%;height:6.2%" title="ถาม"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ถาม</b><br><small>เปิดหนังสือแล้วแตะ ถาม</small></span></li></ol></figure></article>
+<article id="manual" class="article card static has-shot"><div class="art-text"><h3>ทำตามคู่มือทีละขั้นตอน</h3><ol><li>เพิ่มคู่มือแล้วเลือก <strong>งาน</strong></li><li>แอปจะหางานในคู่มือ แตะงานหนึ่ง</li><li>อ่านหรือฟังทีละขั้นตอน แล้วแตะ <strong>ขั้นตอนนี้เสร็จแล้ว</strong></li></ol>
+<p>คำเตือนจะแสดงด้วยถ้อยคำเดียวกับในคู่มือ <strong>ถามเกี่ยวกับขั้นตอนนี้</strong> ตอบจากคู่มือเท่านั้น</p>
+<p>ปฏิบัติตามกฎความปลอดภัยของบริษัทคุณ แอปนี้ไม่ใช้แทนการฝึกอบรม</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/manual.webp" alt="ทำตามคู่มือทีละขั้นตอน" loading="lazy"><span class="mark-box" style="left:22.1%;top:88.2%;width:73.6%;height:7.3%" title="ขั้นตอนนี้เสร็จแล้ว"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="ถามเกี่ยวกับขั้นตอนนี้"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ขั้นตอนนี้เสร็จแล้ว</b><br><small>อ่านหรือฟังทีละขั้นตอน แล้วแตะ ขั้นตอนนี้เสร็จแล้ว</small></span></li><li><span class="mark-n">2</span><span><b>ถามเกี่ยวกับขั้นตอนนี้</b><br><small>คำเตือนจะแสดงด้วยถ้อยคำเดียวกับในคู่มือ ถามเกี่ยวกับขั้นตอนนี้ ตอบจากคู่มือเท่านั้น</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-quizzes-and-exams"><h2 class="serif">ควิซและข้อสอบ</h2>
+<article id="quiz" class="article card static has-shot"><div class="art-text"><h3>ทำควิซ</h3><ol><li>เปิดหนังสือ แตะ <strong>แบบทดสอบ</strong> แล้วเลือกบทหนึ่งหรือทั้งเล่ม</li><li>แตะคำตอบ แอปจะบอกทันทีว่าถูกหรือไม่ และเพราะอะไร</li><li>แตะ <strong>คำถามถัดไป</strong></li></ol>
+<p>ข้อที่ตอบผิดจะกลับมาใน <strong>ทบทวนด่วน</strong> ในคลัง จนกว่าคุณจะจำได้</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/quiz.webp" alt="ทำควิซ" loading="lazy"></div></div></figure></article>
+<article id="exam" class="article card static has-shot"><div class="art-text"><h3>สร้างข้อสอบฝึกหัด</h3><ol><li>เปิด <strong>ฝึกฝน</strong> แล้วเลือกหนังสือ</li><li>เลือกบท จำนวนข้อง่าย ปานกลาง และยาก รวมทั้งเวลาที่กำหนด</li><li>เปิด <strong>คำตอบแบบเขียน</strong> หากอยากเขียนคำตอบเอง AI จะตรวจและอธิบายคะแนน</li><li>แตะ <strong>เริ่มสอบ</strong> เวลาจะเริ่มเมื่อคุณเริ่มทำ</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>บรรทัดเหนือปุ่มบอกว่าคำถามใหม่ใช้เครดิตประมาณเท่าไร คำถามที่บันทึกไว้ไม่ใช้เครดิต</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/exam.webp" alt="สร้างข้อสอบฝึกหัด" loading="lazy"><span class="mark-box" style="left:4.2%;top:78.8%;width:91.5%;height:11.6%" title="คำตอบแบบเขียน"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:96.0%;width:91.5%;height:1.4%" title="เริ่มสอบ"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>คำตอบแบบเขียน</b><br><small>เปิด คำตอบแบบเขียน หากอยากเขียนคำตอบเอง AI จะตรวจและอธิบายคะแนน</small></span></li><li><span class="mark-n">2</span><span><b>เริ่มสอบ</b><br><small>แตะ เริ่มสอบ เวลาจะเริ่มเมื่อคุณเริ่มทำ</small></span></li></ol></figure></article>
+<article id="result" class="article card static has-shot"><div class="art-text"><h3>ดูผลของคุณ</h3><p>หลังสอบ คุณจะเห็นคะแนนและทุกข้อ</p>
+<ul><li>แตะข้อเพื่อดูคำตอบของคุณ คำตอบที่ถูก และเหตุผล</li><li><strong>สอนส่วนที่ฉันพลาด</strong> สร้างบทเรียนจากข้อที่ตอบผิดเท่านั้น</li><li><strong>คำถามใหม่</strong> เริ่มข้อสอบใหม่ด้วยคำถามอื่น</li><li>ข้อสอบเก่าอยู่ใน <strong>การสอบที่ผ่านมา</strong></li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/result.webp" alt="ดูผลของคุณ" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="สอนส่วนที่ฉันพลาด"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="คำถามใหม่"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>สอนส่วนที่ฉันพลาด</b><br><small>สอนส่วนที่ฉันพลาด สร้างบทเรียนจากข้อที่ตอบผิดเท่านั้น</small></span></li><li><span class="mark-n">2</span><span><b>คำถามใหม่</b><br><small>คำถามใหม่ เริ่มข้อสอบใหม่ด้วยคำถามอื่น</small></span></li></ol></figure></article>
+<article id="progress" class="article card static has-shot"><div class="art-text"><h3>ความคืบหน้าและแผนการเรียน</h3><p><strong>ความก้าวหน้า</strong> แสดงจำนวนวันที่เรียนติดต่อกัน เวลาเรียนสัปดาห์นี้ และสิ่งที่ต้องทำวันนี้</p>
+<ol><li>แตะ <strong>เพิ่มการสอบ</strong> แล้วเลือกวิชา</li><li>เลือกวันสอบ</li><li>แอปจะแบ่งบทไปตามวันก่อนถึงวันสอบ</li></ol>
+<p>แตะวิชาเพื่อดูว่าหัวข้อใดต้องฝึกเพิ่ม</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/progress.webp" alt="ความคืบหน้าและแผนการเรียน" loading="lazy"><span class="mark-box" style="left:22.4%;top:88.4%;width:21.1%;height:8.9%" title="ความก้าวหน้า"><span class="mark">1</span></span><span class="mark-box" style="left:63.2%;top:62.7%;width:32.6%;height:6.2%" title="เพิ่มการสอบ"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ความก้าวหน้า</b><br><small>ความก้าวหน้า แสดงจำนวนวันที่เรียนติดต่อกัน เวลาเรียนสัปดาห์นี้ และสิ่งที่ต้องทำวันนี้</small></span></li><li><span class="mark-n">2</span><span><b>เพิ่มการสอบ</b><br><small>แตะ เพิ่มการสอบ แล้วเลือกวิชา</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-classes-and-meetings"><h2 class="serif">ชั้นเรียนและการประชุม</h2>
+<article id="record" class="article card static has-shot"><div class="art-text"><h3>บันทึกเสียงชั้นเรียนหรือการประชุม</h3><ol><li>แตะ <strong>+</strong> แล้วแตะ <strong>คาบเรียนหรือการประชุม</strong></li><li>เลือก <strong>คาบเรียน</strong> หรือ <strong>การประชุม</strong></li><li>แตะปุ่มสีแดงเพื่อเริ่ม <strong>เพิ่มไฟล์เสียงหรือวิดีโอ</strong> ใช้ไฟล์เสียงที่คุณมีอยู่แล้ว</li><li>เมื่อเสร็จ เลือกวิธีเขียนเป็นข้อความ: ด้วย AI หรือบนโทรศัพท์เครื่องนี้</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>ทุกคนที่ถูกบันทึกเสียงต้องยินยอม ในหลายประเทศเรื่องนี้เป็นกฎหมาย</li><li>AI ให้ข้อความที่ดีที่สุด แม้จะพูดปนหลายภาษา ใช้ 1 เครดิตต่อการพูด 1 นาที แอปจะแสดงเครดิตก่อนเริ่ม</li><li>บนโทรศัพท์เครื่องนี้ใช้ฟรีและไม่ส่งอะไรออกไป แต่อาจใช้เวลานานเท่ากับการบันทึก ไฟล์เสียงพูดดาวน์โหลดครั้งเดียว</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/record.webp" alt="บันทึกเสียงชั้นเรียนหรือการประชุม" loading="lazy"><span class="mark-box" style="left:4.2%;top:19.8%;width:45.0%;height:14.3%" title="คาบเรียน"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:19.8%;width:45.0%;height:14.3%" title="การประชุม"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="เพิ่มไฟล์เสียงหรือวิดีโอ"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>คาบเรียน</b><br><small>เลือก คาบเรียน หรือ การประชุม</small></span></li><li><span class="mark-n">2</span><span><b>การประชุม</b><br><small>เลือก คาบเรียน หรือ การประชุม</small></span></li><li><span class="mark-n">3</span><span><b>เพิ่มไฟล์เสียงหรือวิดีโอ</b><br><small>แตะปุ่มสีแดงเพื่อเริ่ม เพิ่มไฟล์เสียงหรือวิดีโอ ใช้ไฟล์เสียงที่คุณมีอยู่แล้ว</small></span></li></ol></figure></article>
+<article id="notes" class="article card static has-shot"><div class="art-text"><h3>โน้ตจากชั้นเรียน</h3><p>หลังบันทึกชั้นเรียน คุณจะได้ประเด็นสำคัญ การบ้าน และคำสำคัญ แตะเวลาเพื่อฟังช่วงนั้น</p>
+<ul><li><strong>คัดลอก</strong> คัดลอกโน้ต</li><li><strong>เขียนใหม่</strong> เขียนใหม่ เช่น หลังจากคุณแก้ข้อความ</li><li><strong>แปล</strong> แสดงเป็นภาษาอื่น</li><li><strong>ฝึกฝน</strong> สร้างบทเรียนและควิซจากชั้นเรียนนั้น</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/notes.webp" alt="โน้ตจากชั้นเรียน" loading="lazy"><span class="mark-box" style="left:4.2%;top:35.7%;width:45.0%;height:6.9%" title="คัดลอก"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:35.7%;width:45.0%;height:6.9%" title="เขียนใหม่"><span class="mark">2</span></span><span class="mark-box" style="left:48.3%;top:16.6%;width:24.4%;height:5.7%" title="แปล"><span class="mark">3</span></span><span class="mark-box" style="left:70.9%;top:16.6%;width:22.6%;height:5.7%" title="ฝึกฝน"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>คัดลอก</b><br><small>คัดลอก คัดลอกโน้ต</small></span></li><li><span class="mark-n">2</span><span><b>เขียนใหม่</b><br><small>เขียนใหม่ เขียนใหม่ เช่น หลังจากคุณแก้ข้อความ</small></span></li><li><span class="mark-n">3</span><span><b>แปล</b><br><small>แปล แสดงเป็นภาษาอื่น</small></span></li><li><span class="mark-n">4</span><span><b>ฝึกฝน</b><br><small>ฝึกฝน สร้างบทเรียนและควิซจากชั้นเรียนนั้น</small></span></li></ol></figure></article>
+<article id="meeting" class="article card static has-shot"><div class="art-text"><h3>สรุปและงานจากการประชุม</h3><p>หลังประชุม คุณจะได้สรุป <strong>มติ</strong> และ <strong>งาน</strong> ของแต่ละคน แตะวงกลมเมื่องานเสร็จ</p>
+<p>ปุ่มแชร์ด้านบนใช้ส่งสรุปให้คนอื่น</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/summary.webp" alt="สรุปและงานจากการประชุม" loading="lazy"></div></div></figure></article>
+<article id="groupchat" class="article card static has-shot"><div class="art-text"><h3>อ่านการบันทึกแบบแชตกลุ่ม</h3><p><strong>แชตกลุ่ม</strong> แสดงว่าใครพูดอะไร เหมือนข้อความแชต แตะข้อความเพื่อฟัง หากต้องการแก้ไข ให้เปิด <strong>บทถอดเสียง</strong> แล้วแตะบรรทัดนั้นค้างไว้</p>
+<ul><li><strong>AI</strong> และ <strong>โทรศัพท์นี้</strong> ใช้สลับระหว่างข้อความสองแบบของการบันทึก การสลับกลับไม่ใช้เครดิต</li><li>ลูกศรวงกลมเขียนข้อความใหม่ แอปจะถามก่อน</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/group.webp" alt="อ่านการบันทึกแบบแชตกลุ่ม" loading="lazy"><span class="mark-box" style="left:28.4%;top:18.8%;width:27.9%;height:5.7%" title="แชตกลุ่ม"><span class="mark">1</span></span><span class="mark-box" style="left:55.0%;top:18.8%;width:25.9%;height:5.7%" title="บทถอดเสียง"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:26.4%;width:38.1%;height:6.2%" title="โทรศัพท์นี้"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>แชตกลุ่ม</b><br><small>แชตกลุ่ม แสดงว่าใครพูดอะไร เหมือนข้อความแชต แตะข้อความเพื่อฟัง หากต้องการแก้ไข ให้เปิด บทถอดเสียง…</small></span></li><li><span class="mark-n">2</span><span><b>บทถอดเสียง</b><br><small>แชตกลุ่ม แสดงว่าใครพูดอะไร เหมือนข้อความแชต แตะข้อความเพื่อฟัง หากต้องการแก้ไข ให้เปิด บทถอดเสียง…</small></span></li><li><span class="mark-n">3</span><span><b>โทรศัพท์นี้</b><br><small>AI และ โทรศัพท์นี้ ใช้สลับระหว่างข้อความสองแบบของการบันทึก การสลับกลับไม่ใช้เครดิต</small></span></li></ol></figure></article>
+<article id="speakers" class="article card static has-shot"><div class="art-text"><h3>ตั้งชื่อผู้พูด</h3><ol><li>เปิดการบันทึกแล้วแตะ <strong>ใครกำลังพูด</strong> หรือ <strong>ชื่อ</strong> ในข้อความถอดเสียง</li><li>ฟังแต่ละเสียงแล้วพิมพ์ชื่อ ทั้งการบันทึกจะเปลี่ยนตาม</li><li>แตะ <strong>นี่คือฉัน</strong> สำหรับเสียงของคุณเอง</li><li>แตะ <strong>บันทึกชื่อ</strong></li></ol>
+<p>ตั้งชื่อเดียวกันให้สองเสียงเพื่อรวมเข้าด้วยกัน การแยกเสียงทำบนโทรศัพท์ของคุณและอาจผิดได้ โดยเฉพาะเมื่อหลายคนพูดพร้อมกัน</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/names.webp" alt="ตั้งชื่อผู้พูด" loading="lazy"><span class="mark-box" style="left:59.0%;top:44.4%;width:32.3%;height:6.2%" title="นี่คือฉัน"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="บันทึกชื่อ"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>นี่คือฉัน</b><br><small>แตะ นี่คือฉัน สำหรับเสียงของคุณเอง</small></span></li><li><span class="mark-n">2</span><span><b>บันทึกชื่อ</b><br><small>แตะ บันทึกชื่อ</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-conversation-helper"><h2 class="serif">ตัวช่วยสนทนา</h2>
+<article id="talk" class="article card static has-shot"><div class="art-text"><h3>เตรียมการสนทนา</h3><ol><li>แตะ <strong>+</strong> แล้วแตะ <strong>ผู้ช่วยสนทนา</strong></li><li>เขียนสถานการณ์ สิ่งที่คุณต้องการ และคนที่คุณจะคุยด้วย</li><li>เพิ่มไฟล์หรือหน้าเว็บหากช่วยได้ เช่น รายการราคาหรือเรซูเม่ของคุณ</li><li>แตะ <strong>เตรียมฉันให้พร้อม</strong> แอปจะเขียนสิ่งที่อีกฝ่ายน่าจะพูด และคำตอบที่ดี</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talk.webp" alt="เตรียมการสนทนา" loading="lazy"></div></div></figure></article>
+<article id="talklive" class="article card static has-shot"><div class="art-text"><h3>รับความช่วยเหลือระหว่างสนทนา</h3><ol><li>เปิดสิ่งที่เตรียมไว้แล้วแตะ <strong>เริ่มฟัง</strong></li><li>วางโทรศัพท์ใกล้ผู้พูด</li><li>เมื่อมีคนถาม คำตอบสั้น ๆ จะขึ้นมา ให้คุณพูดด้วยคำของตัวเอง</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>แอปไม่ได้ยินสายโทรศัพท์บนเครื่องเดียวกันนี้</li><li>ไม่มีการบันทึกเสียง คำพูดและโน้ตของคุณจะถูกส่งไปที่ Tomelumo AI เพื่อหาคำตอบ</li><li>บอกคนอื่นว่าคุณใช้แอปนี้ เมื่อกฎหมายหรือมารยาทกำหนด</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talkready.webp" alt="รับความช่วยเหลือระหว่างสนทนา" loading="lazy"><span class="mark-box" style="left:4.2%;top:93.9%;width:91.5%;height:3.4%" title="เริ่มฟัง"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>เริ่มฟัง</b><br><small>เปิดสิ่งที่เตรียมไว้แล้วแตะ เริ่มฟัง</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-tomelumo-ai-and-payments"><h2 class="serif">Tomelumo AI และการชำระเงิน</h2>
+<article id="credits" class="article card static has-shot"><div class="art-text"><h3>Tomelumo AI และเครดิต</h3><p>ทุกฟีเจอร์ของแอปใช้ฟรี มีเพียงงานของ AI ที่ใช้เครดิต: เขียนบทเรียน คำถาม คำตอบ และข้อความจากการบันทึก</p>
+<ol><li>เปิด <strong>การตั้งค่า</strong> แล้วเปิด Tomelumo AI</li><li>ลงชื่อเข้าใช้ด้วย Google หรือ Apple</li><li>ดูเครดิตของคุณ หรือซื้อเพิ่ม</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>เครดิตที่ซื้อไม่มีวันหมดอายุ และไม่ต้องสมัครสมาชิก</li><li>สิ่งที่เขียนไว้แล้ว เช่น บทเรียนที่เรียนจบ ไม่ใช้เครดิตเพิ่ม</li><li>ผู้ใช้ใหม่อาจได้รับเครดิตฟรี หนึ่งครั้งต่อโทรศัพท์หนึ่งเครื่อง แอปจะแสดงเมื่อมี</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/cloud.webp" alt="Tomelumo AI และเครดิต" loading="lazy"></div></div></figure></article>
+<article id="plans" class="article card static has-shot"><div class="art-text"><h3>รายเดือน แพ็กเครดิต และการลบโฆษณา</h3><ul><li><strong>รายเดือน</strong> ให้เครดิต AI ทุกเดือน และไม่แสดงโฆษณาตลอดเวลาที่ใช้งาน เครดิตของเดือนนั้นหมดอายุเมื่อสิ้นเดือน</li><li><strong>ลบโฆษณา</strong> จ่ายครั้งเดียว ใช้ได้ตลอดไป ไม่มีเครดิต AI</li><li><strong>แพ็กเครดิต</strong> เพิ่มเครดิตได้ทุกเมื่อ โฆษณายังคงอยู่</li></ul>
+<p>แอปแสดงราคาในสกุลเงินของคุณก่อนซื้อ บนโทรศัพท์เครื่องใหม่ แตะ <strong>กู้คืนการซื้อ</strong></p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/plans.webp" alt="รายเดือน แพ็กเครดิต และการลบโฆษณา" loading="lazy"><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:27.9%" title="รายเดือน"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>รายเดือน</b><br><small>รายเดือน ให้เครดิต AI ทุกเดือน และไม่แสดงโฆษณาตลอดเวลาที่ใช้งาน เครดิตของเดือนนั้นหมดอายุเมื่อสิ้นเดือน</small></span></li></ol></figure></article>
+<article id="cancel" class="article card static"><div class="art-text"><h3>ยกเลิกหรือขอเงินคืน</h3><p><strong>ยกเลิกการสมัครสมาชิก</strong></p>
+<ol><li>iPhone และ iPad: เปิดการตั้งค่า แตะชื่อของคุณ แล้วแตะการสมัครรับ</li><li>Android: เปิด Google Play แตะรูปของคุณ แล้วแตะการชำระเงินและการสมัครใช้บริการ</li><li>เลือก Tomelumo แล้วยกเลิก อย่างน้อย 24 ชั่วโมงก่อนการชำระเงินครั้งถัดไป</li></ol>
+<p>ใช้งานได้จนสิ้นสุดช่วงเวลาที่คุณจ่ายไว้ หลังจากนั้นโฆษณาจะกลับมา หนังสือ โน้ต และเครดิตที่ซื้อยังคงอยู่</p>
+<p><strong>การคืนเงิน</strong> Apple หรือ Google เป็นผู้ตัดสิน ขอได้ที่ reportaproblem.apple.com หรือใน Google Play เครดิตของการซื้อที่ได้รับเงินคืนจะถูกนำออก</p></div></article>
+<article id="invite" class="article card static has-shot"><div class="art-text"><h3>ชวนเพื่อน</h3><ol><li>เปิด <strong>การตั้งค่า</strong> แล้ว Tomelumo AI แล้ว <strong>ชวนเพื่อน</strong></li><li>แตะ <strong>แชร์</strong> เพื่อส่งโค้ดของคุณ</li><li>เมื่อเพื่อนใช้โค้ดและชำระเงินครั้งแรก ทั้งสองคนจะได้รับเครดิต</li></ol>
+<p>กติกาและจำนวนเครดิตอยู่ในหน้าเดียวกัน</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/invite.webp" alt="ชวนเพื่อน" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="แชร์"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>แชร์</b><br><small>แตะ แชร์ เพื่อส่งโค้ดของคุณ</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-your-phone-and-data"><h2 class="serif">โทรศัพท์และข้อมูลของคุณ</h2>
+<article id="app_settings" class="article card static has-shot"><div class="art-text"><h3>ภาษา โหมดมืด และการแจ้งเตือน</h3><p>เปิด <strong>การตั้งค่า</strong></p>
+<ul><li><strong>ภาษาของแอป</strong>: 16 ภาษา</li><li><strong>รูปลักษณ์</strong>: สว่าง มืด หรือเหมือนโทรศัพท์</li><li><strong>การแจ้งเตือน</strong>: แจ้งเมื่อหนังสือหรือโน้ตพร้อมแล้ว</li><li><strong>ใช้ข้อมูลมือถือ</strong>: อนุญาตให้ดาวน์โหลดไฟล์ใหญ่และส่งการบันทึกโดยไม่มี Wi-Fi</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/settings.webp" alt="ภาษา โหมดมืด และการแจ้งเตือน" loading="lazy"><span class="mark-box" style="left:76.4%;top:88.4%;width:21.1%;height:8.9%" title="การตั้งค่า"><span class="mark">1</span></span><span class="mark-box" style="left:8.2%;top:64.0%;width:83.6%;height:8.5%" title="ภาษาของแอป"><span class="mark">2</span></span><span class="mark-box" style="left:8.2%;top:56.1%;width:83.6%;height:8.5%" title="รูปลักษณ์"><span class="mark">3</span></span><span class="mark-box" style="left:8.2%;top:71.9%;width:83.6%;height:10.0%" title="การแจ้งเตือน"><span class="mark">4</span></span><span class="mark-box" style="left:8.2%;top:81.2%;width:83.6%;height:12.1%" title="ใช้ข้อมูลมือถือ"><span class="mark">5</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>การตั้งค่า</b><br><small>เปิด การตั้งค่า</small></span></li><li><span class="mark-n">2</span><span><b>ภาษาของแอป</b><br><small>ภาษาของแอป: 16 ภาษา</small></span></li><li><span class="mark-n">3</span><span><b>รูปลักษณ์</b><br><small>รูปลักษณ์: สว่าง มืด หรือเหมือนโทรศัพท์</small></span></li><li><span class="mark-n">4</span><span><b>การแจ้งเตือน</b><br><small>การแจ้งเตือน: แจ้งเมื่อหนังสือหรือโน้ตพร้อมแล้ว</small></span></li><li><span class="mark-n">5</span><span><b>ใช้ข้อมูลมือถือ</b><br><small>ใช้ข้อมูลมือถือ: อนุญาตให้ดาวน์โหลดไฟล์ใหญ่และส่งการบันทึกโดยไม่มี Wi-Fi</small></span></li></ol></figure></article>
+<article id="backup" class="article card static"><div class="art-text"><h3>สำรองข้อมูลและย้ายไปโทรศัพท์เครื่องใหม่</h3><p>คลังของคุณอยู่บนโทรศัพท์ของคุณเท่านั้น เราไม่มีสำเนา ดังนั้นควรสำรองข้อมูลไว้</p>
+<ol><li>เปิด <strong>การตั้งค่า</strong> แล้วเปิด <strong>ข้อมูลสำรอง</strong></li><li>แตะ <strong>สำรองข้อมูล</strong> แล้วเก็บไฟล์ไว้ในที่ปลอดภัย เช่น ที่เก็บข้อมูลบนคลาวด์ของคุณ</li><li>บนโทรศัพท์เครื่องใหม่ แตะ <strong>กู้คืนข้อมูลสำรอง</strong> ในหน้าแรก หรือในการตั้งค่า</li></ol>
+<p><strong>ควรรู้</strong></p>
+<ul><li>การกู้คืนจะแทนที่ทุกอย่างในแอป</li><li>ไฟล์ไม่ได้เข้ารหัส อย่าแชร์ไฟล์นี้</li><li>เมื่อการสำรองข้อมูลครั้งล่าสุดเก่าแล้ว คลังจะเตือนคุณ</li></ul></div></article>
+<article id="storage" class="article card static has-shot"><div class="art-text"><h3>พื้นที่ว่าง คลังเก็บ และถังขยะ</h3><ul><li><strong>พื้นที่จัดเก็บ</strong> ในการตั้งค่าแสดงว่าอะไรใช้พื้นที่ และให้คุณล้างข้อมูลได้</li><li><strong>ที่เก็บถาวร</strong> ซ่อนวิชาที่เรียนจบแล้วจากคลัง ไม่มีอะไรถูกลบ</li><li>สิ่งที่คุณลบจะอยู่ใน <strong>ถังขยะ</strong> 30 วัน ก่อนหน้านั้นคุณนำกลับมาได้</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/storage.webp" alt="พื้นที่ว่าง คลังเก็บ และถังขยะ" loading="lazy"><span class="mark-box" style="left:8.2%;top:54.3%;width:83.6%;height:8.5%" title="ถังขยะ"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ถังขยะ</b><br><small>สิ่งที่คุณลบจะอยู่ใน ถังขยะ 30 วัน ก่อนหน้านั้นคุณนำกลับมาได้</small></span></li></ol></figure></article>
+<article id="delete_account" class="article card static"><div class="art-text"><h3>ลบบัญชีของคุณ</h3><ol><li>หากมีการสมัครสมาชิก ให้ยกเลิกก่อน: <a href="#cancel">ยกเลิกหรือขอเงินคืน</a> การลบบัญชีไม่ได้หยุดการสมัครสมาชิก</li><li>เปิด <strong>การตั้งค่า</strong> แล้วเปิด Tomelumo AI</li><li>ด้านล่าง แตะ <strong>ลบบัญชี</strong> แล้วยืนยัน</li></ol>
+<p>อีเมล เครดิต และประวัติของคุณจะถูกลบทันที หนังสือยังอยู่บนโทรศัพท์ หากไม่มีแอป ให้ทำตามหน้า <a href="delete-account.html">ลบบัญชีของคุณ</a> (ภาษาอังกฤษ)</p></div></article>
+<article id="problem" class="article card static"><div class="art-text"><h3>มีบางอย่างใช้งานไม่ได้</h3><ul><li><strong>AI ไม่ตอบ</strong>: ตรวจอินเทอร์เน็ตและเครดิตของคุณใน Tomelumo AI</li><li><strong>ไม่มีเสียง</strong>: ตรวจระดับเสียงของโทรศัพท์ เลือกเสียงอื่นในการตั้งค่าหนังสือ</li><li><strong>อ่านหนังสือไม่ได้</strong>: หนังสืออาจถูกสำนักพิมพ์ล็อกไว้ หรือเป็นภาพแทนข้อความ ถ้าเป็นเช่นนั้นให้สแกนหน้า</li><li><strong>ติดต่อสโตร์ไม่ได้</strong>: ตรวจว่าคุณลงชื่อเข้าใช้ App Store หรือ Google Play แล้ว</li></ul>
+<p>เรื่องอื่น ๆ ให้เปิด <strong>การตั้งค่า</strong> แล้วแตะ <strong>แจ้งปัญหา</strong> คุณเห็นทุกอย่างก่อนส่ง</p></div></article>
+</section>
+      <div class="card-dark support">
+        <div>
+          <div class="serif" style="font-size:1.9rem">ยังแก้ไม่ได้ใช่ไหม</div>
+          <p class="mute">เขียนถึงเราพร้อมบอกรุ่นโทรศัพท์และสิ่งที่คุณแตะ เราจะตอบภายในสองวันทำการ</p>
+        </div>
+        <a class="btn btn-light" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">อีเมลถึงฝ่ายช่วยเหลือ</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap bottom">
+    <div>© <span id="year">2026</span> SKM Studio. Tomelumo เป็นผลิตภัณฑ์ของ SKM Studio</div>
+    <div><a href="index.html">Tomelumo</a> &nbsp;·&nbsp; <a href="privacy.html">ความเป็นส่วนตัว</a> &nbsp;·&nbsp; <a href="../../">SKM Studio</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const MATCH = "พบ {n} รายการสำหรับ “{q}”";
+  document.getElementById('lang').addEventListener('change', function () {
+    var code = this.options[this.selectedIndex].getAttribute('data-lang');
+    try { localStorage.setItem('skm-help-lang', code); } catch (e) {}
+    location.href = this.value + location.hash;
+  });
+  const q = document.getElementById('q'), count = document.getElementById('count');
+  const articles = Array.from(document.querySelectorAll('.article'));
+  const groups = Array.from(document.querySelectorAll('.group'));
+  function filter() {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    articles.forEach(a => { const hit = !t || a.querySelector('.art-text').textContent.toLowerCase().includes(t); a.classList.toggle('hidden', !hit); if (hit) shown++; });
+    groups.forEach(g => g.classList.toggle('hidden', !g.querySelector('.article:not(.hidden)')));
+    document.getElementById('toc').style.display = t ? 'none' : '';
+    count.textContent = t ? MATCH.replace('{n}', shown).replace('{q}', q.value.trim()) : '';
+  }
+  q.addEventListener('input', filter);
+</script>
+</body>
+</html>

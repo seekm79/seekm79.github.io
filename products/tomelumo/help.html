@@ -8,13 +8,13 @@
   // Open the language the visitor chose last time (kept in this browser only).
   (function () {
     try {
-      var pages = {"en": "help.html"}, saved = localStorage.getItem('skm-help-lang');
+      var pages = {"en": "help.html", "ms": "help-ms.html", "id": "help-id.html", "zh": "help-zh.html", "zh-Hant": "help-zh-Hant.html", "ja": "help-ja.html", "ko": "help-ko.html", "ta": "help-ta.html", "hi": "help-hi.html", "th": "help-th.html", "vi": "help-vi.html", "ar": "help-ar.html", "de": "help-de.html", "fr": "help-fr.html", "es": "help-es.html", "pt": "help-pt.html"}, saved = localStorage.getItem('skm-help-lang');
       if (saved && saved !== 'en' && pages[saved]) location.replace(pages[saved] + location.hash);
     } catch (e) {}
   })();
 </script>
 <title>Tomelumo · Help centre</title>
-<link rel="alternate" hreflang="en" href="help.html">
+<link rel="alternate" hreflang="en" href="help.html"><link rel="alternate" hreflang="ms" href="help-ms.html"><link rel="alternate" hreflang="id" href="help-id.html"><link rel="alternate" hreflang="zh" href="help-zh.html"><link rel="alternate" hreflang="zh-Hant" href="help-zh-Hant.html"><link rel="alternate" hreflang="ja" href="help-ja.html"><link rel="alternate" hreflang="ko" href="help-ko.html"><link rel="alternate" hreflang="ta" href="help-ta.html"><link rel="alternate" hreflang="hi" href="help-hi.html"><link rel="alternate" hreflang="th" href="help-th.html"><link rel="alternate" hreflang="vi" href="help-vi.html"><link rel="alternate" hreflang="ar" href="help-ar.html"><link rel="alternate" hreflang="de" href="help-de.html"><link rel="alternate" hreflang="fr" href="help-fr.html"><link rel="alternate" hreflang="es" href="help-es.html"><link rel="alternate" hreflang="pt" href="help-pt.html">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,6 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .shots-note { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
   @media (max-width: 520px) { .nav-end .btn { display: none; } }
-  .lang-pick { display: none; }
 </style>
 </head>
 <body>
@@ -89,7 +88,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span class="serif">Tomelumo</span><span class="crumb">/</span><span style="color:rgba(245,243,236,.7)">Help centre</span></a>
     <div class="links"><a href="index.html">Tomelumo</a><a href="privacy.html">Privacy</a><a href="../../">SKM Studio</a></div>
-    <div class="nav-end"><label class="lang-pick"><span class="sr">Language</span><select id="lang" aria-label="Language"><option value="help.html" data-lang="en" selected>English</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">Email support</a></div>
+    <div class="nav-end"><label class="lang-pick"><span class="sr">Language</span><select id="lang" aria-label="Language"><option value="help.html" data-lang="en" selected>English</option><option value="help-ms.html" data-lang="ms">Bahasa Melayu</option><option value="help-id.html" data-lang="id">Bahasa Indonesia</option><option value="help-zh.html" data-lang="zh">中文（简体）</option><option value="help-zh-Hant.html" data-lang="zh-Hant">中文（繁體）</option><option value="help-ja.html" data-lang="ja">日本語</option><option value="help-ko.html" data-lang="ko">한국어</option><option value="help-ta.html" data-lang="ta">தமிழ்</option><option value="help-hi.html" data-lang="hi">हिन्दी</option><option value="help-th.html" data-lang="th">ไทย</option><option value="help-vi.html" data-lang="vi">Tiếng Việt</option><option value="help-ar.html" data-lang="ar">العربية</option><option value="help-de.html" data-lang="de">Deutsch</option><option value="help-fr.html" data-lang="fr">Français</option><option value="help-es.html" data-lang="es">Español</option><option value="help-pt.html" data-lang="pt">Português</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">Email support</a></div>
   </div>
 </header>
 
@@ -203,7 +202,7 @@
 <article id="backup" class="article card static"><div class="art-text"><h3>Back up and move to a new phone</h3><p>Your library is only on your phone. We have no copy, so make backups.</p>
 <ol><li>Open <strong>Settings</strong>, then <strong>Backup</strong>.</li><li>Tap <strong>Make a backup</strong> and keep the file somewhere safe, for example in your cloud storage.</li><li>On the new phone, tap <strong>Restore a backup</strong> on the first page, or in the settings.</li></ol>
 <p><strong>Good to know</strong></p>
-<ul><li>Restoring replaces everything that is in the app.</li><li>The file is not encrypted. Do not share it.</li></ul></div></article>
+<ul><li>Restoring replaces everything that is in the app.</li><li>The file is not encrypted. Do not share it.</li><li>When your last backup is old, the library reminds you.</li></ul></div></article>
 <article id="storage" class="article card static has-shot"><div class="art-text"><h3>Free space, archive and bin</h3><ul><li><strong>Storage</strong> in the settings shows what takes space, and lets you clean up.</li><li><strong>Archive</strong> hides a finished subject from the library. Nothing is deleted.</li><li>What you delete goes to the <strong>Bin</strong> for 30 days. You can bring it back until then.</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/storage.webp" alt="Free space, archive and bin" loading="lazy"><span class="mark-box" style="left:8.2%;top:54.3%;width:83.6%;height:8.5%" title="Bin"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>Bin</b><br><small>What you delete goes to the Bin for 30 days.</small></span></li></ol></figure></article>
 <article id="delete_account" class="article card static"><div class="art-text"><h3>Delete your account</h3><ol><li>Cancel your subscription first, if you have one: <a href="#cancel">Cancel or ask for a refund</a>. Deleting the account does not stop it.</li><li>Open <strong>Settings</strong>, then Tomelumo AI.</li><li>At the bottom, tap <strong>Delete account</strong> and confirm.</li></ol>
 <p>Your email, your credits and the history are deleted at once. Your books stay on your phone. Without the app, follow the page <a href="delete-account.html">Delete your account</a>.</p></div></article>

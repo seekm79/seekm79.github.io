@@ -6,7 +6,22 @@
   "play_url": "",
   "appstore_url": "",
   "languages": [
-    "en"
+    "en",
+    "ms",
+    "id",
+    "zh",
+    "zh-Hant",
+    "ja",
+    "ko",
+    "ta",
+    "hi",
+    "th",
+    "vi",
+    "ar",
+    "de",
+    "fr",
+    "es",
+    "pt"
   ],
   "intro": "Short guides for every part of the app, with pictures. Highlighted names are the exact words on the screen, and the numbers show where each one is.",
   "search": "Search help, e.g. exam, recording, credits…",
@@ -110,5 +125,252 @@
   "screen_captions": {
     "cloud": "Example prices in US dollars. The app shows yours.",
     "plans": "Example prices in US dollars. The app shows yours."
+  },
+  "area_names": {
+    "ms": [
+      "Bermula",
+      "Belajar",
+      "Kuiz dan peperiksaan",
+      "Kelas dan mesyuarat",
+      "Pembantu perbualan",
+      "Tomelumo AI dan bayaran",
+      "Telefon dan data anda"
+    ],
+    "id": [
+      "Memulai",
+      "Belajar",
+      "Kuis dan ujian",
+      "Kelas dan rapat",
+      "Pembantu percakapan",
+      "Tomelumo AI dan pembayaran",
+      "Ponsel dan data Anda"
+    ],
+    "zh": [
+      "开始使用",
+      "学习",
+      "测验与考试",
+      "课堂与会议",
+      "对话助手",
+      "Tomelumo AI 与付款",
+      "您的手机与数据"
+    ],
+    "zh-Hant": [
+      "開始使用",
+      "學習",
+      "測驗與考試",
+      "課堂與會議",
+      "對話助手",
+      "Tomelumo AI 與付款",
+      "您的手機與資料"
+    ],
+    "ja": [
+      "はじめに",
+      "学ぶ",
+      "クイズと試験",
+      "授業と会議",
+      "会話ヘルパー",
+      "Tomelumo AI とお支払い",
+      "スマートフォンとデータ"
+    ],
+    "ko": [
+      "시작하기",
+      "학습",
+      "퀴즈와 시험",
+      "수업과 회의",
+      "대화 도우미",
+      "Tomelumo AI와 결제",
+      "휴대전화와 데이터"
+    ],
+    "ta": [
+      "தொடக்கம்",
+      "கற்றல்",
+      "வினாடி வினா மற்றும் தேர்வுகள்",
+      "வகுப்பு மற்றும் கூட்டம்",
+      "உரையாடல் உதவியாளர்",
+      "Tomelumo AI மற்றும் கட்டணம்",
+      "உங்கள் ஃபோனும் தரவும்"
+    ],
+    "hi": [
+      "शुरुआत",
+      "सीखना",
+      "क्विज़ और परीक्षाएँ",
+      "कक्षा और मीटिंग",
+      "बातचीत सहायक",
+      "Tomelumo AI और भुगतान",
+      "आपका फ़ोन और डेटा"
+    ],
+    "th": [
+      "เริ่มต้นใช้งาน",
+      "การเรียนรู้",
+      "ควิซและข้อสอบ",
+      "ชั้นเรียนและการประชุม",
+      "ตัวช่วยสนทนา",
+      "Tomelumo AI และการชำระเงิน",
+      "โทรศัพท์และข้อมูลของคุณ"
+    ],
+    "vi": [
+      "Bắt đầu",
+      "Học",
+      "Câu đố và bài thi",
+      "Lớp học và cuộc họp",
+      "Trợ giúp trò chuyện",
+      "Tomelumo AI và thanh toán",
+      "Điện thoại và dữ liệu của bạn"
+    ],
+    "ar": [
+      "البداية",
+      "التعلّم",
+      "الاختبارات والامتحانات",
+      "الدروس والاجتماعات",
+      "مساعد المحادثة",
+      "Tomelumo AI والدفع",
+      "هاتفك وبياناتك"
+    ],
+    "de": [
+      "Erste Schritte",
+      "Lernen",
+      "Quiz und Prüfungen",
+      "Unterricht und Besprechungen",
+      "Gesprächshelfer",
+      "Tomelumo AI und Zahlungen",
+      "Dein Handy und deine Daten"
+    ],
+    "fr": [
+      "Pour commencer",
+      "Apprendre",
+      "Quiz et examens",
+      "Cours et réunions",
+      "Aide à la conversation",
+      "Tomelumo AI et paiements",
+      "Votre téléphone et vos données"
+    ],
+    "es": [
+      "Primeros pasos",
+      "Aprender",
+      "Cuestionarios y exámenes",
+      "Clases y reuniones",
+      "Ayuda para conversar",
+      "Tomelumo AI y pagos",
+      "Tu teléfono y tus datos"
+    ],
+    "pt": [
+      "Primeiros passos",
+      "Aprender",
+      "Quizzes e provas",
+      "Aulas e reuniões",
+      "Ajuda para conversas",
+      "Tomelumo AI e pagamentos",
+      "Seu celular e seus dados"
+    ]
+  },
+  "ui": {
+    "ms": {
+      "intro": "Panduan ringkas untuk setiap bahagian aplikasi, dengan gambar. Nama yang diserlahkan ialah perkataan yang tepat pada skrin, dan nombor menunjukkan tempatnya.",
+      "search": "Cari bantuan, cth. peperiksaan, rakaman, kredit…"
+    },
+    "id": {
+      "intro": "Panduan singkat untuk setiap bagian aplikasi, dengan gambar. Nama yang disorot adalah kata yang persis di layar, dan nomor menunjukkan letaknya.",
+      "search": "Cari bantuan, mis. ujian, rekaman, kredit…"
+    },
+    "zh": {
+      "intro": "应用每个部分的简短指南，配有图片。高亮的名称就是屏幕上的文字，编号显示它们的位置。",
+      "search": "搜索帮助，例如：考试、录音、点数…"
+    },
+    "zh-Hant": {
+      "name": "中文（繁體）",
+      "help": "說明中心",
+      "h1a": "有什麼可以",
+      "h1b": "幫您？",
+      "match": "「{q}」共 {n} 筆結果",
+      "still": "還是沒解決？",
+      "still_text": "請把您的手機型號和操作步驟寄給我們。我們會在兩個工作天內回覆。",
+      "email": "寄電子郵件給支援",
+      "privacy": "隱私權",
+      "product_of": "{name} 是 SKM Studio 的產品。",
+      "language": "語言",
+      "shots_note": "螢幕截圖以英文顯示。",
+      "intro": "應用程式每個部分的簡短指南，附有圖片。醒目標示的名稱就是螢幕上的文字，編號顯示它們的位置。",
+      "search": "搜尋說明，例如：考試、錄音、點數…"
+    },
+    "ja": {
+      "intro": "アプリの各部分の短いガイドです。画像つきです。強調された名前は画面の文字そのままで、番号はその場所を示します。",
+      "search": "ヘルプを検索（例：試験、録音、クレジット）"
+    },
+    "ko": {
+      "intro": "앱의 모든 부분을 그림과 함께 짧게 안내합니다. 강조된 이름은 화면에 있는 글자 그대로이고, 번호는 그 위치를 보여 줍니다.",
+      "search": "도움말 검색 (예: 시험, 녹음, 크레딧)"
+    },
+    "ta": {
+      "name": "தமிழ்",
+      "help": "உதவி மையம்",
+      "h1a": "நாங்கள் எப்படி",
+      "h1b": "உதவலாம்?",
+      "match": "“{q}” என்பதற்கு {n} முடிவுகள்",
+      "still": "இன்னும் உதவி வேண்டுமா?",
+      "still_text": "உங்கள் ஃபோன் மாடலையும் நீங்கள் எதைத் தட்டினீர்கள் என்பதையும் எங்களுக்கு எழுதுங்கள். இரண்டு வேலை நாட்களுக்குள் பதிலளிப்போம்.",
+      "email": "ஆதரவுக்கு மின்னஞ்சல்",
+      "privacy": "தனியுரிமை",
+      "product_of": "{name} SKM Studio-வின் தயாரிப்பு.",
+      "language": "மொழி",
+      "shots_note": "திரைப் படங்கள் ஆங்கிலத்தில் காட்டப்படுகின்றன.",
+      "intro": "செயலியின் ஒவ்வொரு பகுதிக்கும் படங்களுடன் சிறிய வழிகாட்டிகள். முன்னிலைப்படுத்திய பெயர்கள் திரையில் உள்ள அதே சொற்கள்; எண்கள் அவை இருக்கும் இடத்தைக் காட்டும்.",
+      "search": "உதவியைத் தேடுங்கள், எ.கா. தேர்வு, பதிவு, கிரெடிட்…"
+    },
+    "hi": {
+      "intro": "ऐप के हर हिस्से के लिए चित्रों के साथ छोटी गाइड। हाइलाइट किए गए नाम स्क्रीन के ठीक वही शब्द हैं, और नंबर दिखाते हैं कि वे कहाँ हैं।",
+      "search": "मदद खोजें, जैसे परीक्षा, रिकॉर्डिंग, क्रेडिट…"
+    },
+    "th": {
+      "name": "ไทย",
+      "help": "ศูนย์ช่วยเหลือ",
+      "h1a": "ให้เราช่วยอะไร",
+      "h1b": "ได้บ้าง",
+      "match": "พบ {n} รายการสำหรับ “{q}”",
+      "still": "ยังแก้ไม่ได้ใช่ไหม",
+      "still_text": "เขียนถึงเราพร้อมบอกรุ่นโทรศัพท์และสิ่งที่คุณแตะ เราจะตอบภายในสองวันทำการ",
+      "email": "อีเมลถึงฝ่ายช่วยเหลือ",
+      "privacy": "ความเป็นส่วนตัว",
+      "product_of": "{name} เป็นผลิตภัณฑ์ของ SKM Studio",
+      "language": "ภาษา",
+      "shots_note": "ภาพหน้าจอแสดงเป็นภาษาอังกฤษ",
+      "intro": "คู่มือสั้น ๆ พร้อมภาพสำหรับทุกส่วนของแอป ชื่อที่เน้นไว้คือคำเดียวกับบนหน้าจอ และตัวเลขแสดงว่าอยู่ตรงไหน",
+      "search": "ค้นหาความช่วยเหลือ เช่น ข้อสอบ การบันทึก เครดิต…"
+    },
+    "vi": {
+      "name": "Tiếng Việt",
+      "help": "Trung tâm trợ giúp",
+      "h1a": "Chúng tôi có thể",
+      "h1b": "giúp gì?",
+      "match": "{n} kết quả cho “{q}”",
+      "still": "Vẫn chưa được?",
+      "still_text": "Hãy viết cho chúng tôi kèm kiểu điện thoại và những gì bạn đã chạm. Chúng tôi trả lời trong hai ngày làm việc.",
+      "email": "Gửi email cho hỗ trợ",
+      "privacy": "Quyền riêng tư",
+      "product_of": "{name} là sản phẩm của SKM Studio.",
+      "language": "Ngôn ngữ",
+      "shots_note": "Ảnh chụp màn hình bằng tiếng Anh.",
+      "intro": "Hướng dẫn ngắn có hình cho từng phần của ứng dụng. Tên được tô sáng là chữ đúng như trên màn hình, và các số cho biết vị trí của chúng.",
+      "search": "Tìm trợ giúp, ví dụ: bài thi, ghi âm, tín dụng…"
+    },
+    "ar": {
+      "intro": "أدلة قصيرة مصوّرة لكل جزء من التطبيق. الأسماء المميّزة هي الكلمات نفسها على الشاشة، والأرقام تبيّن مكانها.",
+      "search": "ابحث في المساعدة، مثل: امتحان، تسجيل، رصيد…"
+    },
+    "de": {
+      "intro": "Kurze Anleitungen mit Bildern für jeden Teil der App. Hervorgehobene Namen stehen genau so auf dem Bildschirm, und die Nummern zeigen, wo.",
+      "search": "Hilfe durchsuchen, z. B. Prüfung, Aufnahme, Credits…"
+    },
+    "fr": {
+      "intro": "De courts guides illustrés pour chaque partie de l'application. Les noms surlignés sont les mots exacts de l'écran, et les numéros montrent où ils se trouvent.",
+      "search": "Rechercher, p. ex. examen, enregistrement, crédits…"
+    },
+    "es": {
+      "intro": "Guías breves con imágenes para cada parte de la aplicación. Los nombres resaltados son las palabras exactas de la pantalla, y los números muestran dónde están.",
+      "search": "Buscar ayuda, p. ej. examen, grabación, créditos…"
+    },
+    "pt": {
+      "intro": "Guias curtos com imagens para cada parte do aplicativo. Os nomes destacados são as palavras exatas da tela, e os números mostram onde elas estão.",
+      "search": "Buscar ajuda, ex.: prova, gravação, créditos…"
+    }
   }
 }

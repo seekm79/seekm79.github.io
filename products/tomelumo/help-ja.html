@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomelumo · ヘルプセンター">
+<script>
+  // Open the language the visitor chose last time (kept in this browser only).
+  (function () {
+    try {
+      var pages = {"en": "help.html", "ms": "help-ms.html", "id": "help-id.html", "zh": "help-zh.html", "zh-Hant": "help-zh-Hant.html", "ja": "help-ja.html", "ko": "help-ko.html", "ta": "help-ta.html", "hi": "help-hi.html", "th": "help-th.html", "vi": "help-vi.html", "ar": "help-ar.html", "de": "help-de.html", "fr": "help-fr.html", "es": "help-es.html", "pt": "help-pt.html"}, saved = localStorage.getItem('skm-help-lang');
+      if (saved && saved !== 'ja' && pages[saved]) location.replace(pages[saved] + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<title>Tomelumo · ヘルプセンター</title>
+<link rel="alternate" hreflang="en" href="help.html"><link rel="alternate" hreflang="ms" href="help-ms.html"><link rel="alternate" hreflang="id" href="help-id.html"><link rel="alternate" hreflang="zh" href="help-zh.html"><link rel="alternate" hreflang="zh-Hant" href="help-zh-Hant.html"><link rel="alternate" hreflang="ja" href="help-ja.html"><link rel="alternate" hreflang="ko" href="help-ko.html"><link rel="alternate" hreflang="ta" href="help-ta.html"><link rel="alternate" hreflang="hi" href="help-hi.html"><link rel="alternate" hreflang="th" href="help-th.html"><link rel="alternate" hreflang="vi" href="help-vi.html"><link rel="alternate" hreflang="ar" href="help-ar.html"><link rel="alternate" hreflang="de" href="help-de.html"><link rel="alternate" hreflang="fr" href="help-fr.html"><link rel="alternate" hreflang="es" href="help-es.html"><link rel="alternate" hreflang="pt" href="help-pt.html">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .hero { padding: 64px 0 28px; position: relative; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 14px 0; }
+  .hero p { max-width: 640px; }
+  .search { margin-top: 28px; position: relative; max-width: 640px; }
+  .search input { width: 100%; padding: 18px 52px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg,#fff,#FBFAF5); font: inherit; font-size: 16px; color: var(--ink); outline: none; box-shadow: var(--shadow-card); }
+  .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .search svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--mute); }
+  .count { color: var(--mute); font-size: 13px; margin-top: 10px; min-height: 20px; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 48px; padding: 28px 0 96px; align-items: start; }
+  aside { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 8px; }
+  .toc-group { margin-bottom: 18px; }
+  .toc-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; }
+  .toc-group ul { list-style: none; margin: 0; padding: 0; }
+  .toc-group li a { display: block; padding: 5px 10px; font-size: 14px; color: var(--ink); border-inline-start: 2px solid transparent; margin-inline-start: -12px; }
+  .toc-group li a:hover { border-inline-start-color: var(--teal); color: var(--navy); }
+  .group h2 { font-size: 2.2rem; margin: 0 0 16px; padding-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .article { padding: 28px 30px; margin-bottom: 18px; display: grid; gap: 28px; }
+  .article.has-shot { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; }
+  .article.has-shot:has(.shot.kind-ipad) { grid-template-columns: 1fr; }
+  .article h3 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; }
+  .article p, .article li { color: var(--body); font-size: 15.5px; }
+  .article p { margin: 0 0 10px; } .article ol, .article ul { margin: 0 0 12px; padding-left: 22px; } .article li { margin: 4px 0; }
+  .article strong { color: var(--ink); font-weight: 600; background: linear-gradient(180deg, transparent 60%, rgba(20,163,154,.18) 60%); padding: 0 2px; border-radius: 3px; }
+  .article em { color: var(--navy); }
+  .article:target { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-card); }
+  .article.hidden, .group.hidden { display: none; }
+  .shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot .phone { width: 210px; }
+  .shot .tablet { max-width: 760px; }
+  .shot .phone, .shot .tablet { position: relative; }
+  .shot-img { position: absolute; inset: 8px; }
+  .shot .tablet .shot-img { inset: 14px; }
+  .shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .shot-img img { border-radius: 30px; } .tablet .shot-img img { border-radius: 22px; }
+  .mark, .mark-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #22BFB4, #0E7F78); color: #fff; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 0 0 2px #fff; font-family: 'Onest', sans-serif; font-style: normal; }
+  .mark-box { position: absolute; z-index: 3; border: 2px solid #14A39A; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 0 999px rgba(10,37,64,.0); pointer-events: none; }
+  .mark { position: absolute; left: 0; top: 0; transform: translate(-55%, -55%); }
+  .shot figcaption { font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.45; }
+  .legend { list-style: none; margin: 0; padding: 0; width: 100%; font-size: 12.5px; color: var(--body); }
+  .legend li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; line-height: 1.4; }
+  .legend b { font-weight: 600; color: var(--ink); }
+  .legend small { color: var(--mute); font-size: 12px; }
+  .legend .mark-n { width: 18px; height: 18px; font-size: 10px; flex: none; margin-top: 1px; }
+  .support { padding: 36px; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .support p { margin: 6px 0 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    aside { position: static; max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 24px; }
+    .article { padding: 22px; } .article.has-shot { grid-template-columns: 1fr; }
+    .shot .phone { width: 220px; }
+  }
+  .nav-end { display: flex; align-items: center; gap: 12px; }
+  .lang-pick select { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,.08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23F5F3EC' stroke-width='1.5'/></svg>") no-repeat right 12px center; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 9px 32px 9px 16px; font: inherit; font-size: 13px; cursor: pointer; max-width: 150px; }
+  [dir=rtl] .lang-pick select { background-position: left 12px center; padding: 9px 16px 9px 32px; }
+  .lang-pick select option { color: #0A2540; background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shots-note { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
+  @media (max-width: 520px) { .nav-end .btn { display: none; } }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span class="serif">Tomelumo</span><span class="crumb">/</span><span style="color:rgba(245,243,236,.7)">ヘルプセンター</span></a>
+    <div class="links"><a href="index.html">Tomelumo</a><a href="privacy.html">プライバシー</a><a href="../../">SKM Studio</a></div>
+    <div class="nav-end"><label class="lang-pick"><span class="sr">言語</span><select id="lang" aria-label="言語"><option value="help.html" data-lang="en">English</option><option value="help-ms.html" data-lang="ms">Bahasa Melayu</option><option value="help-id.html" data-lang="id">Bahasa Indonesia</option><option value="help-zh.html" data-lang="zh">中文（简体）</option><option value="help-zh-Hant.html" data-lang="zh-Hant">中文（繁體）</option><option value="help-ja.html" data-lang="ja" selected>日本語</option><option value="help-ko.html" data-lang="ko">한국어</option><option value="help-ta.html" data-lang="ta">தமிழ்</option><option value="help-hi.html" data-lang="hi">हिन्दी</option><option value="help-th.html" data-lang="th">ไทย</option><option value="help-vi.html" data-lang="vi">Tiếng Việt</option><option value="help-ar.html" data-lang="ar">العربية</option><option value="help-de.html" data-lang="de">Deutsch</option><option value="help-fr.html" data-lang="fr">Français</option><option value="help-es.html" data-lang="es">Español</option><option value="help-pt.html" data-lang="pt">Português</option></select></label><a class="btn btn-teal btn-sm" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">サポートにメール</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="glow" style="width:520px;height:520px;right:-200px;top:-200px;background:radial-gradient(circle, rgba(20,163,154,.28), transparent 70%);"></div>
+    <div class="eyebrow">— ヘルプセンター</div>
+    <h1 class="serif">お困りの <em>ことは？</em></h1>
+    <p class="lead">アプリの各部分の短いガイドです。画像つきです。強調された名前は画面の文字そのままで、番号はその場所を示します。</p>
+    <p class="shots-note">スクリーンショットは英語表示です。</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ヘルプを検索（例：試験、録音、クレジット）" aria-label="ヘルプを検索（例：試験、録音、クレジット）" autocomplete="off">
+    </div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <div class="layout">
+    <aside id="toc">
+      <div class="toc-group"><div class="toc-title">はじめに</div><ul><li><a href="#start">最初のステップ</a></li><li><a href="#add_book">本や文書を追加する</a></li><li><a href="#scan">紙のページをスキャンする</a></li><li><a href="#video">YouTube 動画で学ぶ</a></li><li><a href="#purpose">学習、物語、調査、仕事</a></li><li><a href="#languages">言語、声、レベル</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">学ぶ</div><ul><li><a href="#lesson">レッスンを受ける</a></li><li><a href="#read">元の本を読む</a></li><li><a href="#review">章のクイック復習</a></li><li><a href="#ask">本に質問する</a></li><li><a href="#manual">マニュアルを一歩ずつ進める</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">クイズと試験</div><ul><li><a href="#quiz">クイズを受ける</a></li><li><a href="#exam">練習試験を作る</a></li><li><a href="#result">結果を見る</a></li><li><a href="#progress">進み具合と学習計画</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">授業と会議</div><ul><li><a href="#record">授業や会議を録音する</a></li><li><a href="#notes">授業のノート</a></li><li><a href="#meeting">会議のまとめとタスク</a></li><li><a href="#groupchat">録音をグループチャットとして読む</a></li><li><a href="#speakers">話している人に名前をつける</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">会話ヘルパー</div><ul><li><a href="#talk">会話の準備をする</a></li><li><a href="#talklive">会話中に助けてもらう</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">Tomelumo AI とお支払い</div><ul><li><a href="#credits">Tomelumo AI とクレジット</a></li><li><a href="#plans">月額、クレジットパック、広告の削除</a></li><li><a href="#cancel">解約と返金</a></li><li><a href="#invite">友だちを招待する</a></li></ul></div>
+<div class="toc-group"><div class="toc-title">スマートフォンとデータ</div><ul><li><a href="#app_settings">言語、ダークモード、通知</a></li><li><a href="#backup">バックアップと機種変更</a></li><li><a href="#storage">空き容量、アーカイブ、ごみ箱</a></li><li><a href="#delete_account">アカウントを削除する</a></li><li><a href="#problem">うまく動かないとき</a></li></ul></div>
+    </aside>
+    <div id="articles">
+      <section class="group" id="g-getting-started"><h2 class="serif">はじめに</h2>
+<article id="start" class="article card static has-shot"><div class="art-text"><h3>最初のステップ</h3><ol><li>アプリを開き、<strong>はじめる</strong> をタップします。</li><li>生年月日を入力します。Tomelumo は 18 歳以上の方が対象です。日付そのものは保存されません。</li><li>Google で Tomelumo AI にサインインします。iPhone と iPad では Apple も使えます。<strong>あとで</strong> で飛ばして、あとでサインインすることもできます。</li><li>最初の本を追加するか、<strong>見本の本を試す</strong> をタップします。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>読むことと検索は、サインインなしで使えます。レッスン、クイズ、回答には Tomelumo AI が必要です：<a href="#credits">Tomelumo AI とクレジット</a>。</li><li>アプリの言語はスマートフォンに合わせます。変更もできます：<a href="#app_settings">言語、ダークモード、通知</a>。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/welcome.webp" alt="最初のステップ" loading="lazy"><span class="mark-box" style="left:5.2%;top:76.9%;width:89.6%;height:7.2%" title="はじめる"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>はじめる</b><br><small>アプリを開き、はじめる をタップします。</small></span></li></ol></figure></article>
+<article id="add_book" class="article card static has-shot"><div class="art-text"><h3>本や文書を追加する</h3><ol><li>下の <strong>+</strong> をタップします。</li><li>PDF、EPUB、Word、テキストファイルには <strong>ファイル</strong> を選びます。</li><li>ファイルを選びます。アプリがページと章を見つけます。</li><li>使い方を選びます：<a href="#purpose">学習、物語、調査、仕事</a>。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>コピー防止のあるファイルは開けません。保護のない版を販売元に頼むか、自分で持っている紙の本をスキャンしてください。</li><li>ほかのアプリから Tomelumo にファイルを共有することもできます。</li><li>使う権利のある本とファイルだけを追加してください。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/add.webp" alt="本や文書を追加する" loading="lazy"><span class="mark-box" style="left:4.2%;top:38.4%;width:91.5%;height:9.2%" title="ファイル"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ファイル</b><br><small>PDF、EPUB、Word、テキストファイルには ファイル を選びます。</small></span></li></ol></figure></article>
+<article id="scan" class="article card static has-shot"><div class="art-text"><h3>紙のページをスキャンする</h3><ol><li><strong>+</strong> をタップし、<strong>印刷されたページ</strong> をタップします。</li><li>明るい場所で、ページを暗い色の机に置きます。</li><li><strong>カメラを開く</strong> をタップします。写真がすでにある場合は <strong>写真から選ぶ</strong> をタップします。</li><li>ページを確認して使います。アプリが文字を読み取ります。</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/scan.webp" alt="紙のページをスキャンする" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="カメラを開く"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:6.9%" title="写真から選ぶ"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>カメラを開く</b><br><small>カメラを開く をタップします。写真がすでにある場合は 写真から選ぶ をタップします。</small></span></li><li><span class="mark-n">2</span><span><b>写真から選ぶ</b><br><small>カメラを開く をタップします。写真がすでにある場合は 写真から選ぶ をタップします。</small></span></li></ol></figure></article>
+<article id="video" class="article card static has-shot"><div class="art-text"><h3>YouTube 動画で学ぶ</h3><ol><li><strong>+</strong> をタップし、<strong>YouTube</strong> をタップします。</li><li><strong>動画のリンク</strong> にリンクを貼り付けます。</li><li><strong>ノートの言語</strong> を選び、<strong>ノートを作成</strong> をタップします。</li></ol>
+<p>時刻つきのノートができ、そこからレッスンやクイズを始められます。</p>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>動画には、アプリが読める字幕が必要です。字幕のない動画もあります。</li><li>動画そのものはダウンロードされず、YouTube から再生されます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/video.webp" alt="YouTube 動画で学ぶ" loading="lazy"><span class="mark-box" style="left:4.2%;top:20.3%;width:91.5%;height:7.3%" title="動画のリンク"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>動画のリンク</b><br><small>動画のリンク にリンクを貼り付けます。</small></span></li></ol></figure></article>
+<article id="purpose" class="article card static has-shot"><div class="art-text"><h3>学習、物語、調査、仕事</h3><p>本を追加すると、使い方をたずねられます：</p>
+<ul><li><strong>学習</strong>：レッスン、クイズ、試験、進み具合。</li><li><strong>物語</strong>：語り手が読み聞かせます。先の展開は決して話しません。</li><li><strong>調査</strong>：回答は本の内容だけから。それぞれにページがつきます。</li><li><strong>仕事</strong>：マニュアルをもとに、手順を一つずつ案内します。</li></ul>
+<p>あとで本の設定から変更できます。本を準備し直す必要はありません。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/purpose.webp" alt="学習、物語、調査、仕事" loading="lazy"><span class="mark-box" style="left:4.2%;top:23.2%;width:91.5%;height:10.1%" title="学習"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:34.0%;width:91.5%;height:10.1%" title="物語"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:44.7%;width:91.5%;height:11.6%" title="調査"><span class="mark">3</span></span><span class="mark-box" style="left:4.2%;top:57.0%;width:91.5%;height:10.1%" title="仕事"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>学習</b><br><small>学習：レッスン、クイズ、試験、進み具合。</small></span></li><li><span class="mark-n">2</span><span><b>物語</b><br><small>物語：語り手が読み聞かせます。先の展開は決して話しません。</small></span></li><li><span class="mark-n">3</span><span><b>調査</b><br><small>調査：回答は本の内容だけから。それぞれにページがつきます。</small></span></li><li><span class="mark-n">4</span><span><b>仕事</b><br><small>仕事：マニュアルをもとに、手順を一つずつ案内します。</small></span></li></ol></figure></article>
+<article id="languages" class="article card static has-shot"><div class="art-text"><h3>言語、声、レベル</h3><p>本を開き、上の歯車をタップします。</p>
+<ul><li><strong>本の言語</strong> は、本が書かれている言語です。</li><li><strong>先生が話す言語</strong> は、教えてほしい言語です。本と違う言語でもかまいません。</li><li><strong>音声</strong> で声と速さを選びます。自然な声は一度ダウンロードすれば、インターネットなしで使えます。</li><li><strong>あなたのレベル</strong> で、説明をやさしくしたり、くわしくしたりできます。</li></ul>
+<p>二つの言語が違うときは、レッスンで両方の言語を使うか（試験が本の言語のときに役立ちます）、先生の言語だけを使うかを選べます。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/languages.webp" alt="言語、声、レベル" loading="lazy"></div></div></figure></article>
+</section>
+<section class="group" id="g-learning"><h2 class="serif">学ぶ</h2>
+<article id="lesson" class="article card static has-shot"><div class="art-text"><h3>レッスンを受ける</h3><ol><li>本を開いて章をタップし、<strong>レッスン</strong> をタップします。ライブラリの <strong>学習を続ける</strong> で、前回の続きに戻ります。</li><li>再生を押します。先生が声で章を説明し、ノートと図は画面に残ります。</li><li>吹き出しをタップすると、レッスンの途中で質問できます。</li><li>最後に、覚えたことを確かめます。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>最初の部分は、できるとすぐに表示されます。残りは聞いている間に書かれます。</li><li>終わったレッスンは保存されます。インターネットもクレジットもなしで、もう一度受けられます。スマートフォンにその言語の声が必要です。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/lesson.webp" alt="レッスンを受ける" loading="lazy"></div></div></figure></article>
+<article id="read" class="article card static has-shot"><div class="art-text"><h3>元の本を読む</h3><p>本を開き、<strong>元の本</strong> をタップします。</p>
+<ul><li><strong>このページを説明</strong>：開いているページを先生が声で説明します。</li><li><strong>AI に聞く</strong>：そのページについて質問します。</li><li>文章の一部をタップすると、説明を聞く、読み上げる、ハイライトする、メモをつけることができます。印刷どおりに表示されたページでは、上のボタンで文字を表示できます。</li><li>本が別の言語のときは、<strong>原文</strong>、<strong>訳文</strong>、<strong>両方</strong> を切り替えます。</li><li>上のしおりで場所を保存します。</li><li>虫めがねで文字を大きくしたり小さくしたりできます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/reader.webp" alt="元の本を読む" loading="lazy"><span class="mark-box" style="left:50.7%;top:87.8%;width:45.0%;height:7.8%" title="このページを説明"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:87.8%;width:45.0%;height:7.8%" title="AI に聞く"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>このページを説明</b><br><small>このページを説明：開いているページを先生が声で説明します。</small></span></li><li><span class="mark-n">2</span><span><b>AI に聞く</b><br><small>AI に聞く：そのページについて質問します。</small></span></li></ol></figure></article>
+<article id="review" class="article card static has-shot"><div class="art-text"><h3>章のクイック復習</h3><p>章をタップし、<strong>クイック復習</strong> をタップします。章が一枚の図で表示され、その下に覚えるポイントがあります。</p>
+<ul><li><strong>大きく開く</strong> で図を画面いっぱいに表示します。</li><li><strong>テストする</strong> でその章の短いクイズを始めます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/review.webp" alt="章のクイック復習" loading="lazy"><span class="mark-box" style="left:57.5%;top:66.2%;width:33.8%;height:6.2%" title="大きく開く"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="テストする"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>大きく開く</b><br><small>大きく開く で図を画面いっぱいに表示します。</small></span></li><li><span class="mark-n">2</span><span><b>テストする</b><br><small>テストする でその章の短いクイズを始めます。</small></span></li></ol></figure></article>
+<article id="ask" class="article card static has-shot"><div class="art-text"><h3>本に質問する</h3><ol><li>本を開き、<strong>質問</strong> をタップします。</li><li>質問を入力するか、マイクをタップして話します。</li><li>回答を読みます。下に、もとになったページがあります。タップするとそのページが開きます。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>本以外から来た回答には、一般知識という印がつきます。</li><li>AI は間違えることがあります。大切な回答はページそのもので確かめてください。</li><li>回答の下のしおりで保存できます。三つの点から、共有や間違いの報告ができます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/chat.webp" alt="本に質問する" loading="lazy"><span class="mark-box" style="left:65.9%;top:88.8%;width:13.4%;height:6.2%" title="質問"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>質問</b><br><small>本を開き、質問 をタップします。</small></span></li></ol></figure></article>
+<article id="manual" class="article card static has-shot"><div class="art-text"><h3>マニュアルを一歩ずつ進める</h3><ol><li>マニュアルを追加し、<strong>仕事</strong> を選びます。</li><li>アプリが作業を見つけます。一つをタップします。</li><li>手順を一つずつ読むか聞き、<strong>手順を完了</strong> をタップします。</li></ol>
+<p>警告は、マニュアルの言葉そのままで表示されます。<strong>この手順について質問する</strong> は、マニュアルだけから答えます。</p>
+<p>会社の安全規則に従ってください。このアプリは研修の代わりにはなりません。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/manual.webp" alt="マニュアルを一歩ずつ進める" loading="lazy"><span class="mark-box" style="left:22.1%;top:88.2%;width:73.6%;height:7.3%" title="手順を完了"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="この手順について質問する"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>手順を完了</b><br><small>手順を一つずつ読むか聞き、手順を完了 をタップします。</small></span></li><li><span class="mark-n">2</span><span><b>この手順について質問する</b><br><small>警告は、マニュアルの言葉そのままで表示されます。この手順について質問する は、マニュアルだけから答えます。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-quizzes-and-exams"><h2 class="serif">クイズと試験</h2>
+<article id="quiz" class="article card static has-shot"><div class="art-text"><h3>クイズを受ける</h3><ol><li>本を開いて <strong>クイズ</strong> をタップし、章か本全体を選びます。</li><li>答えをタップします。正しいかどうかと、その理由がすぐに表示されます。</li><li><strong>次の問題</strong> をタップします。</li></ol>
+<p>間違えた問題は、覚えるまでライブラリの <strong>クイック復習</strong> に戻ってきます。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/quiz.webp" alt="クイズを受ける" loading="lazy"></div></div></figure></article>
+<article id="exam" class="article card static has-shot"><div class="art-text"><h3>練習試験を作る</h3><ol><li><strong>練習</strong> を開き、本を選びます。</li><li>章、やさしい・ふつう・難しい問題の数、制限時間を選びます。</li><li>自分で答えを書きたいときは <strong>記述式の回答</strong> をオンにします。AI が採点し、点数を説明します。</li><li><strong>試験を始める</strong> をタップします。始めた時から時間が進みます。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>ボタンの上の行に、新しい問題に必要なおおよそのクレジットが表示されます。保存された問題には必要ありません。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/exam.webp" alt="練習試験を作る" loading="lazy"><span class="mark-box" style="left:4.2%;top:78.8%;width:91.5%;height:11.6%" title="記述式の回答"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:96.0%;width:91.5%;height:1.4%" title="試験を始める"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>記述式の回答</b><br><small>自分で答えを書きたいときは 記述式の回答 をオンにします。AI が採点し、点数を説明します。</small></span></li><li><span class="mark-n">2</span><span><b>試験を始める</b><br><small>試験を始める をタップします。始めた時から時間が進みます。</small></span></li></ol></figure></article>
+<article id="result" class="article card static has-shot"><div class="art-text"><h3>結果を見る</h3><p>試験のあと、点数とすべての問題が表示されます。</p>
+<ul><li>問題をタップすると、自分の答え、正しい答え、その理由が見られます。</li><li><strong>間違えた部分を教えて</strong> は、間違えたところだけのレッスンを作ります。</li><li><strong>新しい問題</strong> は、別の問題で新しい試験を始めます。</li><li>前の試験は <strong>これまでの試験</strong> にあります。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/result.webp" alt="結果を見る" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="間違えた部分を教えて"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="新しい問題"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>間違えた部分を教えて</b><br><small>間違えた部分を教えて は、間違えたところだけのレッスンを作ります。</small></span></li><li><span class="mark-n">2</span><span><b>新しい問題</b><br><small>新しい問題 は、別の問題で新しい試験を始めます。</small></span></li></ol></figure></article>
+<article id="progress" class="article card static has-shot"><div class="art-text"><h3>進み具合と学習計画</h3><p><strong>進み具合</strong> には、続けて学んだ日数、今週の学習時間、今日することが表示されます。</p>
+<ol><li><strong>試験を追加</strong> をタップし、科目を選びます。</li><li>試験の日を選びます。</li><li>アプリが、それまでの日に章を割り当てます。</li></ol>
+<p>科目をタップすると、もっと練習が必要なトピックがわかります。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/progress.webp" alt="進み具合と学習計画" loading="lazy"><span class="mark-box" style="left:22.4%;top:88.4%;width:21.1%;height:8.9%" title="進み具合"><span class="mark">1</span></span><span class="mark-box" style="left:63.2%;top:62.7%;width:32.6%;height:6.2%" title="試験を追加"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>進み具合</b><br><small>進み具合 には、続けて学んだ日数、今週の学習時間、今日することが表示されます。</small></span></li><li><span class="mark-n">2</span><span><b>試験を追加</b><br><small>試験を追加 をタップし、科目を選びます。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-classes-and-meetings"><h2 class="serif">授業と会議</h2>
+<article id="record" class="article card static has-shot"><div class="art-text"><h3>授業や会議を録音する</h3><ol><li><strong>+</strong> をタップし、<strong>授業または会議</strong> をタップします。</li><li><strong>授業</strong> か <strong>会議</strong> を選びます。</li><li>赤いボタンをタップして始めます。すでにある録音には <strong>音声または動画ファイルを追加</strong> を使います。</li><li>終わったら、文字にする方法を選びます。AI を使うか、このスマートフォンで行うかです。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>録音される全員の同意が必要です。多くの国で法律で決まっています。</li><li>AI では、言語が混ざっていても最もよい文字になります。話している 1 分ごとに 1 クレジットかかります。始める前にクレジットが表示されます。</li><li>このスマートフォンで行う場合は無料で、何も送信されませんが、録音と同じくらい時間がかかることがあります。音声ファイルは一度だけダウンロードします。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/record.webp" alt="授業や会議を録音する" loading="lazy"><span class="mark-box" style="left:4.2%;top:19.8%;width:45.0%;height:14.3%" title="授業"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:19.8%;width:45.0%;height:14.3%" title="会議"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:80.4%;width:91.5%;height:6.9%" title="音声または動画ファイルを追加"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>授業</b><br><small>授業 か 会議 を選びます。</small></span></li><li><span class="mark-n">2</span><span><b>会議</b><br><small>授業 か 会議 を選びます。</small></span></li><li><span class="mark-n">3</span><span><b>音声または動画ファイルを追加</b><br><small>赤いボタンをタップして始めます。すでにある録音には 音声または動画ファイルを追加 を使います。</small></span></li></ol></figure></article>
+<article id="notes" class="article card static has-shot"><div class="art-text"><h3>授業のノート</h3><p>授業を録音すると、要点、宿題、キーワードができます。時刻をタップすると、その場面を聞けます。</p>
+<ul><li><strong>コピー</strong> でノートをコピーします。</li><li><strong>作り直す</strong> で書き直します。文字を直したあとなどに使います。</li><li><strong>翻訳</strong> で別の言語で表示します。</li><li><strong>練習</strong> で、授業からレッスンとクイズを作ります。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/notes.webp" alt="授業のノート" loading="lazy"><span class="mark-box" style="left:4.2%;top:35.7%;width:45.0%;height:6.9%" title="コピー"><span class="mark">1</span></span><span class="mark-box" style="left:50.7%;top:35.7%;width:45.0%;height:6.9%" title="作り直す"><span class="mark">2</span></span><span class="mark-box" style="left:48.3%;top:16.6%;width:24.4%;height:5.7%" title="翻訳"><span class="mark">3</span></span><span class="mark-box" style="left:70.9%;top:16.6%;width:22.6%;height:5.7%" title="練習"><span class="mark">4</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>コピー</b><br><small>コピー でノートをコピーします。</small></span></li><li><span class="mark-n">2</span><span><b>作り直す</b><br><small>作り直す で書き直します。文字を直したあとなどに使います。</small></span></li><li><span class="mark-n">3</span><span><b>翻訳</b><br><small>翻訳 で別の言語で表示します。</small></span></li><li><span class="mark-n">4</span><span><b>練習</b><br><small>練習 で、授業からレッスンとクイズを作ります。</small></span></li></ol></figure></article>
+<article id="meeting" class="article card static has-shot"><div class="art-text"><h3>会議のまとめとタスク</h3><p>会議のあと、まとめ、<strong>決定事項</strong>、一人ひとりの <strong>タスク</strong> ができます。終わったタスクは丸をタップします。</p>
+<p>上の共有ボタンで、まとめをほかの人に送れます。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/summary.webp" alt="会議のまとめとタスク" loading="lazy"></div></div></figure></article>
+<article id="groupchat" class="article card static has-shot"><div class="art-text"><h3>録音をグループチャットとして読む</h3><p><strong>グループチャット</strong> では、だれが何を言ったかがメッセージのように表示されます。タップすると聞けます。間違いを直すには、<strong>文字起こし</strong> を開いてその行を長押しします。</p>
+<ul><li><strong>AI</strong> と <strong>このスマホ</strong> で、録音の二つの文字を切り替えます。元に戻すのにクレジットはかかりません。</li><li>丸い矢印で文字を書き直します。先に確認が表示されます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/group.webp" alt="録音をグループチャットとして読む" loading="lazy"><span class="mark-box" style="left:28.4%;top:18.8%;width:27.9%;height:5.7%" title="グループチャット"><span class="mark">1</span></span><span class="mark-box" style="left:55.0%;top:18.8%;width:25.9%;height:5.7%" title="文字起こし"><span class="mark">2</span></span><span class="mark-box" style="left:4.2%;top:26.4%;width:38.1%;height:6.2%" title="このスマホ"><span class="mark">3</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>グループチャット</b><br><small>グループチャット では、だれが何を言ったかがメッセージのように表示されます。タップすると聞けます。間違いを直すには、文字起こし を開いてその行を長押しします。</small></span></li><li><span class="mark-n">2</span><span><b>文字起こし</b><br><small>グループチャット では、だれが何を言ったかがメッセージのように表示されます。タップすると聞けます。間違いを直すには、文字起こし を開いてその行を長押しします。</small></span></li><li><span class="mark-n">3</span><span><b>このスマホ</b><br><small>AI と このスマホ で、録音の二つの文字を切り替えます。元に戻すのにクレジットはかかりません。</small></span></li></ol></figure></article>
+<article id="speakers" class="article card static has-shot"><div class="art-text"><h3>話している人に名前をつける</h3><ol><li>録音を開き、<strong>話していたのはだれですか？</strong> をタップするか、文字起こしで <strong>名前</strong> をタップします。</li><li>それぞれの声を聞き、名前を入力します。録音全体が変わります。</li><li>自分の声には <strong>これは私です</strong> をタップします。</li><li><strong>名前を保存</strong> をタップします。</li></ol>
+<p>二つの声に同じ名前をつけると、一つになります。声の区別はスマートフォンの中で行われ、特に同時に話しているときは間違えることがあります。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/names.webp" alt="話している人に名前をつける" loading="lazy"><span class="mark-box" style="left:59.0%;top:44.4%;width:32.3%;height:6.2%" title="これは私です"><span class="mark">1</span></span><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="名前を保存"><span class="mark">2</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>これは私です</b><br><small>自分の声には これは私です をタップします。</small></span></li><li><span class="mark-n">2</span><span><b>名前を保存</b><br><small>名前を保存 をタップします。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-conversation-helper"><h2 class="serif">会話ヘルパー</h2>
+<article id="talk" class="article card static has-shot"><div class="art-text"><h3>会話の準備をする</h3><ol><li><strong>+</strong> をタップし、<strong>会話アシスタント</strong> をタップします。</li><li>状況、望むこと、話す相手を書きます。</li><li>役に立つなら、価格表や履歴書などのファイルやウェブページを追加します。</li><li><strong>準備を始める</strong> をタップします。相手が言いそうなことと、よい答えをアプリが書きます。</li></ol></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talk.webp" alt="会話の準備をする" loading="lazy"></div></div></figure></article>
+<article id="talklive" class="article card static has-shot"><div class="art-text"><h3>会話中に助けてもらう</h3><ol><li>準備を開き、<strong>聞き取りを開始</strong> をタップします。</li><li>スマートフォンを声の近くに置きます。</li><li>だれかが質問すると、短い答えが表示されます。自分の言葉で話してください。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>同じスマートフォンでの通話は聞き取れません。</li><li>音は保存されません。言葉とメモは、答えを見つけるために Tomelumo AI に送られます。</li><li>法律やマナーで必要なときは、アプリを使っていることを相手に伝えてください。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/talkready.webp" alt="会話中に助けてもらう" loading="lazy"><span class="mark-box" style="left:4.2%;top:93.9%;width:91.5%;height:3.4%" title="聞き取りを開始"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>聞き取りを開始</b><br><small>準備を開き、聞き取りを開始 をタップします。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-tomelumo-ai-and-payments"><h2 class="serif">Tomelumo AI とお支払い</h2>
+<article id="credits" class="article card static has-shot"><div class="art-text"><h3>Tomelumo AI とクレジット</h3><p>アプリの機能はすべて無料です。クレジットを使うのは AI の作業だけです。レッスン、問題、回答、録音の文字起こしなどです。</p>
+<ol><li><strong>設定</strong> を開き、Tomelumo AI をタップします。</li><li>Google か Apple でサインインします。</li><li>クレジットを確認するか、追加で購入します。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>購入したクレジットに期限はなく、サブスクリプションも必要ありません。</li><li>終わったレッスンなど、すでに書かれたものには、もうクレジットはかかりません。</li><li>新しい利用者には、スマートフォン 1 台につき一度、無料クレジットがあることがあります。あるときはアプリに表示されます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/cloud.webp" alt="Tomelumo AI とクレジット" loading="lazy"></div></div></figure></article>
+<article id="plans" class="article card static has-shot"><div class="art-text"><h3>月額、クレジットパック、広告の削除</h3><ul><li><strong>月払い</strong> では毎月 AI クレジットがつき、契約中は広告が出ません。その月のクレジットは月の終わりになくなります。</li><li><strong>広告を消す</strong> は一度のお支払いでずっと有効です。AI クレジットはつきません。</li><li><strong>クレジットパック</strong> はいつでも追加できます。広告は残ります。</li></ul>
+<p>購入の前に、お使いの通貨で価格が表示されます。新しいスマートフォンでは <strong>購入を復元</strong> をタップしてください。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/plans.webp" alt="月額、クレジットパック、広告の削除" loading="lazy"><span class="mark-box" style="left:4.2%;top:27.6%;width:91.5%;height:27.9%" title="月払い"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>月払い</b><br><small>月払い では毎月 AI クレジットがつき、契約中は広告が出ません。その月のクレジットは月の終わりになくなります。</small></span></li></ol></figure></article>
+<article id="cancel" class="article card static"><div class="art-text"><h3>解約と返金</h3><p><strong>サブスクリプションを解約する</strong></p>
+<ol><li>iPhone と iPad：「設定」を開き、自分の名前、「サブスクリプション」の順にタップします。</li><li>Android：Google Play を開き、自分の画像、「お支払いと定期購入」の順にタップします。</li><li>Tomelumo を選び、次のお支払いの 24 時間前までに解約します。</li></ol>
+<p>支払い済みの期間が終わるまで使えます。そのあと広告が戻ります。本、ノート、購入したクレジットは残ります。</p>
+<p><strong>返金</strong> は Apple か Google が決めます。reportaproblem.apple.com か Google Play で申し込んでください。返金された購入のクレジットは取り消されます。</p></div></article>
+<article id="invite" class="article card static has-shot"><div class="art-text"><h3>友だちを招待する</h3><ol><li><strong>設定</strong>、Tomelumo AI、<strong>友だちを招待</strong> の順に開きます。</li><li><strong>共有</strong> をタップしてコードを送ります。</li><li>友だちがコードを使って初めて支払うと、二人ともクレジットをもらえます。</li></ol>
+<p>ルールともらえるクレジットの数は、同じページにあります。</p></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/invite.webp" alt="友だちを招待する" loading="lazy"><span class="mark-box" style="left:4.2%;top:88.2%;width:91.5%;height:7.3%" title="共有"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>共有</b><br><small>共有 をタップしてコードを送ります。</small></span></li></ol></figure></article>
+</section>
+<section class="group" id="g-your-phone-and-data"><h2 class="serif">スマートフォンとデータ</h2>
+<article id="app_settings" class="article card static has-shot"><div class="art-text"><h3>言語、ダークモード、通知</h3><p><strong>設定</strong> を開きます。</p>
+<ul><li><strong>アプリの言語</strong>：16 言語。</li><li><strong>外観</strong>：ライト、ダーク、またはスマートフォンと同じ。</li><li><strong>通知</strong>：本やノートができたときに知らせます。</li><li><strong>モバイル通信を使う</strong>：Wi-Fi なしで大きなダウンロードや録音の送信をできるようにします。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/settings.webp" alt="言語、ダークモード、通知" loading="lazy"><span class="mark-box" style="left:76.4%;top:88.4%;width:21.1%;height:8.9%" title="設定"><span class="mark">1</span></span><span class="mark-box" style="left:8.2%;top:64.0%;width:83.6%;height:8.5%" title="アプリの言語"><span class="mark">2</span></span><span class="mark-box" style="left:8.2%;top:56.1%;width:83.6%;height:8.5%" title="外観"><span class="mark">3</span></span><span class="mark-box" style="left:8.2%;top:71.9%;width:83.6%;height:10.0%" title="通知"><span class="mark">4</span></span><span class="mark-box" style="left:8.2%;top:81.2%;width:83.6%;height:12.1%" title="モバイル通信を使う"><span class="mark">5</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>設定</b><br><small>設定 を開きます。</small></span></li><li><span class="mark-n">2</span><span><b>アプリの言語</b><br><small>アプリの言語：16 言語。</small></span></li><li><span class="mark-n">3</span><span><b>外観</b><br><small>外観：ライト、ダーク、またはスマートフォンと同じ。</small></span></li><li><span class="mark-n">4</span><span><b>通知</b><br><small>通知：本やノートができたときに知らせます。</small></span></li><li><span class="mark-n">5</span><span><b>モバイル通信を使う</b><br><small>モバイル通信を使う：Wi-Fi なしで大きなダウンロードや録音の送信をできるようにします。</small></span></li></ol></figure></article>
+<article id="backup" class="article card static"><div class="art-text"><h3>バックアップと機種変更</h3><p>ライブラリはスマートフォンの中だけにあります。私たちはコピーを持っていないので、バックアップを作ってください。</p>
+<ol><li><strong>設定</strong> を開き、<strong>バックアップ</strong> をタップします。</li><li><strong>バックアップを作成</strong> をタップし、クラウドストレージなどの安全な場所にファイルを保存します。</li><li>新しいスマートフォンでは、最初のページか設定で <strong>バックアップを復元</strong> をタップします。</li></ol>
+<p><strong>知っておくと便利なこと</strong></p>
+<ul><li>復元すると、アプリの中のものがすべて置き換わります。</li><li>ファイルは暗号化されていません。共有しないでください。</li><li>前回のバックアップから時間がたつと、ライブラリでお知らせします。</li></ul></div></article>
+<article id="storage" class="article card static has-shot"><div class="art-text"><h3>空き容量、アーカイブ、ごみ箱</h3><ul><li>設定の <strong>ストレージ</strong> で、何が容量を使っているかを見て、整理できます。</li><li><strong>アーカイブ</strong> は、終わった科目をライブラリから隠します。何も削除されません。</li><li>削除したものは 30 日間 <strong>ごみ箱</strong> に入ります。それまでは元に戻せます。</li></ul></div><figure class="shot kind-phone" dir="ltr"><div class="phone phone-sm"><div class="shot-img"><img src="img/phone/storage.webp" alt="空き容量、アーカイブ、ごみ箱" loading="lazy"><span class="mark-box" style="left:8.2%;top:54.3%;width:83.6%;height:8.5%" title="ごみ箱"><span class="mark">1</span></span></div></div><ol class="legend" dir="auto"><li><span class="mark-n">1</span><span><b>ごみ箱</b><br><small>削除したものは 30 日間 ごみ箱 に入ります。それまでは元に戻せます。</small></span></li></ol></figure></article>
+<article id="delete_account" class="article card static"><div class="art-text"><h3>アカウントを削除する</h3><ol><li>サブスクリプションがある場合は、先に解約します：<a href="#cancel">解約と返金</a>。アカウントを削除しても止まりません。</li><li><strong>設定</strong> を開き、Tomelumo AI をタップします。</li><li>下の <strong>アカウントを削除</strong> をタップして確認します。</li></ol>
+<p>メールアドレス、クレジット、履歴はすぐに削除されます。本はスマートフォンに残ります。アプリがない場合は、<a href="delete-account.html">アカウントの削除</a> のページ（英語）をご覧ください。</p></div></article>
+<article id="problem" class="article card static"><div class="art-text"><h3>うまく動かないとき</h3><ul><li><strong>AI が答えない</strong>：インターネットと、Tomelumo AI のクレジットを確認してください。</li><li><strong>音が出ない</strong>：スマートフォンの音量を確認し、本の設定で別の声を選んでください。</li><li><strong>本が読めない</strong>：出版社がロックしているか、文字ではなく画像の本かもしれません。その場合はページをスキャンしてください。</li><li><strong>ストアにつながらない</strong>：App Store か Google Play にサインインしているか確認してください。</li></ul>
+<p>そのほかのことは、<strong>設定</strong> を開いて <strong>問題を報告</strong> をタップしてください。送る前にすべての内容を見られます。</p></div></article>
+</section>
+      <div class="card-dark support">
+        <div>
+          <div class="serif" style="font-size:1.9rem">解決しませんか？</div>
+          <p class="mute">お使いの機種と操作内容をお知らせください。2営業日以内に返信します。</p>
+        </div>
+        <a class="btn btn-light" href="mailto:kuanmeng.see@gmail.com?subject=Tomelumo%20support">サポートにメール</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap bottom">
+    <div>© <span id="year">2026</span> SKM Studio. Tomelumo は SKM Studio の製品です。</div>
+    <div><a href="index.html">Tomelumo</a> &nbsp;·&nbsp; <a href="privacy.html">プライバシー</a> &nbsp;·&nbsp; <a href="../../">SKM Studio</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const MATCH = "「{q}」の結果：{n}件";
+  document.getElementById('lang').addEventListener('change', function () {
+    var code = this.options[this.selectedIndex].getAttribute('data-lang');
+    try { localStorage.setItem('skm-help-lang', code); } catch (e) {}
+    location.href = this.value + location.hash;
+  });
+  const q = document.getElementById('q'), count = document.getElementById('count');
+  const articles = Array.from(document.querySelectorAll('.article'));
+  const groups = Array.from(document.querySelectorAll('.group'));
+  function filter() {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    articles.forEach(a => { const hit = !t || a.querySelector('.art-text').textContent.toLowerCase().includes(t); a.classList.toggle('hidden', !hit); if (hit) shown++; });
+    groups.forEach(g => g.classList.toggle('hidden', !g.querySelector('.article:not(.hidden)')));
+    document.getElementById('toc').style.display = t ? 'none' : '';
+    count.textContent = t ? MATCH.replace('{n}', shown).replace('{q}', q.value.trim()) : '';
+  }
+  q.addEventListener('input', filter);
+</script>
+</body>
+</html>

@@ -16,7 +16,9 @@ help areas (lib/domain/help.dart). Interface texts: tools/help_ui.json.
 
 An app without help articles of its own keeps them in tools/articles/<slug>/.
 Its product.json then has "help_areas" ([[area name, [article, ...]], ...]),
-"languages", and its own "intro" and "search" texts.
+"languages", its own "intro" and "search" texts, and for the other languages
+"area_names" ({lang: [name, ...]}) and "ui" ({lang: texts that replace or add
+to those in help_ui.json}).
 """
 import argparse, json, re, html, pathlib, sys
 
@@ -71,6 +73,7 @@ for key, m in meta.items():
 # ---------- articles ----------
 UI = json.loads(pathlib.Path(__file__).with_name('help_ui.json').read_text())
 LANGS = cfg.get('languages') or list(UI)  # en first
+UI = {**UI, **{l: {**UI.get(l, {}), **t} for l, t in cfg.get('ui', {}).items()}}
 OWN = cfg.get('help_areas')
 HELP = pathlib.Path(__file__).parent / 'articles' / cfg['slug'] if OWN else APP / 'assets/help'
 helpsrc = '' if OWN else (APP / 'lib/domain/help.dart').read_text()
@@ -223,7 +226,7 @@ def figure(stem):
 def load_lang(lang):
     global LANG, labels, titles, docs
     LANG = lang
-    f = APP / f'lib/l10n/app_{lang}.arb'
+    f = APP / f'lib/l10n/app_{lang.replace("-", "_")}.arb'
     labels = {**labels_en, **json.loads(f.read_text())} if lang != 'en' and f.exists() else labels_en
     titles, docs = {}, {}
     for p in sorted((HELP / 'en').glob('*.md')):
@@ -238,10 +241,11 @@ def build(lang):
     load_lang(lang)
     ui = {**UI[lang], **({k: cfg[k] for k in ('intro', 'search') if k in cfg} if lang == 'en' else {})}
     toc, body = [], []
-    for area in AREAS:
+    for i, area in enumerate(AREAS):
         keys = [k for k, a in TOPICS if a == area and k in docs]
         if not keys: continue
         aname = labels.get(AREA_KEY[area], area)
+        if lang in cfg.get('area_names', {}): aname = cfg['area_names'][lang][i]
         toc.append(f'<div class="toc-group"><div class="toc-title">{html.escape(aname)}</div><ul>' +
                    ''.join(f'<li><a href="#{k}">{html.escape(titles[k])}</a></li>' for k in keys) + '</ul></div>')
         area_id = re.sub('[^a-z]+', '-', area.lower())

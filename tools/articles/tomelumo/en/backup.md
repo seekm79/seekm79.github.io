@@ -8,3 +8,4 @@ Your library is only on your phone. We have no copy, so make backups.
 **Good to know**
 - Restoring replaces everything that is in the app.
 - The file is not encrypted. Do not share it.
+- When your last backup is old, the library reminds you.

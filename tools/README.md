@@ -44,8 +44,10 @@ entry to `help_ui.json` and make sure the app has its articles and `.arb`.
 
 ## Tomelumo
 
-The app has no help articles inside, so they are in `tools/articles/tomelumo/en/`,
-and `product.json` lists them (`help_areas`), with `languages` and `intro`.
+The app has no help articles inside, so they are in `tools/articles/tomelumo/<lang>/`,
+in the app's 16 languages. `product.json` lists them (`help_areas`), with `languages`,
+`intro`, the area names (`area_names`) and page texts (`ui`) of each language. After a
+change in the English article, change the same article in the other languages too.
 
 ```
 cd ../tomelumo
